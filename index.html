@@ -28,7 +28,7 @@
   }
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.55;
   font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -41,7 +41,7 @@ button{cursor:pointer}
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
-.seg button{border:0;background:transparent;padding:8px 16px;min-height:40px;border-radius:999px;font-weight:650;color:var(--muted)}
+.seg button{border:0;background:transparent;padding:8px 16px;min-height:40px;line-height:1.25;border-radius:999px;font-weight:650;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .hero{margin-top:18px;background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#f2f7f5;
   border-radius:22px;padding:26px 26px 22px;box-shadow:var(--shadow)}
@@ -61,28 +61,42 @@ button{cursor:pointer}
 .searchrow input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:1.05em;box-shadow:var(--shadow)}
 .searchrow input:focus{border-color:var(--accent);outline:none}
 .clearbtn{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:0 18px;min-height:48px;font-weight:650}
-.filters{margin-top:11px;display:flex;flex-direction:column;gap:9px}
-.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
-.flabel{font-weight:750;min-width:4.6em;color:var(--muted);font-size:.93em}
-.chip{border:1.5px solid var(--line);background:var(--chip-bg);border-radius:999px;padding:8px 15px;min-height:42px;font-weight:650;transition:border-color .15s,background .15s}
-.chip:hover{border-color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.chip.gh[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
-select.sortsel{padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:42px;font-weight:650}
+.filters{margin-top:11px;display:grid;gap:10px}
+body.general .filters{grid-template-columns:repeat(2,minmax(0,300px))}
+body.advanced .filters{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ffield{display:flex;flex-direction:column;gap:4px;min-width:0}
+.flabel{font-weight:750;color:var(--muted);font-size:.9em;line-height:1.25}
+select.fsel{width:100%;min-width:0;appearance:none;-webkit-appearance:none;
+  padding:10px 36px 10px 13px;border-radius:12px;border:1.5px solid var(--line);
+  background-color:var(--surface);color:var(--ink);min-height:46px;font-weight:650;line-height:1.3;
+  text-overflow:ellipsis;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%237d8fa0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:14px 9px}
+select.fsel:hover{border-color:var(--accent)}
+select.fsel:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 28%,transparent)}
+.ffield.is-active select.fsel{border-color:var(--accent);background-color:var(--good-bg);color:var(--good-ink)}
+.ffield.is-active .flabel{color:var(--accent)}
+body.general .flabel{font-size:1em}
+body.general select.fsel{min-height:56px;font-size:1.06em;border-radius:14px;padding-left:16px}
+.filter-count{margin:9px 0 0;font-weight:750;color:var(--accent);font-size:.95em;line-height:1.3}
 body.general .adv-only{display:none!important}
 section{margin-top:38px}
-.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
-h2.sec{font-size:1.5em;margin:0;font-weight:820;letter-spacing:.01em}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+h2.sec{font-size:1.5em;margin:0;flex:0 1 auto;min-width:0;overflow-wrap:break-word;font-weight:820;letter-spacing:.01em}
 .sec-sub{color:var(--muted);margin:0}
-.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:11px;counter-reset:pick}
-.pick{position:relative;display:flex;gap:11px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);
-  border-radius:var(--radius);padding:13px;box-shadow:var(--shadow);min-height:68px;width:100%;min-width:0;transition:box-shadow .15s,border-color .15s}
-.pick::after{counter-increment:pick;content:counter(pick);position:absolute;top:8px;right:11px;
-  font-weight:850;font-size:.92em;color:var(--gold)}
-.pick>span:last-child{min-width:0;overflow-wrap:break-word;padding-right:14px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:11px}
+.pick{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);width:100%;min-width:0;transition:box-shadow .15s,border-color .15s}
 .pick:hover{border-color:var(--accent);box-shadow:var(--shadow-hover)}
-.pick .pn{font-weight:780;line-height:1.3}
-.pick .pc{display:block;font-size:.84em;color:var(--muted);margin-top:2px}
+.pick .mono{width:44px;height:44px;border-radius:12px}
+.pick-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pn-row{display:flex;align-items:center;gap:8px;min-width:0}
+.pick .pn{font-weight:780;line-height:1.3;overflow-wrap:break-word}
+.rank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 7px;
+  border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);font-weight:850;font-size:.82em;line-height:1}
+.pick .pc{display:block;font-size:.86em;color:var(--muted)}
+.pbadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.pbadges .badge{font-size:.76em;padding:2px 8px}
 .mono{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
   font-weight:850;color:#fff;font-size:17px;letter-spacing:.02em;box-shadow:inset 0 -8px 14px rgba(0,0,0,.18)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(325px,100%),1fr));gap:16px;margin-top:16px}
@@ -91,14 +105,15 @@ h2.sec{font-size:1.5em;margin:0;font-weight:820;letter-spacing:.01em}
   padding:19px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .15s,border-color .15s}
 .card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-hover)}
 .card.flash{outline:3px solid var(--accent);outline-offset:2px}
-.card-head{display:flex;gap:12px;align-items:center}
-.card-head h3{margin:0;font-size:1.24em;line-height:1.25;font-weight:800}
+.card-head{display:flex;gap:12px;align-items:center;min-width:0}
+.card-head>div:last-child{min-width:0}
+.card-head h3{margin:0;font-size:1.24em;line-height:1.25;font-weight:800;overflow-wrap:break-word}
 .card-head .cat{color:var(--muted);font-size:.89em;font-weight:600}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{font-size:.81em;font-weight:720;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);overflow-wrap:anywhere;max-width:100%}
+.badge{font-size:.81em;font-weight:720;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;word-break:keep-all;max-width:100%}
 .badge.free{background:var(--good-bg);color:var(--good-ink);border-color:transparent}
 .badge.paid{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
-.badge.selfhost{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.badge.selfhost{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent;white-space:normal;overflow-wrap:break-word;border-radius:12px}
 .card p{margin:0}
 .card .who{color:var(--muted)}
 .card .who b,.card .pro b,.card .con b{color:var(--ink)}
@@ -121,9 +136,22 @@ h2.sec{font-size:1.5em;margin:0;font-weight:820;letter-spacing:.01em}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
 .cmp-wrap{overflow-x:auto}
 table.cmp{border-collapse:collapse;width:100%}
-table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:break-word;word-break:normal}
 @media (max-width:640px){table.cmp th,table.cmp td{padding:8px 7px;font-size:.92em}}
 table.cmp th{background:var(--surface2)}
+.limited-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}
+.limited-card{background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px;display:flex;flex-direction:column;gap:9px}
+.limited-card h3{margin:0;font-size:1.24em;font-weight:800}
+.deadline{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-ink);font-weight:850;border-radius:10px;padding:7px 12px;line-height:1.35}
+.limited-card dl{margin:0;display:flex;flex-direction:column;gap:5px}
+.limited-card dl div{display:flex;gap:8px}
+.limited-card dt{flex:0 0 5.2em;font-weight:780;color:var(--muted)}
+.limited-card dd{margin:0;min-width:0}
+.limited-empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center;color:var(--muted)}
+.limited-checked{color:var(--muted);font-size:.92em;margin:12px 0 0}
+.tech-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tech-links a{flex:1 1 220px;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:760;border-radius:12px;padding:14px;min-height:50px;display:flex;align-items:center;justify-content:center}
+.tech-links a.alt{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
 .log{list-style:none;margin:0;padding:0}
 .log li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .log li:last-child{border-bottom:0}
@@ -131,21 +159,47 @@ table.cmp th{background:var(--surface2)}
 footer{margin-top:44px;color:var(--muted);font-size:.92em;border-top:1px solid var(--line);padding-top:16px}
 a{color:var(--accent2)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:761px){h2.sec{white-space:nowrap}}
 @media (max-width:760px){
-  .toolbar{top:60px}
-  .hero{padding:20px 18px 18px;border-radius:18px}
-  .brand-mark{width:50px;height:50px;font-size:20px;border-radius:14px}
-  .flabel{min-width:3.4em}
-  .chip{padding:8px 12px;min-height:42px}
-  .seg button{padding:8px 11px}
-  .sec-head{flex-direction:column;gap:3px;align-items:flex-start}
+  body.general{--fs:17px}
+  .wrap{padding:0 12px 48px}
+  .topbar-in{padding:6px 12px;gap:6px}
+  .seg button{padding:6px 11px;min-height:38px;font-size:.94em}
+  .hero{margin-top:12px;padding:16px;border-radius:18px}
+  .brand{gap:12px}
+  .brand-mark{width:46px;height:46px;font-size:19px;border-radius:13px}
+  .hero h1{font-size:25px}
+  .hero p{margin-top:9px;font-size:.96em;line-height:1.5}
+  .stats{flex-wrap:wrap;margin:13px 0 0;padding:0}
+  .stat{padding:5px 11px;font-size:.9em}
+  .toolbar{top:0;padding:9px 0 8px;margin-top:2px;background:color-mix(in srgb,var(--bg) 96%,transparent)}
+  .searchrow{gap:7px}
+  .searchrow input{padding:11px 14px;border-radius:12px;font-size:1em;line-height:1.3}
+  .clearbtn{flex:0 0 auto;padding:0 13px;min-height:46px;border-radius:12px;font-size:.95em}
+  .toolbar{position:static}
+  .filters{margin-top:9px;gap:8px}
+  body.general .filters,body.advanced .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.advanced .ffield.sort-field{grid-column:span 2}
+  .ffield{gap:3px}
+  .flabel{font-size:.86em}
+  select.fsel{min-height:46px;padding:9px 32px 9px 11px;font-size:.97em}
+  body.general .flabel{font-size:.95em}
+  body.general select.fsel{min-height:54px;font-size:1.05em}
+  .filter-count{margin-top:8px;font-size:.92em}
+  section{margin-top:26px}
+  .sec-head{flex-direction:column;gap:3px;align-items:flex-start;margin-bottom:11px}
+  h2.sec{font-size:1.32em}
+  .sec-sub{font-size:.94em}
+  .picks{gap:9px}
+  .pick{padding:12px;gap:11px}
+  .pick .mono{width:42px;height:42px}
+  .grid{gap:12px;margin-top:12px}
+  .card{padding:16px;gap:8px}
+  .panel{padding:16px}
 }
 @media (max-width:480px){
   .topbar{position:static}
-  .toolbar{top:0}
-  .hero h1{font-size:26px}
-  .brand{gap:12px}
-  .stat{padding:6px 11px}
+  .hero h1{font-size:24px}
 }
 </style>
 </head>
@@ -175,18 +229,36 @@ a{color:var(--accent2)}
       <button type="button" class="clearbtn" id="clearBtn"></button>
     </div>
     <div class="filters">
-      <div class="frow" id="platRow"><span class="flabel" data-ui="platform"></span></div>
-      <div class="frow" id="catRow"><span class="flabel" data-ui="category"></span></div>
-      <div class="frow adv-only" id="srcRow"><span class="flabel" data-ui="source"></span></div>
-      <div class="frow adv-only" id="typeRow"><span class="flabel" data-ui="licenceType"></span></div>
-      <div class="frow adv-only">
-        <span class="flabel" data-ui="sort"></span>
-        <select class="sortsel" id="sortSel" aria-label="Sort">
-          <option value="pick"></option><option value="name"></option><option value="recent"></option>
-        </select>
+      <div class="ffield" id="platField">
+        <label class="flabel" for="platSel" data-ui="platform"></label>
+        <select class="fsel" id="platSel" data-key="plat"></select>
+      </div>
+      <div class="ffield" id="catField">
+        <label class="flabel" for="catSel" data-ui="category"></label>
+        <select class="fsel" id="catSel" data-key="cat"></select>
+      </div>
+      <div class="ffield adv-only" id="srcField">
+        <label class="flabel" for="srcSel" data-ui="source"></label>
+        <select class="fsel" id="srcSel" data-key="src"></select>
+      </div>
+      <div class="ffield adv-only" id="typeField">
+        <label class="flabel" for="typeSel" data-ui="licenceType"></label>
+        <select class="fsel" id="typeSel" data-key="type"></select>
+      </div>
+      <div class="ffield adv-only sort-field" id="sortField">
+        <label class="flabel" for="sortSel" data-ui="sort"></label>
+        <select class="fsel" id="sortSel" data-key="sort"></select>
       </div>
     </div>
+    <p class="filter-count" id="toolbarCount" aria-live="polite"></p>
   </div>
+
+  <section id="limitedSec">
+    <div class="sec-head"><h2 class="sec" data-ui="limitedTitle"></h2><p class="sec-sub" data-ui="limitedSub"></p></div>
+    <div class="limited-grid" id="limitedGrid"></div>
+    <div class="limited-empty" id="limitedEmpty" hidden></div>
+    <p class="limited-checked" id="limitedChecked"></p>
+  </section>
 
   <section id="picksSec">
     <div class="sec-head"><h2 class="sec" data-ui="picksTitle"></h2><p class="sec-sub" data-ui="picksSub"></p></div>
@@ -202,6 +274,16 @@ a{color:var(--accent2)}
   <section id="cmpSec" class="adv-only" hidden>
     <div class="sec-head"><h2 class="sec" data-ui="compareTitle"></h2><p class="sec-sub" data-ui="compareSub"></p></div>
     <div class="panel cmp-wrap" id="cmpPanel"></div>
+  </section>
+
+  <section id="techSec">
+    <div class="sec-head"><h2 class="sec" data-ui="techTitle"></h2><p class="sec-sub" data-ui="techSub"></p></div>
+    <div class="panel"><ul id="techList"></ul>
+      <div class="tech-links">
+        <a href="https://www.youtube.com/@LearnAIUseTechHK" target="_blank" rel="noopener" data-ui="techChannel"></a>
+        <a class="alt" href="https://ai-virtual-tv-network-hk.pages.dev" target="_blank" rel="noopener" data-ui="techSite"></a>
+      </div>
+    </div>
   </section>
 
   <section id="ghSec">
@@ -241,7 +323,7 @@ tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
  heroTitle:"軟件寶庫 SoftVault HK",
  heroSub:"Windows、macOS、iOS、Android、Linux 五個平台，好用又真免費嘅軟件一頁揀齊。只收真正免費或開源軟件，唔收試用版冒充免費；有可選付費功能會清楚標明。所有下載掣只去官方網站、官方商店（App Store／Google Play）、F-Droid、Flathub 或官方 GitHub。",
  statApps:"收錄軟件",statPlat:"個平台",statFree:"全部真免費／開源",statScan:"最近掃描",
- searchLabel:"搜尋軟件",searchPh:"搜尋：例如 密碼、截圖、PDF、筆記、地圖、播客…",clear:"清除",
+ searchLabel:"搜尋軟件",searchPh:"搜尋：密碼、截圖、PDF…",clear:"清除",
  platform:"平台",category:"用途",source:"來源",licenceType:"免費類型",sort:"排序",
  all:"全部",srcWeb:"官方網站",srcStore:"官方商店",srcGh:"GitHub 開源精選",srcFd:"F-Droid",srcFlat:"Flathub／Flatpak",
  typeOpen:"開源",typeFree:"免費（非開源）",typeOpenCore:"部分開源",
@@ -290,12 +372,26 @@ tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
   "Linux：優先用發行版軟件庫，或官方 Flatpak／Flathub 已驗證發佈者；PPA、AUR、第三方倉庫同 curl | sh 指令要先核實來源先好行。",
   "Linux：.deb／.rpm 要揀啱發行版、版本同 CPU 架構，唔好將 Ubuntu 套件硬裝去 Fedora／Arch；AppImage 要確認官方來源；Flatpak 權限可用 Flatseal 檢查。"],
  logTitle:"掃描日誌／最近更新",logSubTpl:"最近掃描日期：{d}。每日早上約 8:30 掃描一次版本、連結同免費狀態；有實質變化先更新呢頁並記低。",
- log:[["2026-12-24","五平台擴充：新增 Android 同 Linux，掃描 GitHub 開源、F-Droid、Flathub、AlternativeTo、Awesome／開源清單等來源搵候選，每款返官方來源核實真免費／開源、平台、授權同官方下載連結；新增 30 款，總數 66 款。"],
+ log:[["2026-12-24","目錄擴充：新增 20 款至 86 款，優先補 iOS（17→32）同 Android（30→45）缺口；每款返官方網站／商店／F-Droid／官方 GitHub 核實平台適用——原生版、網頁版、beta、自架、商店收費同系統要求逐項標明（例如 GeoGebra Linux 只係網頁版唔計原生、Organic Maps 桌面 beta 唔計、Nextcloud／Jellyfin 要伺服器先用到、Logseq 各平台成熟度唔同）。現有 66 款平台適用抽查，ONLYOFFICE 維持桌面版定位，唔冒充手機版。"],
+      ["2026-12-24","新增「限時免費」專區（唔計入 86 款常駐目錄）：只收官方來源核實嘅現行優惠，標明原價、截止、地區、領取方法同內購陷阱，過期自動隱藏、每日掃描移除。今日核實到 2 項（Back To Earth、The Drowned Hour）；資料矛盾或就快到期嘅優惠唔收。"],
+      ["2026-12-24","篩選全面改下拉式選單：一般模式平台／用途兩個大下拉，進階模式五個下拉（平台／用途／來源／免費類型／排序），手機兩欄緊湊排，清除重置全部。"],
+      ["2026-12-24","新增科技台專區，連結自家頻道《學 AI・用科技 HK》同電視台網站；掃描新發現同限免交科技台實測，實測片回連官方下載。"],
+      ["2026-12-24","五平台擴充：新增 Android 同 Linux，掃描 GitHub 開源、F-Droid、Flathub、AlternativeTo、Awesome／開源清單等來源搵候選，每款返官方來源核實真免費／開源、平台、授權同官方下載連結；新增 30 款，總數 66 款。"],
       ["2026-12-24","現有跨平台軟件逐款補回 Android／Linux 支援同陷阱位（例如 Anki Android 免費但 iOS 付費、Krita Android 平板 beta、Thunderbird 有 Android 無 iOS）；加入 Android 不明 APK／權限同 Linux 安裝方式安全提醒。"],
       ["2026-12-24","首次掃描完成：收錄 36 款，逐款核實官方下載連結、免費／開源狀態同最近維護日期。"],
       ["2026-12-24","標明陷阱位：Anki iOS 版要付費、GIMP 冇官方 App Store 版、Krita／Maccy／LosslessCut 商店版收費但官網版免費。"],
       ["2026-12-24","加入 GitHub 開源精選來源篩選，同「只有源碼／要自行架設」標示（Stirling-PDF）。"]],
  foot:"資料核實日期：2026-12-24。版本同免費狀態會變，下載前請以官方網站／商店頁面為準。本站冇廣告，唔收集你嘅資料；軟件名稱屬各自擁有者，本站冇使用佢哋嘅標誌圖片。",
+ statLimited:"限時免費（核實中）",serverReq:"需要伺服器／供應商帳戶先用到",
+ limitedTitle:"限時免費",limitedSub:"同常駐目錄分開，唔計入真免費／開源總數。只收官方商店／官網核實到嘅現行優惠，唔收序號、破解同要交信用卡嘅「試用」。",
+ limitedEmpty:"今日未有核實到嘅限時免費，每日掃描會再查。",
+ limitedCheckedTpl:"最後核實：{d}。過期優惠會自動隱藏，每日掃描會再查新優惠並移除過期項；領取前請喺官方商店確認仍顯示免費。",
+ deadlineLabel:"截止",origPriceLabel:"原價",regionLabel:"地區",claimLabel:"領取方法",keepLabel:"保留方式",trapLabel:"陷阱檢查",claimBtn:"去官方領取",
+ techTitle:"科技台專區：學 AI・用科技 HK",techSub:"自家頻道／姊妹項目（AI 電視網絡 HK 科技台），同軟件寶庫互惠互利。",
+ techList:["每日掃描搵到嘅新軟件同限時免費，會交科技台做開源實測／快訊題材。",
+  "科技台實測片會回連返嚟軟件卡嘅官方下載，睇完片即刻裝到啱用嘅。",
+  "頻道主打廣東話 AI 教學、科技新聞同公開考試溫習精讀。"],
+ techChannel:"去 YouTube 頻道睇片 ↗",techSite:"電視台網站（節目重溫／學習資源）↗",
  cats:{office:"辦公文件",browser:"瀏覽私隱",media:"影音圖片",learn:"學習研究",tools:"實用工具",security:"安全備份",comm:"溝通協作"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 ,
@@ -303,7 +399,7 @@ sc:{modeGeneral:"一般模式",modeAdvanced:"进阶模式",
  heroTitle:"软件宝库 SoftVault HK",
  heroSub:"Windows、macOS、iOS、Android、Linux 五个平台，好用又真免费的软件一页选齐。只收真正免费或开源软件，不收试用版冒充免费；有可选付费功能会清楚标明。所有下载按钮只去官方网站、官方商店（App Store／Google Play）、F-Droid、Flathub 或官方 GitHub。",
  statApps:"收录软件",statPlat:"个平台",statFree:"全部真免费／开源",statScan:"最近扫描",
- searchLabel:"搜索软件",searchPh:"搜索：例如 密码、截图、PDF、笔记、地图、播客…",clear:"清除",
+ searchLabel:"搜索软件",searchPh:"搜索：密码、截图、PDF…",clear:"清除",
  platform:"平台",category:"用途",source:"来源",licenceType:"免费类型",sort:"排序",
  all:"全部",srcWeb:"官方网站",srcStore:"官方商店",srcGh:"GitHub 开源精选",srcFd:"F-Droid",srcFlat:"Flathub／Flatpak",
  typeOpen:"开源",typeFree:"免费（非开源）",typeOpenCore:"部分开源",
@@ -352,12 +448,26 @@ sc:{modeGeneral:"一般模式",modeAdvanced:"进阶模式",
   "Linux：优先用发行版软件库，或官方 Flatpak／Flathub 已验证发布者；PPA、AUR、第三方仓库和 curl | sh 指令要先核实来源才运行。",
   "Linux：.deb／.rpm 要选对发行版、版本和 CPU 架构，不要把 Ubuntu 套件硬装到 Fedora／Arch；AppImage 要确认官方来源；Flatpak 权限可用 Flatseal 检查。"],
  logTitle:"扫描日志／最近更新",logSubTpl:"最近扫描日期：{d}。每日早上约 8:30 扫描一次版本、链接和免费状态；有实质变化才更新本页并记录。",
- log:[["2026-12-24","五平台扩充：新增 Android 和 Linux，扫描 GitHub 开源、F-Droid、Flathub、AlternativeTo、Awesome／开源清单等来源找候选，每款回官方来源核实真免费／开源、平台、授权和官方下载链接；新增 30 款，总数 66 款。"],
+ log:[["2026-12-24","目录扩充：新增 20 款至 86 款，优先补 iOS（17→32）和 Android（30→45）缺口；每款回官方网站／商店／F-Droid／官方 GitHub 核实平台适用——原生版、网页版、beta、自架、商店收费和系统要求逐项标明（例如 GeoGebra Linux 只是网页版不计原生、Organic Maps 桌面 beta 不计、Nextcloud／Jellyfin 要服务器才用到、Logseq 各平台成熟度不同）。现有 66 款平台适用抽查，ONLYOFFICE 维持桌面版定位，不冒充手机版。"],
+      ["2026-12-24","新增「限时免费」专区（不计入 86 款常驻目录）：只收官方来源核实的现行优惠，标明原价、截止、地区、领取方法和内购陷阱，过期自动隐藏、每日扫描移除。今日核实到 2 项（Back To Earth、The Drowned Hour）；资料矛盾或快到期的优惠不收。"],
+      ["2026-12-24","筛选全面改下拉式选单：一般模式平台／用途两个大下拉，进阶模式五个下拉（平台／用途／来源／免费类型／排序），手机两栏紧凑排，清除重置全部。"],
+      ["2026-12-24","新增科技台专区，连结自家频道《学 AI・用科技 HK》和电视台网站；扫描新发现和限免交科技台实测，实测片回连官方下载。"],
+      ["2026-12-24","五平台扩充：新增 Android 和 Linux，扫描 GitHub 开源、F-Droid、Flathub、AlternativeTo、Awesome／开源清单等来源找候选，每款回官方来源核实真免费／开源、平台、授权和官方下载链接；新增 30 款，总数 66 款。"],
       ["2026-12-24","现有跨平台软件逐款补回 Android／Linux 支持和陷阱位（例如 Anki Android 免费但 iOS 付费、Krita Android 平板 beta、Thunderbird 有 Android 无 iOS）；加入 Android 不明 APK／权限和 Linux 安装方式安全提醒。"],
       ["2026-12-24","首次扫描完成：收录 36 款，逐款核实官方下载链接、免费／开源状态和最近维护日期。"],
       ["2026-12-24","标明陷阱位：Anki iOS 版要付费、GIMP 没有官方 App Store 版、Krita／Maccy／LosslessCut 商店版收费但官网版免费。"],
       ["2026-12-24","加入 GitHub 开源精选来源筛选，和「只有源代码／要自行架设」标示（Stirling-PDF）。"]],
  foot:"资料核实日期：2026-12-24。版本和免费状态会变，下载前请以官方网站／商店页面为准。本站没有广告，不收集你的资料；软件名称属各自拥有者，本站没有使用他们的标志图片。",
+ statLimited:"限时免费（核实中）",serverReq:"需要服务器／供应商帐户才用到",
+ limitedTitle:"限时免费",limitedSub:"与常驻目录分开，不计入真免费／开源总数。只收官方商店／官网核实到的现行优惠，不收序号、破解和要交信用卡的「试用」。",
+ limitedEmpty:"今日未有核实到的限时免费，每日扫描会再查。",
+ limitedCheckedTpl:"最后核实：{d}。过期优惠会自动隐藏，每日扫描会再查新优惠并移除过期项；领取前请在官方商店确认仍显示免费。",
+ deadlineLabel:"截止",origPriceLabel:"原价",regionLabel:"地区",claimLabel:"领取方法",keepLabel:"保留方式",trapLabel:"陷阱检查",claimBtn:"去官方领取",
+ techTitle:"科技台专区：学 AI・用科技 HK",techSub:"自家频道／姊妹项目（AI 电视网络 HK 科技台），与软件宝库互惠互利。",
+ techList:["每日扫描找到的新软件和限时免费，会交科技台做开源实测／快讯题材。",
+  "科技台实测片会回连回来软件卡的官方下载，看完片即刻装到合用的。",
+  "频道主打广东话 AI 教学、科技新闻和公开考试温习精读。"],
+ techChannel:"去 YouTube 频道看片 ↗",techSite:"电视台网站（节目重温／学习资源）↗",
  cats:{office:"办公文件",browser:"浏览隐私",media:"影音图片",learn:"学习研究",tools:"实用工具",security:"安全备份",comm:"沟通协作"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 ,
@@ -365,7 +475,7 @@ en:{modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",
  heroTitle:"軟件寶庫 SoftVault HK",
  heroSub:"Genuinely free software for Windows, macOS, iOS, Android and Linux, picked on one page. Only truly free or open-source apps — no trials dressed up as free. Optional paid extras are clearly labelled, and every download button goes to the official website, an official store (App Store / Google Play), F-Droid, Flathub, or official GitHub.",
  statApps:"Apps listed",statPlat:"platforms",statFree:"All truly free / open source",statScan:"Last scan",
- searchLabel:"Search apps",searchPh:"Search: e.g. password, screenshot, PDF, notes, maps, podcasts…",clear:"Clear",
+ searchLabel:"Search apps",searchPh:"Search: password, PDF, notes…",clear:"Clear",
  platform:"Platform",category:"Category",source:"Source",licenceType:"Free type",sort:"Sort",
  all:"All",srcWeb:"Official website",srcStore:"Official stores",srcGh:"GitHub open-source picks",srcFd:"F-Droid",srcFlat:"Flathub / Flatpak",
  typeOpen:"Open source",typeFree:"Free (closed source)",typeOpenCore:"Partly open source",
@@ -414,12 +524,26 @@ en:{modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",
   "Linux: prefer your distribution's repository or a verified official Flatpak on Flathub; verify PPAs, AUR packages, third-party repos and curl | sh commands before running them.",
   "Linux: match .deb/.rpm packages to your distribution, version and CPU architecture — do not force Ubuntu packages onto Fedora/Arch; confirm AppImage sources; check Flatpak permissions with Flatseal."],
  logTitle:"Scan log / recent updates",logSubTpl:"Last scan: {d}. A scan runs daily at about 08:30 checking versions, links and free status; only real changes update this page and get logged.",
- log:[["2026-12-24","Five-platform expansion: Android and Linux added. Candidates were scanned from GitHub open source, F-Droid, Flathub, AlternativeTo and Awesome/open-source lists, then each was verified at its official source for free/open-source status, platforms, licence and official download link; 30 apps added, 66 in total."],
+ log:[["2026-12-24","Catalogue expanded by 20 to 86 apps, prioritising the iOS (17→32) and Android (30→45) gaps. Every addition was verified at its official website/store/F-Droid/official GitHub for platform applicability — native app vs web version vs beta vs self-hosted, store charges and system requirements labelled one by one (e.g. GeoGebra on Linux is web-only and not counted as native, Organic Maps desktop beta not counted, Nextcloud/Jellyfin need a server, Logseq maturity differs per platform). Existing 66 spot-checked; ONLYOFFICE stays desktop-only and is not presented as a mobile app."],
+      ["2026-12-24","New “Limited-time free” section (not counted in the 86-app permanent catalogue): only current offers verified from official sources, with usual price, deadline, region, claim method and in-app-purchase traps labelled; expired offers hide automatically and are removed by the daily scan. Two verified today (Back To Earth, The Drowned Hour); offers with conflicting data or expiring within hours were excluded."],
+      ["2026-12-24","Filters are now dropdown menus throughout: two large dropdowns (platform/category) in simple mode, five in advanced mode (platform/category/source/free type/sort), compact two-column layout on phones, Clear resets everything."],
+      ["2026-12-24","New tech-channel section linking our own channel “Learn AI, Use Tech HK” and the TV network website; scan finds and limited-time offers feed hands-on tests, which link back to official downloads."],
+      ["2026-12-24","Five-platform expansion: Android and Linux added. Candidates were scanned from GitHub open source, F-Droid, Flathub, AlternativeTo and Awesome/open-source lists, then each was verified at its official source for free/open-source status, platforms, licence and official download link; 30 apps added, 66 in total."],
       ["2026-12-24","Existing cross-platform apps rechecked one by one for Android/Linux support and traps (e.g. Anki free on Android but paid on iOS, Krita Android tablet beta, Thunderbird on Android but not iOS); added Android APK/permission and Linux install-method safety notes."],
       ["2026-12-24","First scan complete: 36 apps listed, each checked for official download link, free/open-source status and recent maintenance."],
       ["2026-12-24","Traps labelled: Anki on iOS is paid, GIMP has no official App Store build, and Krita/Maccy/LosslessCut store builds charge while the website builds are free."],
       ["2026-12-24","Added the GitHub open-source picks source filter and the “source only / self-hosted” label (Stirling-PDF)."]],
  foot:"Verified on 2026-12-24. Versions and free status change — always confirm on the official website or store page before downloading. No ads, no tracking of you; app names belong to their owners and no logo images are used.",
+ statLimited:"limited-time free (verified)",serverReq:"Needs a server / provider account",
+ limitedTitle:"Limited-time free",limitedSub:"Separate from the permanent catalogue below and not counted in the truly-free/open-source total. Only current offers verified at official stores or official websites — no serial numbers, cracks, or credit-card “trials”.",
+ limitedEmpty:"No verified limited-time-free offers today; the daily scan will check again.",
+ limitedCheckedTpl:"Last verified: {d}. Expired offers hide automatically and the daily scan removes them and checks for new ones; confirm it still shows as free in the official store before claiming.",
+ deadlineLabel:"Ends",origPriceLabel:"Usual price",regionLabel:"Region",claimLabel:"How to claim",keepLabel:"Keep or trial",trapLabel:"Trap check",claimBtn:"Claim at the official source",
+ techTitle:"Tech channel: Learn AI, Use Tech HK",techSub:"Our own channel / sister project (the tech channel of AI TV Network HK), working hand in hand with SoftVault.",
+ techList:["New apps and limited-time-free offers found by the daily scan become open-source hands-on tests and quick news items on the tech channel.",
+  "Hands-on videos link back to the official download on each app card, so you can install right after watching.",
+  "The channel focuses on Cantonese AI tutorials, tech news and public-exam revision deep-dives."],
+ techChannel:"Watch on YouTube ↗",techSite:"TV network website (replays / study resources) ↗",
  cats:{office:"Office & documents",browser:"Browser & privacy",media:"Media & images",learn:"Learning & research",tools:"Utilities",security:"Security & backup",comm:"Communication"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 };
@@ -756,6 +880,67 @@ APPS.push({"n": "DuckDuckGo Browser", "c": "browser", "p": "wmia", "s": "web sto
  who:["想要簡單私隱防護嘅新手", "想要简单隐私防护的新手", "beginners wanting simple privacy protection"],
  pro:["免費、設定簡單、追蹤攔截預設開啟", "免费、设置简单、追踪拦截预设开启", "free, simple setup, tracker blocking on by default"],
  con:["免費但非完全開源；冇 Linux 版；VPN 等訂閱服務係可選付費，瀏覽器本身唔使俾錢；Android 經 Google Play／F-Droid 安裝", "免费但非完全开源；没有 Linux 版；VPN 等订阅服务是可选付费，浏览器本身不必付钱；Android 经 Google Play／F-Droid 安装", "free but not fully open source; no Linux version; the VPN subscription is optional paid extras — the browser itself is free; on Android use Google Play/F-Droid"]});
+APPS.push({"n": "Brave Browser", "c": "browser", "p": "wmial", "s": "web store", "t": "open", "lic": "MPL-2.0", "url": "https://brave.com/compare/", "maint": "2026-12-22", "paid": 1, "d": ["基於 Chromium 嘅私隱瀏覽器，預設攔截廣告同追蹤，介面同 Chrome 相近易上手。", "基于 Chromium 的隐私浏览器，预设拦截广告和追踪，界面和 Chrome 相近易上手。", "Chromium-based privacy browser with ad/tracker blocking on by default and a familiar Chrome-like interface."], "who": ["想由 Chrome 轉過嚟又重視私隱嘅人", "想由 Chrome 转过来又重视隐私的人", "Chrome switchers who care about privacy"], "pro": ["五平台齊全、廣告追蹤攔截預設開啟、桌面支援 Chrome 外掛", "五平台齐全、广告追踪拦截预设开启、桌面支持 Chrome 插件", "all five platforms, blocking on by default, Chrome extensions on desktop"], "con": ["系統要求較高：Windows 10+、macOS 13+、Android 10+、iOS／iPadOS 18+，舊機可能裝唔到；Brave VPN 等係可選付費服務，唔買都用到；Linux 只支援官方列明嘅 64-bit 發行版，經官網指示安裝", "系统要求较高：Windows 10+、macOS 13+、Android 10+、iOS／iPadOS 18+，旧机可能装不到；Brave VPN 等是可选付费服务，不买都用到；Linux 只支持官方列明的 64-bit 发行版，经官网指示安装", "higher system requirements: Windows 10+, macOS 13+, Android 10+, iOS/iPadOS 18+ — older devices may not install it; Brave VPN etc. are optional paid services; on Linux only officially listed 64-bit distributions, installed via the official instructions"]});
+APPS.push({"n": "Onion Browser", "c": "browser", "p": "i", "s": "store", "t": "open", "lic": "Open source", "url": "https://apps.apple.com/us/app/onion-browser/id519296448", "maint": "2026-12-08", "paid": 1, "d": ["iOS 專用 Tor 瀏覽器，經 Tor 網絡上網隱藏 IP，開源免費。", "iOS 专用 Tor 浏览器，经 Tor 网络上网隐藏 IP，开源免费。", "Tor browser for iOS: browse via the Tor network to hide your IP, free and open source."], "who": ["iPhone／iPad 用戶、重視匿名瀏覽嘅人", "iPhone／iPad 用户、重视匿名浏览的人", "iPhone/iPad users who want anonymous browsing"], "pro": ["Tor 技術、開源、冇廣告", "Tor 技术、开源、没有广告", "Tor technology, open source, no ads"], "con": ["只有 iOS 版（要 iOS 15+），冇 Android／桌面版；速度較慢，部分網站會封鎖 Tor；內購只係自願打賞，唔俾都用到全部功能", "只有 iOS 版（要 iOS 15+），没有 Android／桌面版；速度较慢，部分网站会封锁 Tor；内购只是自愿打赏，不给都用到全部功能", "iOS only (iOS 15+), no Android/desktop version; slower, and some sites block Tor; in-app purchases are voluntary tips only"]});
+APPS.push({"n": "Organic Maps", "c": "tools", "p": "ia", "s": "store fdroid", "t": "open", "lic": "Apache-2.0 (app)", "url": "https://get.omaps.org", "maint": "2026-12", "pick": 1, "d": ["離線地圖導航，OpenStreetMap 資料，冇廣告冇追蹤，行山旅行駕駛都得。", "离线地图导航，OpenStreetMap 资料，没有广告没有追踪，行山旅行驾驶都可以。", "Offline maps and navigation from OpenStreetMap data, no ads or tracking, for hiking, travel and driving."], "who": ["行山、旅行、唔想俾地圖 App 追蹤嘅人", "行山、旅行、不想被地图 App 追踪的人", "hikers and travellers who dislike map-app tracking"], "pro": ["完全免費、離線地圖唔限下載、開源", "完全免费、离线地图不限下载、开源", "completely free, unlimited offline map downloads, open source"], "con": ["只有 iOS／Android 原生版（桌面版仍係 beta，唔計入支援）；iOS 要 15+；地圖由社群維護，偏遠路線出發前核對；即時交通資訊唔及商業地圖", "只有 iOS／Android 原生版（桌面版仍是 beta，不计入支持）；iOS 要 15+；地图由社群维护，偏远路线出发前核对；即时交通资讯不及商业地图", "native apps for iOS/Android only (desktop builds are beta and not counted); iOS 15+; community-maintained maps — check remote routes first; live traffic is weaker than commercial maps"]});
+APPS.push({"n": "FairScan", "c": "tools", "p": "a", "s": "fdroid store gh", "t": "open", "lic": "GPL-3.0", "url": "https://f-droid.org/packages/org.fairscan.app/", "maint": "2026-11", "repo": "https://github.com/pynicolas/FairScan", "d": ["Android 文件掃描器，影低文件自動裁邊調光，輸出 PDF，全部喺手機本地處理。", "Android 文件扫描器，拍下文件自动裁边调光，输出 PDF，全部在手机本地处理。", "Android document scanner: auto-crop and enhance photos of documents into PDFs, processed entirely on-device."], "who": ["要掃收據、合約、功課嘅 Android 用戶", "要扫收据、合约、功课的 Android 用户", "Android users scanning receipts, contracts or homework"], "pro": ["免費開源、冇廣告追蹤、權限要求少", "免费开源、没有广告追踪、权限要求少", "free and open source, no ads/tracking, minimal permissions"], "con": ["只有 Android 版（要 Android 8+ 同相機），冇 iOS 版，唔好裝同名 iOS App；經 F-Droid／Google Play／官方 GitHub 安裝", "只有 Android 版（要 Android 8+ 和相机），没有 iOS 版，不要装同名 iOS App；经 F-Droid／Google Play／官方 GitHub 安装", "Android only (Android 8+ and a camera), no iOS version — beware same-name iOS apps; install via F-Droid/Google Play/official GitHub"]});
+APPS.push({"n": "NetNewsWire", "c": "learn", "p": "mi", "s": "store gh", "t": "open", "lic": "MIT", "url": "https://apps.apple.com/sg/app/netnewswire-rss-reader/id1480640210", "maint": "2026-12", "repo": "https://github.com/Ranchero-Software/NetNewsWire/", "d": ["Mac 同 iPhone／iPad 嘅 RSS 閱讀器，訂閱網站同部落格更新，介面乾淨快速。", "Mac 和 iPhone／iPad 的 RSS 阅读器，订阅网站和部落格更新，界面干净快速。", "RSS reader for Mac and iPhone/iPad: follow websites and blogs in a clean, fast interface."], "who": ["鍾意睇新聞網站、部落格嘅 Apple 用戶", "喜欢看新闻网站、部落格的 Apple 用户", "Apple users who follow news sites and blogs"], "pro": ["免費開源、冇廣告、支援 iCloud 同步", "免费开源、没有广告、支持 iCloud 同步", "free and open source, no ads, iCloud sync"], "con": ["只有 macOS／iOS 版，冇 Windows／Android／Linux；iOS 要 18+，舊機裝唔到新版；部分第三方同步服務要付費，App 本身免費", "只有 macOS／iOS 版，没有 Windows／Android／Linux；iOS 要 18+，旧机装不到新版；部分第三方同步服务要付费，App 本身免费", "macOS/iOS only, no Windows/Android/Linux; iOS 18+ so older devices cannot install current versions; some third-party sync services charge, the app itself is free"]});
+APPS.push({"n": "calibre", "c": "learn", "p": "wml", "s": "web", "t": "open", "lic": "GPL-3.0", "url": "https://calibre-ebook.com/download_windows", "maint": "2026-12-18", "d": ["電子書管理神器：整理書庫、轉格式、傳去電子閱讀器，支援海量格式。", "电子书管理神器：整理书库、转格式、传去电子阅读器，支持海量格式。", "E-book manager: organise your library, convert formats and send books to your e-reader."], "who": ["有電子閱讀器、藏書多嘅人", "有电子阅读器、藏书多的人", "e-reader owners with large libraries"], "pro": ["免費開源、功能最齊、更新勤", "免费开源、功能最齐、更新勤", "free and open source, the most complete toolset, frequent updates"], "con": ["只有 Windows／macOS／Linux 桌面版，冇手機 App；新版要 Windows 10 1809+／macOS 15+，舊系統要裝舊版；介面較複雜，新手要啲時間學", "只有 Windows／macOS／Linux 桌面版，没有手机 App；新版要 Windows 10 1809+／macOS 15+，旧系统要装旧版；界面较复杂，新手要些时间学", "desktop only (Windows/macOS/Linux), no mobile app; current versions need Windows 10 1809+/macOS 15+, older systems need older releases; complex interface with a learning curve"]});
+APPS.push({"n": "KOReader", "c": "learn", "p": "al", "s": "gh fdroid flatpak", "t": "open", "lic": "AGPL-3.0", "url": "https://github.com/koreader/koreader/releases", "maint": "2026-08", "repo": "https://github.com/koreader/koreader", "d": ["為電子墨水閱讀器而設嘅閱讀軟件，PDF 重排、字典、筆記齊全，亦支援 Android 同 Linux。", "为电子墨水阅读器而设的阅读软件，PDF 重排、字典、笔记齐全，亦支持 Android 和 Linux。", "Reader built for e-ink devices with PDF reflow, dictionaries and notes; also runs on Android and Linux."], "who": ["Kindle／Kobo 用戶、睇 PDF 論文嘅人", "Kindle／Kobo 用户、看 PDF 论文的人", "Kindle/Kobo users and PDF readers"], "pro": ["免費開源、格式支援廣、排版控制細緻", "免费开源、格式支持广、排版控制细致", "free and open source, wide format support, fine typography control"], "con": ["冇 Windows／macOS／iOS 原生版（桌面只有 Linux，模擬器唔計）；Android 唔喺 Google Play，經 F-Droid 或官方 GitHub APK；Kindle 安裝可能要越獄，先睇官方 wiki", "没有 Windows／macOS／iOS 原生版（桌面只有 Linux，模拟器不计）；Android 不在 Google Play，经 F-Droid 或官方 GitHub APK；Kindle 安装可能要越狱，先看官方 wiki", "no native Windows/macOS/iOS version (desktop means Linux only; emulators do not count); Android is not on Google Play — use F-Droid or the official GitHub APK; Kindle installs may need a jailbreak, check the official wiki first"]});
+APPS.push({"n": "Wikipedia", "c": "learn", "p": "ia", "s": "store fdroid", "t": "open", "lic": "Open source (Wikimedia)", "url": "https://play.google.com/store/apps/details/Wikipedia?id=org.wikipedia&hl=en_US", "maint": "2026-12", "d": ["維基百科官方 App，離線閱讀清單、每日精選，冇廣告。", "维基百科官方 App，离线阅读清单、每日精选，没有广告。", "The official Wikipedia app with offline reading lists and daily picks, ad-free."], "who": ["學生、查資料嘅所有人", "学生、查资料的所有人", "students and anyone looking things up"], "pro": ["免費無廣告、開源、支援離線儲存文章", "免费无广告、开源、支持离线储存文章", "free, ad-free, open source, offline article saving"], "con": ["只有 iOS／Android App，電腦請用網頁版（唔計原生支援）；內容由社群編輯，重要決定要核對參考來源", "只有 iOS／Android App，电脑请用网页版（不计原生支持）；内容由社群编辑，重要决定要核对参考来源", "iOS/Android apps only — on computers use the website (not counted as native support); community-edited content, so check references for important decisions"]});
+APPS.push({"n": "Khan Academy", "c": "learn", "p": "ia", "s": "store", "t": "free", "lic": "Free (nonprofit)", "url": "https://play.google.com/store/apps/details?id=org.khanacademy.android", "maint": "2026-12", "paid": 1, "d": ["非牟利免費學習平台 App：數學、科學、程式等課程，練習同影片齊全。", "非牟利免费学习平台 App：数学、科学、程序等课程，练习和影片齐全。", "Nonprofit free-learning app: maths, science, computing courses with practice and videos."], "who": ["學生、家長、自學嘅人", "学生、家长、自学的人", "students, parents and self-learners"], "pro": ["課程免費、冇廣告、進度同步", "课程免费、没有广告、进度同步", "free courses, no ads, progress sync"], "con": ["只有 iOS／Android App（Android 9+／iOS 15+），電腦用網頁版；部分網站功能 App 冇；Khanmigo AI 導師係另一項付費兼地區受限服務，唔使買都用到免費課程", "只有 iOS／Android App（Android 9+／iOS 15+），电脑用网页版；部分网站功能 App 没有；Khanmigo AI 导师是另一项付费兼地区受限服务，不必买都用到免费课程", "iOS/Android apps only (Android 9+/iOS 15+), website on computers; some website features are missing in the app; Khanmigo AI tutor is a separate paid, region-restricted service — not needed for the free courses"]});
+APPS.push({"n": "GeoGebra Classic", "c": "learn", "p": "wmia", "s": "web store", "t": "opencore", "lic": "GeoGebra licence (non-commercial free)", "url": "https://www.geogebra.org/download", "maint": "2026-12-17", "d": ["互動數學軟件：幾何、代數、圖表、3D 一體，教學自學都啱。", "互动数学软件：几何、代数、图表、3D 一体，教学自学都合。", "Interactive maths software: geometry, algebra, graphing and 3D in one, for teaching and self-study."], "who": ["學生、數學老師", "学生、数学老师", "students and maths teachers"], "pro": ["非商業用途免費、功能深入、跨平台", "非商业用途免费、功能深入、跨平台", "free for non-commercial use, deep features, cross-platform"], "con": ["Linux 冇持續維護嘅官方原生版，請用網頁版（唔計原生支援），社群 Flatpak 版本舊要小心；商業用途可能要付費授權；經官網／官方商店安裝，唔好裝不明 APK", "Linux 没有持续维护的官方原生版，请用网页版（不计原生支持），社群 Flatpak 版本旧要小心；商业用途可能要付费授权；经官网／官方商店安装，不要装不明 APK", "no maintained official native Linux app — use the web version (not counted as native support) and beware the old community Flatpak; commercial use may need a paid licence; install only via the official site/stores, never unknown APKs"]});
+APPS.push({"n": "Ente Auth", "c": "security", "p": "wmial", "s": "web store fdroid gh", "t": "open", "lic": "AGPL-3.0", "url": "https://ente.com/help/auth/faq/installing", "maint": "2026-11", "d": ["兩步驗證碼 App，端對端加密同步，換機唔怕唔見驗證碼。", "两步验证码 App，端对端加密同步，换机不怕不见验证码。", "Two-factor code app with end-to-end encrypted sync, so switching phones cannot lose your codes."], "who": ["有開 2FA、成日換機嘅人", "有开 2FA、经常换机的人", "anyone with 2FA who switches devices"], "pro": ["五平台免費開源、加密備份同步免費、唔開帳戶都可離線用", "五平台免费开源、加密备份同步免费、不开帐户都可离线用", "free and open source on all five platforms, free encrypted sync/backup, works offline without an account"], "con": ["同步／雲端備份要開帳戶；網頁版只可睇碼，加入同管理要喺 App 做；Windows 10+／iOS 15+", "同步／云端备份要开帐户；网页版只可看码，加入和管理要在 App 做；Windows 10+／iOS 15+", "sync/cloud backup needs an account; the web viewer is read-only — add and manage codes in the apps; Windows 10+/iOS 15+"]});
+APPS.push({"n": "Orbot", "c": "security", "p": "mia", "s": "store fdroid", "t": "open", "lic": "BSD-3-Clause", "url": "https://play.google.com/store/apps/details?id=org.torproject.android", "maint": "2026-12", "d": ["將手機流量經 Tor 網絡傳送，隱藏 IP，Guardian Project 出品。", "把手机流量经 Tor 网络传送，隐藏 IP，Guardian Project 出品。", "Routes your phone traffic through the Tor network to hide your IP, by the Guardian Project."], "who": ["重視私隱嘅手機用戶", "重视隐私的手机用户", "privacy-conscious phone users"], "pro": ["免費開源、Mac／iOS／Android 都有", "免费开源、Mac／iOS／Android 都有", "free and open source for Mac, iOS and Android"], "con": ["冇 Windows／Linux 版；速度明顯較慢；iOS 版受 VPN 記憶體限制可能要重啟；登入個人帳戶仍可被識別，唔好當完全匿名", "没有 Windows／Linux 版；速度明显较慢；iOS 版受 VPN 记忆体限制可能要重启；登入个人帐户仍可被识别，不要当完全匿名", "no Windows/Linux version; noticeably slower; the iOS build may restart under VPN memory limits; logging into personal accounts can still identify you"]});
+APPS.push({"n": "Delta Chat", "c": "comm", "p": "wmial", "s": "web store fdroid flatpak gh", "t": "open", "lic": "GPL-3.0-or-later", "url": "https://delta.chat/download", "maint": "2026-11", "repo": "https://github.com/deltachat/deltachat-desktop", "d": ["建基於電郵標準嘅加密訊息 App，唔使電話號碼，五平台齊全。", "建基于电邮标准的加密讯息 App，不必电话号码，五平台齐全。", "Encrypted messenger built on email standards — no phone number needed, all five platforms."], "who": ["重視私隱、唔想俾電話號碼嘅人", "重视隐私、不想给电话号码的人", "privacy-minded users avoiding phone numbers"], "pro": ["免費開源、端對端加密、冇中央帳戶綁定", "免费开源、端对端加密、没有中央帐户绑定", "free and open source, end-to-end encrypted, no central account lock-in"], "con": ["冇網頁版；桌面安裝檔唔會自動更新，建議用 Microsoft Store／Homebrew／Flatpak；系統要求 Windows 10／macOS 12+／Android 5+／iOS 15.6+", "没有网页版；桌面安装档不会自动更新，建议用 Microsoft Store／Homebrew／Flatpak；系统要求 Windows 10／macOS 12+／Android 5+／iOS 15.6+", "no web client; desktop installers do not auto-update — prefer Microsoft Store/Homebrew/Flatpak; needs Windows 10/macOS 12+/Android 5+/iOS 15.6+"]});
+APPS.push({"n": "Ice Cubes for Mastodon", "c": "comm", "p": "mi", "s": "store", "t": "open", "lic": "Open source", "url": "https://apps.apple.com/hk/app/ice-cubes-for-mastodon/id6444915884?l=en-GB", "maint": "2026-10", "paid": 1, "d": ["Mastodon 社交平台嘅 iPhone／iPad／Mac 客戶端，介面流暢功能齊。", "Mastodon 社交平台的 iPhone／iPad／Mac 客户端，界面流畅功能齐。", "Mastodon client for iPhone, iPad and Mac with a smooth, complete interface."], "who": ["用 Mastodon 嘅 Apple 用戶", "用 Mastodon 的 Apple 用户", "Apple users on Mastodon"], "pro": ["免費開源、原生設計、支援多帳戶", "免费开源、原生设计、支持多帐户", "free and open source, native design, multi-account"], "con": ["只有 iOS／macOS，要 iOS 18.5+／macOS 15.5+，舊機裝唔到；要先有 Mastodon 帳戶同揀伺服器；內購係自願支持訂閱／打賞，唔俾都用到", "只有 iOS／macOS，要 iOS 18.5+／macOS 15.5+，旧机装不到；要先有 Mastodon 帐户和选服务器；内购是自愿支持订阅／打赏，不给都用到", "iOS/macOS only, needing iOS 18.5+/macOS 15.5+ — older devices cannot install it; requires a Mastodon account and server choice; in-app purchases are optional supporter subscription/tips"]});
+APPS.push({"n": "Standard Notes", "c": "office", "p": "wmial", "s": "web store", "t": "open", "lic": "AGPL-3.0", "url": "https://standardnotes.com/download/windows", "maint": "2026-11", "paid": 1, "d": ["端對端加密筆記，免費版已包無限裝置同步，私隱優先。", "端对端加密笔记，免费版已包无限装置同步，隐私优先。", "End-to-end encrypted notes; even the free plan syncs unlimited devices, privacy first."], "who": ["筆記有敏感內容嘅人", "笔记有敏感内容的人", "anyone with sensitive notes"], "pro": ["五平台免費開源、加密同步唔使俾錢", "五平台免费开源、加密同步不必付钱", "free and open source on all five platforms, encrypted sync included free"], "con": ["進階編輯器同功能要付費計劃；加密密碼唔見咗救唔返，冇得重設；Linux 官方版係 AppImage，Android 經 Google Play 或官網 APK", "进阶编辑器和功能要付费计划；加密密码不见了救不回，没得重设；Linux 官方版是 AppImage，Android 经 Google Play 或官网 APK", "advanced editors/features need paid plans; a lost encryption password cannot be reset; official Linux build is an AppImage, Android via Google Play or the official APK"]});
+APPS.push({"n": "Logseq", "c": "office", "p": "wmial", "s": "gh store fdroid", "t": "open", "lic": "AGPL-3.0", "url": "http://github.com/logseq/logseq/releases", "maint": "2026-12", "paid": 1, "repo": "https://github.com/logseq/logseq", "d": ["大綱式知識管理筆記，雙向連結，檔案存自己裝置；新資料庫版仍係 beta。", "大纲式知识管理笔记，双向连结，档案存自己装置；新资料库版仍是 beta。", "Outliner-style knowledge notes with bidirectional links, stored on your device; the new database version is still beta."], "who": ["整理知識、做研究筆記嘅人", "整理知识、做研究笔记的人", "knowledge organisers and researchers"], "pro": ["免費開源、本地優先、外掛豐富", "免费开源、本地优先、插件丰富", "free and open source, local-first, rich plugins"], "con": ["各平台成熟度唔同：桌面經官方 GitHub，iOS App Store 係檔案版，Android 唔喺 Google Play 要經 F-Droid／官方 APK；新 DB 版係 beta 可能唔見資料，要備份；官方同步係可選付費", "各平台成熟度不同：桌面经官方 GitHub，iOS App Store 是档案版，Android 不在 Google Play 要经 F-Droid／官方 APK；新 DB 版是 beta 可能不见资料，要备份；官方同步是可选付费", "maturity differs per platform: desktop via official GitHub, iOS App Store is the file-graph app, Android is not on Google Play (F-Droid/official APK); the new DB version is beta and may lose data — back up; official sync is optional paid"]});
+APPS.push({"n": "PDFsam Basic", "c": "office", "p": "wml", "s": "web", "t": "open", "lic": "AGPL-3.0", "url": "https://pdfsam.org/download-pdfsam-basic/", "maint": "2026-11-19", "paid": 1, "d": ["離線 PDF 合併、分割、旋轉、抽頁，唔使上傳去陌生網站。", "离线 PDF 合并、分割、旋转、抽页，不必上传到陌生网站。", "Offline PDF merge, split, rotate and extract — no uploading to unknown websites."], "who": ["成日處理 PDF 嘅辦公室／學生", "经常处理 PDF 的办公室／学生", "offices and students handling PDFs"], "pro": ["免費開源、冇水印冇檔案大小限制、本地處理", "免费开源、没有水印没有档案大小限制、本地处理", "free and open source, no watermark or file-size limits, local processing"], "con": ["只有 Windows／macOS／Linux 桌面版，冇手機／網頁版；要 64-bit 系統（Windows 10+／macOS 11+）；PDFsam Enhanced／Visual 係另售付費產品，Basic 本身免費", "只有 Windows／macOS／Linux 桌面版，没有手机／网页版；要 64-bit 系统（Windows 10+／macOS 11+）；PDFsam Enhanced／Visual 是另售付费产品，Basic 本身免费", "desktop only (Windows/macOS/Linux), no mobile/web version; needs 64-bit systems (Windows 10+/macOS 11+); PDFsam Enhanced/Visual are separate paid products, Basic itself is free"]});
+APPS.push({"n": "Nextcloud", "c": "security", "p": "wmial", "s": "web store fdroid flatpak", "t": "open", "lic": "AGPL-3.0 (server)", "url": "https://nextcloud.com/install/", "maint": "2026-12-10", "paid": 1, "server": 1, "d": ["自架雲端檔案同步同協作，客戶端五平台齊全，資料自己話事。", "自架云端档案同步和协作，客户端五平台齐全，资料自己话事。", "Self-hosted cloud file sync and collaboration with clients on all five platforms — your data, your rules."], "who": ["想自己掌控檔案同步嘅人／團隊", "想自己掌控档案同步的人／团队", "people and teams wanting control of file sync"], "pro": ["客戶端同社群伺服器免費開源、功能可擴充", "客户端和社群服务器免费开源、功能可扩充", "clients and community server are free and open source, extensible"], "con": ["要有伺服器先用到：自己架設（主要 Linux）或向供應商租用，唔係裝個 App 就得；企業支援同託管服務要付費；桌面要 Windows 10+／macOS 12+", "要有服务器才用到：自己架设（主要 Linux）或向供应商租用，不是装个 App 就得；企业支援和托管服务要付费；桌面要 Windows 10+／macOS 12+", "needs a server first: self-host (mainly Linux) or rent from a provider — installing the app alone is not enough; enterprise support and hosting cost money; desktop needs Windows 10+/macOS 12+"]});
+APPS.push({"n": "Jellyfin", "c": "media", "p": "wmial", "s": "web store fdroid flatpak", "t": "open", "lic": "GPL-2.0 (server)", "url": "https://jellyfin.org/downloads/clients/?type=Desktop", "maint": "2026-10", "server": 1, "d": ["自架影音伺服器加五平台客戶端，串流自己嘅電影音樂相片，冇訂閱費。", "自架影音服务器加五平台客户端，串流自己的电影音乐相片，没有订阅费。", "Self-hosted media server plus clients on all five platforms: stream your own films, music and photos with no subscription."], "who": ["有大量影音收藏、想串流去各裝置嘅人", "有大量影音收藏、想串流到各装置的人", "anyone streaming a large media collection to their devices"], "pro": ["完全免費開源、冇進階付費牆", "完全免费开源、没有进阶付费墙", "completely free and open source, no premium paywall"], "con": ["要先有 Jellyfin 伺服器（自己架或用家人嘅），淨裝客戶端冇嘢睇；遙距存取、轉碼同保安要自己管理；第三方客戶端質素參差，優先官方", "要先有 Jellyfin 服务器（自己架或用家人的），只装客户端没有东西看；遥距存取、转码和保安要自己管理；第三方客户端质素参差，优先官方", "needs a Jellyfin server first (your own or family) — the client alone has nothing to play; remote access, transcoding and security are yours to manage; third-party clients vary, prefer official ones"]});
+APPS.push({"n": "Fossify Gallery", "c": "media", "p": "a", "s": "fdroid store", "t": "open", "lic": "GPL-3.0", "url": "https://f-droid.org/packages/org.fossify.gallery/", "maint": "2026-11", "d": ["Android 相片影片相簿，本地管理同簡單編輯，冇廣告冇追蹤。", "Android 相片影片相簿，本地管理和简单编辑，没有广告没有追踪。", "Android photo/video gallery with local management and simple editing, no ads or tracking."], "who": ["唔想相簿 App 追蹤嘅 Android 用戶", "不想相簿 App 追踪的 Android 用户", "Android users who dislike gallery tracking"], "pro": ["免費開源、離線運作、唔使帳戶", "免费开源、离线运作、不必帐户", "free and open source, offline, no account"], "con": ["只有 Android 版（要 Android 8+），冇 iOS／桌面版；冇雲端備份，相片要另做備份", "只有 Android 版（要 Android 8+），没有 iOS／桌面版；没有云端备份，相片要另做备份", "Android only (Android 8+), no iOS/desktop version; no cloud backup — back up photos separately"]});
+
+var LIMITED=[
+{n:"Back To Earth",plat:"iOS / iPadOS 15+",expires:"2026-12-27T00:00:00+08:00",url:"https://apps.apple.com/us/app/back-to-earth/id744268902",
+ d:["太空街機遊戲，2014 年經典重製，24 個任務加無限模式，期間下載完整版免費保留。","太空街机游戏，2014 年经典重制，24 个任务加无限模式，期间下载完整版免费保留。","Space arcade game, a rebuilt 2014 classic with 24 missions and an endless mode — download in the window and keep the full game free."],
+ orig:["之後 US$0.99（各地價格不同）","之后 US$0.99（各地价格不同）","US$0.99 afterwards (varies by region)"],
+ deadline:["2026-12-26（開發者只公布日期，未公布截止時間／時區；本站 2026-12-27 00:00 香港時間起自動隱藏，建議提早領取）","2026-12-26（开发者只公布日期，未公布截止时间／时区；本站 2026-12-27 00:00 香港时间起自动隐藏，建议提早领取）","26 Dec 2026 (developer announced the date only, no cut-off time/timezone; this page auto-hides it from 27 Dec 2026 00:00 Hong Kong time — claim early)"],
+ region:["全球 App Store（以你地區商店顯示為準）","全球 App Store（以你地区商店显示为准）","App Store worldwide (confirm in your regional store)"],
+ claim:["App Store 開 Back To Earth 頁面，撳「取得」，確認顯示免費先下載","App Store 打开 Back To Earth 页面，点「获取」，确认显示免费才下载","Open Back To Earth on the App Store, tap Get, and confirm it shows as free before downloading"],
+ keep:["限定期間下載後永久保留完整遊戲，唔係試用","限定期期间下载后永久保留完整游戏，不是试用","Download in the window and keep the full game permanently — not a trial"],
+ trap:["冇廣告、冇內購、冇訂閱、唔使登記帳戶；見到價格即係優惠已完","没有广告、没有内购、没有订阅、不必登记帐户；看到价格即是优惠已完","No ads, in-app purchases, subscription or sign-up; if you see a price, the offer has ended"]},
+{n:"The Drowned Hour",plat:"Android",expires:"2027-01-04T00:00:00+08:00",url:"https://drownedhour.com/christmas-sale",
+ d:["Lovecraft 風格骰子 Roguelite 遊戲，聖誕限免，期間下載永久保留連未來更新。","Lovecraft 风格骰子 Roguelite 游戏，圣诞限免，期间下载永久保留连未来更新。","Lovecraftian dice roguelite, free for Christmas — download in the window and keep it with all future updates."],
+ orig:["通常 £1.99","通常 £1.99","Usually £1.99"],
+ deadline:["2027-01-03（開發者官網只公布日期，未公布截止時間／時區；本站 2027-01-04 00:00 香港時間起自動隱藏，建議提早領取）","2027-01-03（开发者官网只公布日期，未公布截止时间／时区；本站 2027-01-04 00:00 香港时间起自动隐藏，建议提早领取）","3 Jan 2027 (developer's official site announced the date only, no cut-off time/timezone; this page auto-hides it from 4 Jan 2027 00:00 Hong Kong time — claim early)"],
+ region:["Google Play（供應地區同價格以你地區商店為準）","Google Play（供应地区和价格以你地区商店为准）","Google Play (availability and price per your regional store)"],
+ claim:["經開發者官網連結去 Google Play 安裝，確認顯示免費先下載","经开发者官网连结去 Google Play 安装，确认显示免费才下载","Follow the developer site link to Google Play and confirm it shows as free before installing"],
+ keep:["限定期間下載後永久保留，連未來更新，唔係試用","限定期期间下载后永久保留，连未来更新，不是试用","Download in the window and keep it permanently with future updates — not a trial"],
+ trap:["冇廣告、冇內購；唔好喺其他網站下載 APK，見到價格即係優惠已完","没有广告、没有内购；不要在其他网站下载 APK，看到价格即是优惠已完","No ads or in-app purchases; never download APKs from other sites; if you see a price, the offer has ended"]}
+];
+function activeLimited(){var now=Date.now();return LIMITED.filter(function(o){return new Date(o.expires).getTime()>now;});}
+function renderLimited(){
+  var list=activeLimited();
+  var grid=document.getElementById("limitedGrid"),empty=document.getElementById("limitedEmpty");
+  empty.hidden=list.length>0;empty.textContent=t().limitedEmpty;
+  grid.innerHTML=list.map(function(o){
+    function row(label,val){return "<div><dt>"+esc(label)+"</dt><dd>"+esc(val)+"</dd></div>";}
+    var h='<article class="limited-card"><h3>'+esc(o.n)+'</h3>';
+    h+='<p class="deadline">⏰ '+esc(t().deadlineLabel)+"："+esc(L(o.deadline))+"</p>";
+    h+="<p>"+esc(L(o.d))+"</p><dl>";
+    h+=row(t().origPriceLabel,L(o.orig));
+    h+=row(t().platform,o.plat);
+    h+=row(t().regionLabel,L(o.region));
+    h+=row(t().claimLabel,L(o.claim));
+    h+=row(t().keepLabel,L(o.keep));
+    h+=row(t().trapLabel,L(o.trap));
+    h+='</dl><div class="card-actions"><a class="dl" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(t().claimBtn)+" ↗</a></div></article>";
+    return h;
+  }).join("");
+  document.getElementById("limitedChecked").textContent=t().limitedCheckedTpl.replace("{d}",VERIFIED);
+}
+
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function t(){return UI[LANG];}
 function L(a){return a[LI[LANG]];}
@@ -764,26 +949,29 @@ function typeLabel(a){return a.t==="open"?t().freeOpen:(a.t==="opencore"?t().ope
 function relUrl(a){return a.rel||(a.repo?a.repo+"/releases":null);}
 function platBadges(a){return a.p.split("").map(function(p){return '<span class="badge">'+esc(t().plats[p])+"</span>";}).join("");}
 
-function chipRow(elId,items,key){
-  var row=document.getElementById(elId);
-  row.querySelectorAll("button").forEach(function(b){b.remove();});
-  items.forEach(function(it){
-    var b=document.createElement("button");b.type="button";b.className="chip"+(it.gh?" gh":"");
-    b.textContent=it.label;b.setAttribute("aria-pressed",state[key]===it.value?"true":"false");
-    b.addEventListener("click",function(){state[key]=it.value;render();});
-    row.appendChild(b);
-  });
+function fillSelect(id,items,key){
+  var sel=document.getElementById(id);
+  sel.innerHTML=items.map(function(it){
+    return '<option value="'+esc(it.value)+'">'+esc(it.label)+"</option>";
+  }).join("");
+  sel.value=state[key];
+  markActive(sel);
+}
+function markActive(sel){
+  var key=sel.getAttribute("data-key");
+  var isDefault=(key==="sort")?state[key]==="pick":state[key]==="all";
+  sel.parentNode.classList.toggle("is-active",!isDefault);
+  var opt=sel.options[sel.selectedIndex];
+  if(opt)sel.title=opt.textContent;
 }
 function renderFilters(){
-  chipRow("platRow",[{value:"all",label:t().all},{value:"w",label:"Windows"},{value:"m",label:"macOS"},{value:"i",label:"iOS"},{value:"a",label:"Android"},{value:"l",label:"Linux"}],"plat");
+  fillSelect("platSel",[{value:"all",label:t().all},{value:"w",label:"Windows"},{value:"m",label:"macOS"},{value:"i",label:"iOS"},{value:"a",label:"Android"},{value:"l",label:"Linux"}],"plat");
   var cats=[{value:"all",label:t().all}];
   Object.keys(t().cats).forEach(function(k){cats.push({value:k,label:t().cats[k]});});
-  chipRow("catRow",cats,"cat");
-  chipRow("srcRow",[{value:"all",label:t().all},{value:"web",label:t().srcWeb},{value:"store",label:t().srcStore},{value:"fdroid",label:t().srcFd},{value:"flatpak",label:t().srcFlat},{value:"gh",label:t().srcGh,gh:true}],"src");
-  chipRow("typeRow",[{value:"all",label:t().all},{value:"open",label:t().typeOpen},{value:"free",label:t().typeFree},{value:"opencore",label:t().typeOpenCore}],"type");
-  var sel=document.getElementById("sortSel");
-  sel.options[0].textContent=t().sortPick;sel.options[1].textContent=t().sortName;sel.options[2].textContent=t().sortRecent;
-  sel.value=state.sort;
+  fillSelect("catSel",cats,"cat");
+  fillSelect("srcSel",[{value:"all",label:t().all},{value:"web",label:t().srcWeb},{value:"store",label:t().srcStore},{value:"fdroid",label:t().srcFd},{value:"flatpak",label:t().srcFlat},{value:"gh",label:t().srcGh}],"src");
+  fillSelect("typeSel",[{value:"all",label:t().all},{value:"open",label:t().typeOpen},{value:"free",label:t().typeFree},{value:"opencore",label:t().typeOpenCore}],"type");
+  fillSelect("sortSel",[{value:"pick",label:t().sortPick},{value:"name",label:t().sortName},{value:"recent",label:t().sortRecent}],"sort");
 }
 function filtered(){
   var q=state.q.trim().toLowerCase();
@@ -808,6 +996,7 @@ function cardHtml(a){
   var badges=platBadges(a)+'<span class="badge free">'+esc(typeLabel(a))+"</span>";
   if(a.paid)badges+='<span class="badge paid">'+esc(t().paidOpt)+"</span>";
   if(a.selfhost)badges+='<span class="badge selfhost">'+esc(t().selfHost)+"</span>";
+  if(a.server)badges+='<span class="badge selfhost">'+esc(t().serverReq)+"</span>";
   var h='<article class="card" id="card-'+esc(a.n.replace(/[^A-Za-z0-9]/g,""))+'">';
   h+='<div class="card-head"><div class="mono" style="background:'+CATCOLOR[a.c]+'" aria-hidden="true">'+esc(mono(a.n))+'</div><div><h3>'+esc(a.n)+'</h3><div class="cat">'+esc(t().cats[a.c])+"</div></div></div>";
   h+='<div class="badges">'+badges+"</div>";
@@ -833,6 +1022,7 @@ function cardHtml(a){
 function renderGrid(){
   var list=filtered();
   document.getElementById("count").textContent=t().countTpl.replace("{n}",list.length).replace("{total}",APPS.length);
+  document.getElementById("toolbarCount").textContent=document.getElementById("count").textContent;
   document.getElementById("grid").innerHTML=list.map(cardHtml).join("");
   var empty=document.getElementById("empty");
   empty.hidden=list.length>0;empty.textContent=t().empty;
@@ -847,8 +1037,8 @@ function renderGrid(){
 }
 function renderPicks(){
   var picks=APPS.filter(function(a){return a.pick;});
-  document.getElementById("picks").innerHTML=picks.map(function(a){
-    return '<button type="button" class="pick" data-pick="'+esc(a.n)+'"><span class="mono" style="background:'+CATCOLOR[a.c]+'" aria-hidden="true">'+esc(mono(a.n))+'</span><span><span class="pn">'+esc(a.n)+'</span><br><span class="pc">'+esc(t().cats[a.c])+" · "+a.p.split("").map(function(p){return t().plats[p];}).join("/")+"</span></span></button>";
+  document.getElementById("picks").innerHTML=picks.map(function(a,i){
+    return '<button type="button" class="pick" data-pick="'+esc(a.n)+'"><span class="mono" style="background:'+CATCOLOR[a.c]+'" aria-hidden="true">'+esc(mono(a.n))+'</span><span class="pick-main"><span class="pn-row"><span class="pn">'+esc(a.n)+'</span><span class="rank" aria-hidden="true">'+(i+1)+'</span></span><span class="pc">'+esc(t().cats[a.c])+'</span><span class="pbadges">'+platBadges(a)+"</span></span></button>";
   }).join("");
   document.querySelectorAll("[data-pick]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -868,7 +1058,7 @@ function renderCompare(){
   sec.hidden=false;
   function row(label,fn){return "<tr><th>"+esc(label)+"</th>"+apps.map(function(a){return "<td>"+fn(a)+"</td>";}).join("")+"</tr>";}
   var h='<table class="cmp"><tr><th></th>'+apps.map(function(a){return "<th>"+esc(a.n)+"</th>";}).join("")+"</tr>";
-  h+=row(t().cmpPlatform,function(a){return esc(a.p.split("").map(function(p){return t().plats[p];}).join(" / "));});
+  h+=row(t().cmpPlatform,function(a){return '<span class="pbadges">'+platBadges(a)+"</span>";});
   h+=row(t().cmpType,function(a){return esc(typeLabel(a))+(a.paid?" · "+esc(t().paidOpt):"");});
   h+=row(t().cmpWho,function(a){return esc(L(a.who));});
   h+=row(t().pro.replace(/[:：] ?$/,""),function(a){return esc(L(a.pro));});
@@ -892,6 +1082,7 @@ function renderStatic(){
     '<span class="stat"><b>'+APPS.length+"</b> "+esc(t().statApps)+"</span>"+
     '<span class="stat"><b>5</b> '+esc(t().statPlat)+"</span>"+
     '<span class="stat">'+esc(t().statFree)+"</span>"+
+    '<span class="stat"><b>'+activeLimited().length+"</b> "+esc(t().statLimited)+"</span>"+
     '<span class="stat">'+esc(t().statScan)+" <b>"+VERIFIED+"</b></span>";
   document.getElementById("searchLabel").textContent=t().searchLabel;
   document.getElementById("q").placeholder=t().searchPh;
@@ -899,6 +1090,7 @@ function renderStatic(){
   document.querySelectorAll("[data-ui]").forEach(function(el){
     var k=el.getAttribute("data-ui");if(t()[k])el.textContent=t()[k];
   });
+  fillList("techList",t().techList);
   fillList("ghList",t().ghList);
   fillList("criteriaList",t().criteriaList);
   fillList("diffList",t().diffList);
@@ -916,7 +1108,7 @@ function renderStatic(){
   });
   document.body.className=MODE;
 }
-function render(){renderStatic();renderFilters();renderPicks();renderGrid();renderCompare();}
+function render(){renderStatic();renderLimited();renderFilters();renderPicks();renderGrid();renderCompare();}
 
 document.querySelectorAll("[data-lang]").forEach(function(b){
   b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");render();});
@@ -929,7 +1121,12 @@ document.getElementById("clearBtn").addEventListener("click",function(){
   state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};
   document.getElementById("q").value="";render();
 });
-document.getElementById("sortSel").addEventListener("change",function(e){state.sort=e.target.value;renderGrid();});
+document.querySelectorAll("select.fsel").forEach(function(sel){
+  sel.addEventListener("change",function(){
+    state[sel.getAttribute("data-key")]=sel.value;
+    markActive(sel);renderGrid();
+  });
+});
 render();
 </script>
 </body>
