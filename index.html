@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>軟件寶庫 SoftVault HK｜Windows、macOS、iOS、Android、Linux 免費軟件</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#edf1f4; --surface:#ffffff; --surface2:#e7edf1; --ink:#14202b; --muted:#4e5f6d;
+  --line:#cfd9e1; --accent:#0a6b5e; --accent-ink:#ffffff; --accent2:#2c4f92;
+  --brand:#0d2b3e; --brand2:#0a6b5e; --gold:#c98a1b;
+  --warn-bg:#fdf0d7; --warn-ink:#75500c; --good-bg:#dff0e9; --good-ink:#0a5a4e;
+  --chip-bg:#ffffff; --shadow:0 1px 2px rgba(16,38,54,.07),0 10px 28px rgba(16,38,54,.07);
+  --shadow-hover:0 2px 4px rgba(16,38,54,.08),0 16px 36px rgba(16,38,54,.13);
+  --radius:16px; --radius-s:11px; --fs:16px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0c131a; --surface:#16212c; --surface2:#1d2b39; --ink:#e9eff5; --muted:#a9bac8;
+    --line:#2a3a49; --accent:#2cb39e; --accent-ink:#05231d; --accent2:#93b4ea;
+    --brand:#0a1c29; --brand2:#0f4a40; --gold:#e0aa45;
+    --warn-bg:#3a2f16; --warn-ink:#f2cd7e; --good-bg:#11332c; --good-ink:#7fd8c3;
+    --chip-bg:#16212c; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35);
+    --shadow-hover:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.55;
+  font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+body.general{--fs:18px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:8px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:8px 16px;min-height:40px;border-radius:999px;font-weight:650;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.hero{margin-top:18px;background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#f2f7f5;
+  border-radius:22px;padding:26px 26px 22px;box-shadow:var(--shadow)}
+.brand{display:flex;gap:16px;align-items:center}
+.brand-mark{flex:0 0 auto;width:62px;height:62px;border-radius:17px;display:flex;align-items:center;justify-content:center;
+  font-weight:850;font-size:24px;letter-spacing:.03em;color:#0d2b3e;
+  background:linear-gradient(150deg,#f4c95d,#e0aa45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.25)}
+.hero h1{margin:0;font-size:clamp(27px,5.2vw,42px);line-height:1.15;font-weight:850;letter-spacing:.01em}
+.hero p{margin:12px 0 0;color:#cfe0da;max-width:52em;font-size:1.02em}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 2px}
+.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#eef5f2;
+  border-radius:999px;padding:7px 15px;font-size:.94em;font-weight:650}
+.stat b{color:#f4c95d;font-size:1.12em;margin-right:2px}
+.toolbar{position:sticky;top:64px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
+  backdrop-filter:blur(10px);padding:12px 0 10px;margin-top:6px;border-bottom:1px solid var(--line)}
+.searchrow{display:flex;gap:8px}
+.searchrow input{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:1.05em;box-shadow:var(--shadow)}
+.searchrow input:focus{border-color:var(--accent);outline:none}
+.clearbtn{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:0 18px;min-height:48px;font-weight:650}
+.filters{margin-top:11px;display:flex;flex-direction:column;gap:9px}
+.frow{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.flabel{font-weight:750;min-width:4.6em;color:var(--muted);font-size:.93em}
+.chip{border:1.5px solid var(--line);background:var(--chip-bg);border-radius:999px;padding:8px 15px;min-height:42px;font-weight:650;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.gh[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+select.sortsel{padding:9px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);min-height:42px;font-weight:650}
+body.general .adv-only{display:none!important}
+section{margin-top:38px}
+.sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+h2.sec{font-size:1.5em;margin:0;font-weight:820;letter-spacing:.01em}
+.sec-sub{color:var(--muted);margin:0}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(205px,100%),1fr));gap:11px;counter-reset:pick}
+.pick{position:relative;display:flex;gap:11px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px;box-shadow:var(--shadow);min-height:68px;width:100%;min-width:0;transition:box-shadow .15s,border-color .15s}
+.pick::after{counter-increment:pick;content:counter(pick);position:absolute;top:8px;right:11px;
+  font-weight:850;font-size:.92em;color:var(--gold)}
+.pick>span:last-child{min-width:0;overflow-wrap:break-word;padding-right:14px}
+.pick:hover{border-color:var(--accent);box-shadow:var(--shadow-hover)}
+.pick .pn{font-weight:780;line-height:1.3}
+.pick .pc{display:block;font-size:.84em;color:var(--muted);margin-top:2px}
+.mono{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-weight:850;color:#fff;font-size:17px;letter-spacing:.02em;box-shadow:inset 0 -8px 14px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(325px,100%),1fr));gap:16px;margin-top:16px}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:19px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .15s,border-color .15s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:var(--shadow-hover)}
+.card.flash{outline:3px solid var(--accent);outline-offset:2px}
+.card-head{display:flex;gap:12px;align-items:center}
+.card-head h3{margin:0;font-size:1.24em;line-height:1.25;font-weight:800}
+.card-head .cat{color:var(--muted);font-size:.89em;font-weight:600}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:.81em;font-weight:720;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);overflow-wrap:anywhere;max-width:100%}
+.badge.free{background:var(--good-bg);color:var(--good-ink);border-color:transparent}
+.badge.paid{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.badge.selfhost{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
+.card p{margin:0}
+.card .who{color:var(--muted)}
+.card .who b,.card .pro b,.card .con b{color:var(--ink)}
+.card .pro{color:var(--good-ink)}
+.card .con{color:var(--warn-ink)}
+.meta{font-size:.9em;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:3px}
+.meta a{color:var(--accent2);font-weight:650}
+.card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:7px}
+.dl{flex:1;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:760;
+  border-radius:12px;padding:13px 14px;min-height:48px;display:flex;align-items:center;justify-content:center}
+.dl:hover{filter:brightness(1.09)}
+.cmpbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:0 16px;min-height:48px;font-weight:650}
+.cmpbtn[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.count{font-weight:750;margin:0;color:var(--accent)}
+.empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted);margin-top:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+.panel h3{margin:0 0 6px;font-size:1.12em}
+.panel ul{margin:8px 0;padding-left:1.3em}
+.panel li{margin:7px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.cmp-wrap{overflow-x:auto}
+table.cmp{border-collapse:collapse;width:100%}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+@media (max-width:640px){table.cmp th,table.cmp td{padding:8px 7px;font-size:.92em}}
+table.cmp th{background:var(--surface2)}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.log li:last-child{border-bottom:0}
+.log time{font-weight:780;color:var(--accent);white-space:nowrap}
+footer{margin-top:44px;color:var(--muted);font-size:.92em;border-top:1px solid var(--line);padding-top:16px}
+a{color:var(--accent2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:760px){
+  .toolbar{top:60px}
+  .hero{padding:20px 18px 18px;border-radius:18px}
+  .brand-mark{width:50px;height:50px;font-size:20px;border-radius:14px}
+  .flabel{min-width:3.4em}
+  .chip{padding:8px 12px;min-height:42px}
+  .seg button{padding:8px 11px}
+  .sec-head{flex-direction:column;gap:3px;align-items:flex-start}
+}
+@media (max-width:480px){
+  .topbar{position:static}
+  .toolbar{top:0}
+  .hero h1{font-size:26px}
+  .brand{gap:12px}
+  .stat{padding:6px 11px}
+}
+</style>
+</head>
+<body class="general">
+<div class="topbar"><div class="topbar-in">
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="tc" aria-pressed="true">繁體</button>
+    <button type="button" data-lang="sc" aria-pressed="false">简体</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <div class="seg" role="group" id="modeSeg">
+    <button type="button" data-mode="general" aria-pressed="true" id="modeGeneral"></button>
+    <button type="button" data-mode="advanced" aria-pressed="false" id="modeAdvanced"></button>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">SV</div><h1 id="heroTitle"></h1></div>
+    <p id="heroSub"></p>
+    <div class="stats" id="stats"></div>
+  </header>
+  <div class="toolbar">
+    <div class="searchrow">
+      <label class="sr-only" for="q" id="searchLabel"></label>
+      <input id="q" type="search" autocomplete="off" />
+      <button type="button" class="clearbtn" id="clearBtn"></button>
+    </div>
+    <div class="filters">
+      <div class="frow" id="platRow"><span class="flabel" data-ui="platform"></span></div>
+      <div class="frow" id="catRow"><span class="flabel" data-ui="category"></span></div>
+      <div class="frow adv-only" id="srcRow"><span class="flabel" data-ui="source"></span></div>
+      <div class="frow adv-only" id="typeRow"><span class="flabel" data-ui="licenceType"></span></div>
+      <div class="frow adv-only">
+        <span class="flabel" data-ui="sort"></span>
+        <select class="sortsel" id="sortSel" aria-label="Sort">
+          <option value="pick"></option><option value="name"></option><option value="recent"></option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <section id="picksSec">
+    <div class="sec-head"><h2 class="sec" data-ui="picksTitle"></h2><p class="sec-sub" data-ui="picksSub"></p></div>
+    <div class="picks" id="picks"></div>
+  </section>
+
+  <section id="listSec">
+    <div class="sec-head"><h2 class="sec" data-ui="listTitle"></h2><p class="count" id="count" aria-live="polite"></p></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden></div>
+  </section>
+
+  <section id="cmpSec" class="adv-only" hidden>
+    <div class="sec-head"><h2 class="sec" data-ui="compareTitle"></h2><p class="sec-sub" data-ui="compareSub"></p></div>
+    <div class="panel cmp-wrap" id="cmpPanel"></div>
+  </section>
+
+  <section id="ghSec">
+    <div class="sec-head"><h2 class="sec" data-ui="ghTitle"></h2><p class="sec-sub" data-ui="ghSub"></p></div>
+    <div class="panel"><ul id="ghList"></ul></div>
+  </section>
+
+  <section id="criteriaSec">
+    <div class="sec-head"><h2 class="sec" data-ui="criteriaTitle"></h2><p class="sec-sub" data-ui="criteriaSub"></p></div>
+    <div class="cols">
+      <div class="panel"><h3 data-ui="criteriaHow"></h3><ul id="criteriaList"></ul></div>
+      <div class="panel"><h3 data-ui="criteriaDiff"></h3><ul id="diffList"></ul></div>
+    </div>
+  </section>
+
+  <section id="safeSec">
+    <div class="sec-head"><h2 class="sec" data-ui="safeTitle"></h2></div>
+    <div class="panel"><ul id="safeList"></ul></div>
+  </section>
+
+  <section id="logSec">
+    <div class="sec-head"><h2 class="sec" data-ui="logTitle"></h2><p class="sec-sub" id="logSub"></p></div>
+    <div class="panel"><ul class="log" id="logList"></ul></div>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+var VERIFIED="2026-12-24";
+var LANG="tc", MODE="general";
+var state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};
+var compare=[];
+
+var UI={
+tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
+ heroTitle:"軟件寶庫 SoftVault HK",
+ heroSub:"Windows、macOS、iOS、Android、Linux 五個平台，好用又真免費嘅軟件一頁揀齊。只收真正免費或開源軟件，唔收試用版冒充免費；有可選付費功能會清楚標明。所有下載掣只去官方網站、官方商店（App Store／Google Play）、F-Droid、Flathub 或官方 GitHub。",
+ statApps:"收錄軟件",statPlat:"個平台",statFree:"全部真免費／開源",statScan:"最近掃描",
+ searchLabel:"搜尋軟件",searchPh:"搜尋：例如 密碼、截圖、PDF、筆記、地圖、播客…",clear:"清除",
+ platform:"平台",category:"用途",source:"來源",licenceType:"免費類型",sort:"排序",
+ all:"全部",srcWeb:"官方網站",srcStore:"官方商店",srcGh:"GitHub 開源精選",srcFd:"F-Droid",srcFlat:"Flathub／Flatpak",
+ typeOpen:"開源",typeFree:"免費（非開源）",typeOpenCore:"部分開源",
+ sortPick:"新手推薦優先",sortName:"名稱 A–Z",sortRecent:"最近有更新",
+ picksTitle:"新手必裝",picksSub:"唔知裝乜好？先裝呢幾款，日常九成需要都搞掂。撳一下即刻跳去介紹。",
+ listTitle:"全部軟件",countTpl:"顯示 {n} / {total} 款",
+ empty:"搵唔到符合條件嘅軟件。試吓清除搜尋，或者揀返「全部」。",
+ who:"適合：",pro:"優點：",con:"注意：",
+ freeOpen:"免費・開源",freeOnly:"免費",openCore:"免費・部分開源",
+ paidOpt:"有可選付費",selfHost:"只有源碼／要自行架設，唔可直接安裝",
+ download:"去官方下載",downloadGh:"去 GitHub Releases 下載",viewSelfHost:"查看官方倉庫／架設說明",viewRepo:"官方倉庫",viewRel:"Releases 下載頁",
+ licence:"授權",maint:"最近發布／維護",verified:"資料核實",
+ compare:"加入比較",compareOn:"已加入比較",compareTitle:"軟件比較",compareSub:"喺進階模式撳「加入比較」，最多揀 3 款並排睇清楚。",
+ cmpPlatform:"支援平台",cmpType:"免費類型",cmpWho:"適合邊類人",cmpCon:"限制／注意",cmpLink:"官方下載",
+ ghTitle:"GitHub 開源精選點揀、點下載先安全",
+ ghSub:"GitHub 上面有好多好用嘅開源軟件，但亦有冒牌倉庫。用進階模式嘅「來源：GitHub 開源精選」篩選，就只睇呢批經核實、仍有維護嘅項目。",
+ ghList:["只由官方倉庫嘅 Releases 頁下載安裝檔，唔好撳不明網站俾嘅連結。",
+  "核對倉庫擁有者名稱係咪同官方網站寫嘅一致，提防差一個字母嘅冒牌倉庫。",
+  "Windows／Mac 彈「未簽署程式」警告唔一定係病毒，但要先確認檔案真係嚟自官方 Releases 先好繼續。",
+  "倉庫有提供校驗碼（checksum／SHA-256）或簽名就核對一次，唔好亂行不明安裝腳本。",
+  "星數高唔等於質素保證；我哋睇嘅係最近有冇發布新版、問題有冇人跟進。",
+  "標明「只有源碼／要自行架設」嘅項目唔係㩒兩下就裝到，新手請跳過。",
+  "Android 喺 GitHub 下載 APK 前要核對係官方倉庫；F-Droid 版同 GitHub 版簽名可能唔同，唔可以互相覆蓋更新，揀定一個來源用到底。"],
+ criteriaTitle:"我哋點揀軟件",
+ criteriaSub:"參考同類目錄站（替代品比較、必裝包、開源清單）嘅好模式，但內容同評語全部自己寫，唔抄襲。",
+ criteriaHow:"揀選準則",
+ criteriaList:["真免費先入選：試用版、功能閹割版一律唔收；可選付費要標明。",
+  "仍有維護：最近一年內有新版本或官方仍在更新，先會收錄。",
+  "官方渠道：只連官方網站、官方商店（App Store／Google Play／Microsoft Store）、F-Droid 官方頁、Flathub 或官方 GitHub。",
+  "一類唔堆砌：同一用途只揀最值得用嘅一至兩款，唔好令人揀到眼花。",
+  "講清代價：限制、私隱注意、要唔要開帳戶，全部寫明先俾人下載。",
+  "同一軟件唔同平台可能唔同價、唔同功能（例如 Anki、Cryptomator、OsmAnd、Krita），逐個平台核實同標明。"],
+ criteriaDiff:"同同類站有乜唔同",
+ diffList:["只收真免費／開源，冇廣告、冇付費牆、冇「下載器」陷阱連結。",
+  "繁體中文（香港用字）、簡體中文、英文三語齊全，即時切換。",
+  "一般模式大字大掣，長者同新手都用到；進階模式先出詳細篩選同比較。",
+  "每日掃描一次版本、連結同免費狀態變化，有變先更新並記入掃描日誌。"],
+ safeTitle:"安全下載提醒",
+ safeList:["只去官方網站、官方商店、F-Droid、Flathub 或官方 GitHub，唔好用不明下載站——好多會綁埋廣告軟件。",
+  "搜尋引擎第一個結果可能係廣告，入站前睇清楚網域名稱啱唔啱。",
+  "同名軟件喺 App Store 可能係第三方冒牌版；核對開發者名稱先好裝（例如 GIMP 官方冇出 App Store 版）。",
+  "安裝時如彈出要裝其他「推薦」軟件，記得取消勾選。",
+  "裝完保持更新；舊版本可能有已知保安漏洞。",
+  "Android：只經 Google Play、F-Droid、官方網站或官方 GitHub 安裝，唔好亂裝不明 APK、破解版或來歷不明嘅「免費版」。",
+  "Android：安裝前睇權限——手電筒、計算機唔應該要求通訊錄、短訊、無障礙或裝置管理員權限；同時留意廣告、追蹤器同內購，F-Droid 嘅 anti-feature 標示可作參考。",
+  "Linux：優先用發行版軟件庫，或官方 Flatpak／Flathub 已驗證發佈者；PPA、AUR、第三方倉庫同 curl | sh 指令要先核實來源先好行。",
+  "Linux：.deb／.rpm 要揀啱發行版、版本同 CPU 架構，唔好將 Ubuntu 套件硬裝去 Fedora／Arch；AppImage 要確認官方來源；Flatpak 權限可用 Flatseal 檢查。"],
+ logTitle:"掃描日誌／最近更新",logSubTpl:"最近掃描日期：{d}。每日早上約 8:30 掃描一次版本、連結同免費狀態；有實質變化先更新呢頁並記低。",
+ log:[["2026-12-24","五平台擴充：新增 Android 同 Linux，掃描 GitHub 開源、F-Droid、Flathub、AlternativeTo、Awesome／開源清單等來源搵候選，每款返官方來源核實真免費／開源、平台、授權同官方下載連結；新增 30 款，總數 66 款。"],
+      ["2026-12-24","現有跨平台軟件逐款補回 Android／Linux 支援同陷阱位（例如 Anki Android 免費但 iOS 付費、Krita Android 平板 beta、Thunderbird 有 Android 無 iOS）；加入 Android 不明 APK／權限同 Linux 安裝方式安全提醒。"],
+      ["2026-12-24","首次掃描完成：收錄 36 款，逐款核實官方下載連結、免費／開源狀態同最近維護日期。"],
+      ["2026-12-24","標明陷阱位：Anki iOS 版要付費、GIMP 冇官方 App Store 版、Krita／Maccy／LosslessCut 商店版收費但官網版免費。"],
+      ["2026-12-24","加入 GitHub 開源精選來源篩選，同「只有源碼／要自行架設」標示（Stirling-PDF）。"]],
+ foot:"資料核實日期：2026-12-24。版本同免費狀態會變，下載前請以官方網站／商店頁面為準。本站冇廣告，唔收集你嘅資料；軟件名稱屬各自擁有者，本站冇使用佢哋嘅標誌圖片。",
+ cats:{office:"辦公文件",browser:"瀏覽私隱",media:"影音圖片",learn:"學習研究",tools:"實用工具",security:"安全備份",comm:"溝通協作"},
+ plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
+,
+sc:{modeGeneral:"一般模式",modeAdvanced:"进阶模式",
+ heroTitle:"软件宝库 SoftVault HK",
+ heroSub:"Windows、macOS、iOS、Android、Linux 五个平台，好用又真免费的软件一页选齐。只收真正免费或开源软件，不收试用版冒充免费；有可选付费功能会清楚标明。所有下载按钮只去官方网站、官方商店（App Store／Google Play）、F-Droid、Flathub 或官方 GitHub。",
+ statApps:"收录软件",statPlat:"个平台",statFree:"全部真免费／开源",statScan:"最近扫描",
+ searchLabel:"搜索软件",searchPh:"搜索：例如 密码、截图、PDF、笔记、地图、播客…",clear:"清除",
+ platform:"平台",category:"用途",source:"来源",licenceType:"免费类型",sort:"排序",
+ all:"全部",srcWeb:"官方网站",srcStore:"官方商店",srcGh:"GitHub 开源精选",srcFd:"F-Droid",srcFlat:"Flathub／Flatpak",
+ typeOpen:"开源",typeFree:"免费（非开源）",typeOpenCore:"部分开源",
+ sortPick:"新手推荐优先",sortName:"名称 A–Z",sortRecent:"最近有更新",
+ picksTitle:"新手必装",picksSub:"不知道装什么好？先装这几款，日常九成需要都搞定。点一下即刻跳到介绍。",
+ listTitle:"全部软件",countTpl:"显示 {n} / {total} 款",
+ empty:"找不到符合条件的软件。试试清除搜索，或者选回「全部」。",
+ who:"适合：",pro:"优点：",con:"注意：",
+ freeOpen:"免费・开源",freeOnly:"免费",openCore:"免费・部分开源",
+ paidOpt:"有可选付费",selfHost:"只有源代码／要自行架设，不可直接安装",
+ download:"去官方下载",downloadGh:"去 GitHub Releases 下载",viewSelfHost:"查看官方仓库／架设说明",viewRepo:"官方仓库",viewRel:"Releases 下载页",
+ licence:"授权",maint:"最近发布／维护",verified:"资料核实",
+ compare:"加入比较",compareOn:"已加入比较",compareTitle:"软件比较",compareSub:"在进阶模式点「加入比较」，最多选 3 款并排看清楚。",
+ cmpPlatform:"支持平台",cmpType:"免费类型",cmpWho:"适合哪类人",cmpCon:"限制／注意",cmpLink:"官方下载",
+ ghTitle:"GitHub 开源精选怎么选、怎么下载才安全",
+ ghSub:"GitHub 上有很多好用的开源软件，但也有冒牌仓库。用进阶模式的「来源：GitHub 开源精选」筛选，就只看这批经核实、仍有维护的项目。",
+ ghList:["只由官方仓库的 Releases 页下载安装档，不要点不明网站给的链接。",
+  "核对仓库拥有者名称是否与官方网站写的一致，提防差一个字母的冒牌仓库。",
+  "Windows／Mac 弹「未签名程序」警告不一定是病毒，但要先确认档案真的来自官方 Releases 才继续。",
+  "仓库有提供校验码（checksum／SHA-256）或签名就核对一次，不要乱运行不明安装脚本。",
+  "星数高不等于质量保证；我们看的是最近有没有发布新版、问题有没有人跟进。",
+  "标明「只有源代码／要自行架设」的项目不是点两下就装到，新手请跳过。",
+  "Android 在 GitHub 下载 APK 前要核对是官方仓库；F-Droid 版和 GitHub 版签名可能不同，不可以互相覆盖更新，选定一个来源用到底。"],
+ criteriaTitle:"我们怎么选软件",
+ criteriaSub:"参考同类目录站（替代品比较、必装包、开源清单）的好模式，但内容和评语全部自己写，不抄袭。",
+ criteriaHow:"挑选准则",
+ criteriaList:["真免费先入选：试用版、功能阉割版一律不收；可选付费要标明。",
+  "仍有维护：最近一年内有新版本或官方仍在更新，才会收录。",
+  "官方渠道：只连官方网站、官方商店（App Store／Google Play／Microsoft Store）、F-Droid 官方页、Flathub 或官方 GitHub。",
+  "一类不堆砌：同一用途只选最值得用的一至两款，不要让人选到眼花。",
+  "讲清代价：限制、隐私注意、要不要开帐户，全部写明才让人下载。",
+  "同一软件不同平台可能不同价、不同功能（例如 Anki、Cryptomator、OsmAnd、Krita），逐个平台核实和标明。"],
+ criteriaDiff:"与同类站有什么不同",
+ diffList:["只收真免费／开源，没有广告、没有付费墙、没有「下载器」陷阱链接。",
+  "繁体中文（香港用字）、简体中文、英文三语齐全，即时切换。",
+  "一般模式大字大按钮，长者和新手都用到；进阶模式才出详细筛选和比较。",
+  "每日扫描一次版本、链接和免费状态变化，有变才更新并记入扫描日志。"],
+ safeTitle:"安全下载提醒",
+ safeList:["只去官方网站、官方商店、F-Droid、Flathub 或官方 GitHub，不要用不明下载站——很多会捆绑广告软件。",
+  "搜索引擎第一个结果可能是广告，进站前看清楚域名是否正确。",
+  "同名软件在 App Store 可能是第三方冒牌版；核对开发者名称才安装（例如 GIMP 官方没有出 App Store 版）。",
+  "安装时如弹出要装其他「推荐」软件，记得取消勾选。",
+  "装完保持更新；旧版本可能有已知安全漏洞。",
+  "Android：只经 Google Play、F-Droid、官方网站或官方 GitHub 安装，不要乱装不明 APK、破解版或来历不明的「免费版」。",
+  "Android：安装前看权限——手电筒、计算器不应该要求通讯录、短信、无障碍或装置管理员权限；同时留意广告、追踪器和内购，F-Droid 的 anti-feature 标示可作参考。",
+  "Linux：优先用发行版软件库，或官方 Flatpak／Flathub 已验证发布者；PPA、AUR、第三方仓库和 curl | sh 指令要先核实来源才运行。",
+  "Linux：.deb／.rpm 要选对发行版、版本和 CPU 架构，不要把 Ubuntu 套件硬装到 Fedora／Arch；AppImage 要确认官方来源；Flatpak 权限可用 Flatseal 检查。"],
+ logTitle:"扫描日志／最近更新",logSubTpl:"最近扫描日期：{d}。每日早上约 8:30 扫描一次版本、链接和免费状态；有实质变化才更新本页并记录。",
+ log:[["2026-12-24","五平台扩充：新增 Android 和 Linux，扫描 GitHub 开源、F-Droid、Flathub、AlternativeTo、Awesome／开源清单等来源找候选，每款回官方来源核实真免费／开源、平台、授权和官方下载链接；新增 30 款，总数 66 款。"],
+      ["2026-12-24","现有跨平台软件逐款补回 Android／Linux 支持和陷阱位（例如 Anki Android 免费但 iOS 付费、Krita Android 平板 beta、Thunderbird 有 Android 无 iOS）；加入 Android 不明 APK／权限和 Linux 安装方式安全提醒。"],
+      ["2026-12-24","首次扫描完成：收录 36 款，逐款核实官方下载链接、免费／开源状态和最近维护日期。"],
+      ["2026-12-24","标明陷阱位：Anki iOS 版要付费、GIMP 没有官方 App Store 版、Krita／Maccy／LosslessCut 商店版收费但官网版免费。"],
+      ["2026-12-24","加入 GitHub 开源精选来源筛选，和「只有源代码／要自行架设」标示（Stirling-PDF）。"]],
+ foot:"资料核实日期：2026-12-24。版本和免费状态会变，下载前请以官方网站／商店页面为准。本站没有广告，不收集你的资料；软件名称属各自拥有者，本站没有使用他们的标志图片。",
+ cats:{office:"办公文件",browser:"浏览隐私",media:"影音图片",learn:"学习研究",tools:"实用工具",security:"安全备份",comm:"沟通协作"},
+ plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
+,
+en:{modeGeneral:"Simple mode",modeAdvanced:"Advanced mode",
+ heroTitle:"軟件寶庫 SoftVault HK",
+ heroSub:"Genuinely free software for Windows, macOS, iOS, Android and Linux, picked on one page. Only truly free or open-source apps — no trials dressed up as free. Optional paid extras are clearly labelled, and every download button goes to the official website, an official store (App Store / Google Play), F-Droid, Flathub, or official GitHub.",
+ statApps:"Apps listed",statPlat:"platforms",statFree:"All truly free / open source",statScan:"Last scan",
+ searchLabel:"Search apps",searchPh:"Search: e.g. password, screenshot, PDF, notes, maps, podcasts…",clear:"Clear",
+ platform:"Platform",category:"Category",source:"Source",licenceType:"Free type",sort:"Sort",
+ all:"All",srcWeb:"Official website",srcStore:"Official stores",srcGh:"GitHub open-source picks",srcFd:"F-Droid",srcFlat:"Flathub / Flatpak",
+ typeOpen:"Open source",typeFree:"Free (closed source)",typeOpenCore:"Partly open source",
+ sortPick:"Beginner picks first",sortName:"Name A–Z",sortRecent:"Recently updated",
+ picksTitle:"Beginner essentials",picksSub:"Not sure where to start? Install these first — they cover most everyday needs. Tap one to jump to its card.",
+ listTitle:"All apps",countTpl:"Showing {n} of {total} apps",
+ empty:"No app matches. Try clearing the search or choosing “All”.",
+ who:"Good for: ",pro:"Strengths: ",con:"Watch out: ",
+ freeOpen:"Free · Open source",freeOnly:"Free",openCore:"Free · Partly open source",
+ paidOpt:"Optional paid extras",selfHost:"Source only / self-hosted — not directly installable",
+ download:"Official download",downloadGh:"Download from GitHub Releases",viewSelfHost:"View official repo / setup guide",viewRepo:"Official repo",viewRel:"Releases page",
+ licence:"Licence",maint:"Latest release / maintenance",verified:"Verified",
+ compare:"Compare",compareOn:"In comparison",compareTitle:"Compare apps",compareSub:"In advanced mode, tap “Compare” on up to 3 apps to see them side by side.",
+ cmpPlatform:"Platforms",cmpType:"Free type",cmpWho:"Good for",cmpCon:"Limits / cautions",cmpLink:"Official download",
+ ghTitle:"GitHub open-source picks: choosing and downloading safely",
+ ghSub:"GitHub hosts many excellent open-source apps — and some impostor repos. Use the advanced “Source: GitHub open-source picks” filter to see only this verified, still-maintained set.",
+ ghList:["Download installers only from the official repo's Releases page, never from links on unknown sites.",
+  "Check the repo owner name matches what the official website says — impostors often differ by one letter.",
+  "An “unsigned program” warning on Windows/Mac does not automatically mean malware, but confirm the file really came from the official Releases first.",
+  "If the repo publishes checksums (SHA-256) or signatures, verify them; never run unknown install scripts.",
+  "Star counts are not a quality guarantee; we look at recent releases and whether issues get answered.",
+  "Items labelled “source only / self-hosted” are not click-and-install — beginners should skip them.",
+  "On Android, verify the GitHub repo is official before installing an APK; F-Droid and GitHub builds may be signed differently and cannot update over each other — stick to one source."],
+ criteriaTitle:"How we choose apps",
+ criteriaSub:"We borrow good patterns from similar catalogues (alternative comparisons, starter packs, open-source lists) but write every description and judgement ourselves.",
+ criteriaHow:"Selection criteria",
+ criteriaList:["Truly free first: no trials, no crippled editions; optional paid extras must be labelled.",
+  "Still maintained: a new release within roughly the last year, or clearly active official updates.",
+  "Official channels only: official website, official stores (App Store / Google Play / Microsoft Store), official F-Droid pages, Flathub, or official GitHub.",
+  "No pile-ups: one or two best picks per job, so choosing stays easy.",
+  "Costs stated up front: limits, privacy notes and account requirements are shown before you download.",
+  "The same app can cost or behave differently per platform (e.g. Anki, Cryptomator, OsmAnd, Krita) — checked and labelled platform by platform."],
+ criteriaDiff:"How this differs from similar sites",
+ diffList:["Only truly free/open-source apps — no ads, no paywall, no “downloader” trap links.",
+  "Full Traditional Chinese (Hong Kong wording), Simplified Chinese and English, switchable instantly.",
+  "Simple mode uses large text and buttons for older and new users; detailed filters and comparison live in advanced mode.",
+  "A daily scan checks versions, links and free status; real changes update this page and the scan log."],
+ safeTitle:"Safe downloading",
+ safeList:["Use only the official website, official stores, F-Droid, Flathub or official GitHub — unknown download portals often bundle adware.",
+  "The first search result may be an ad; check the domain name before entering.",
+  "Same-name App Store copies can be third-party impostors; check the developer name (for example, GIMP has no official App Store build).",
+  "If an installer offers extra “recommended” software, untick it.",
+  "Keep apps updated; old versions may carry known security flaws.",
+  "Android: install only from Google Play, F-Droid, the official website or official GitHub — never random APKs, cracked builds or mystery “free” versions.",
+  "Android: check permissions first — a torch or calculator should not ask for contacts, SMS, accessibility or device-admin rights; also watch for ads, trackers and in-app purchases (F-Droid anti-feature labels help).",
+  "Linux: prefer your distribution's repository or a verified official Flatpak on Flathub; verify PPAs, AUR packages, third-party repos and curl | sh commands before running them.",
+  "Linux: match .deb/.rpm packages to your distribution, version and CPU architecture — do not force Ubuntu packages onto Fedora/Arch; confirm AppImage sources; check Flatpak permissions with Flatseal."],
+ logTitle:"Scan log / recent updates",logSubTpl:"Last scan: {d}. A scan runs daily at about 08:30 checking versions, links and free status; only real changes update this page and get logged.",
+ log:[["2026-12-24","Five-platform expansion: Android and Linux added. Candidates were scanned from GitHub open source, F-Droid, Flathub, AlternativeTo and Awesome/open-source lists, then each was verified at its official source for free/open-source status, platforms, licence and official download link; 30 apps added, 66 in total."],
+      ["2026-12-24","Existing cross-platform apps rechecked one by one for Android/Linux support and traps (e.g. Anki free on Android but paid on iOS, Krita Android tablet beta, Thunderbird on Android but not iOS); added Android APK/permission and Linux install-method safety notes."],
+      ["2026-12-24","First scan complete: 36 apps listed, each checked for official download link, free/open-source status and recent maintenance."],
+      ["2026-12-24","Traps labelled: Anki on iOS is paid, GIMP has no official App Store build, and Krita/Maccy/LosslessCut store builds charge while the website builds are free."],
+      ["2026-12-24","Added the GitHub open-source picks source filter and the “source only / self-hosted” label (Stirling-PDF)."]],
+ foot:"Verified on 2026-12-24. Versions and free status change — always confirm on the official website or store page before downloading. No ads, no tracking of you; app names belong to their owners and no logo images are used.",
+ cats:{office:"Office & documents",browser:"Browser & privacy",media:"Media & images",learn:"Learning & research",tools:"Utilities",security:"Security & backup",comm:"Communication"},
+ plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
+};
+var LI={tc:0,sc:1,en:2};
+var CATCOLOR={office:"#31559f",browser:"#0b6e63",media:"#9a4a12",learn:"#5b4a9e",tools:"#33691e",security:"#8e2f45",comm:"#14618c"};
+var APPS=[];
+APPS.push({n:"LibreOffice",c:"office",p:"wml",s:"web flatpak",t:"open",lic:"MPL-2.0",url:"https://www.libreoffice.org/download/",maint:"2026-12-22",pick:1,
+ d:["免費辦公套裝：文書、試算表、簡報、繪圖一應俱全，可開 Word／Excel／PowerPoint 檔。","免费办公套装：文档、电子表格、演示、绘图一应俱全，可打开 Word／Excel／PowerPoint 档。","Free office suite: documents, spreadsheets, presentations and drawing; opens Word/Excel/PowerPoint files."],
+ who:["學生、辦公室、唔想俾月費嘅人","学生、办公室、不想付月费的人","students, offices, anyone avoiding subscriptions"],
+ pro:["功能齊全、唔使開帳戶、檔案存自己電腦","功能齐全、不必开帐户、档案存自己电脑","full-featured, no account, files stay on your computer"],
+ con:["商店版可能收少少費用，官網下載先係免費；複雜排版同原檔可能有出入","商店版可能收少许费用，官网下载才是免费；复杂排版与原档可能有出入","store builds may charge a small fee — the website download is free; complex layouts may differ"]});
+APPS.push({n:"Joplin",c:"office",p:"wmial",s:"web store gh fdroid",t:"open",lic:"AGPL-3.0-or-later",url:"https://joplinapp.org/",repo:"https://github.com/laurent22/joplin",maint:"2026-11-19",paid:1,
+ d:["開源筆記同待辦清單，支援 Markdown，可加密同步去自己嘅雲端。","开源笔记和待办清单，支持 Markdown，可加密同步到自己的云端。","Open-source notes and to-dos with Markdown and encrypted sync to your own cloud."],
+ who:["想筆記唔被平台綁死嘅人","想笔记不被平台绑死的人","anyone who wants notes free of platform lock-in"],
+ pro:["全平台免費、無筆記數量限制、可匯入 Evernote","全平台免费、无笔记数量限制、可汇入 Evernote","free on every platform, no note limits, imports from Evernote"],
+ con:["同步要自己設定雲端；Joplin Cloud 係可選付費服務","同步要自己设置云端；Joplin Cloud 是可选付费服务","sync needs your own cloud setup; Joplin Cloud is an optional paid service"]});
+APPS.push({n:"Obsidian",c:"office",p:"wmial",s:"web store",t:"free",lic:"Free for personal use",url:"https://obsidian.md/download",maint:"2026-12",paid:1,
+ d:["以本地 Markdown 檔為核心嘅筆記軟件，筆記之間可互相連結成知識網絡。","以本地 Markdown 档为核心的笔记软件，笔记之间可互相连结成知识网络。","Note-taking built on local Markdown files, with links between notes forming a knowledge graph."],
+ who:["學生、寫作者、鍾意整理知識嘅人","学生、写作者、喜欢整理知识的人","students, writers and knowledge organisers"],
+ pro:["個人使用免費、檔案喺自己手、外掛生態豐富","个人使用免费、档案在自己手、插件生态丰富","free for personal use, files stay yours, rich plugin ecosystem"],
+ con:["非開源；官方同步同發佈服務要付費（可用自己雲端代替）","非开源；官方同步和发布服务要付费（可用自己云端代替）","closed source; official Sync/Publish are paid (your own cloud can substitute)"]});
+APPS.push({n:"Stirling-PDF",c:"office",p:"wml",s:"gh",t:"opencore",lic:"MIT core + proprietary modules",url:"https://github.com/Stirling-Tools/Stirling-PDF",repo:"https://github.com/Stirling-Tools/Stirling-PDF",rel:"https://github.com/Stirling-Tools/Stirling-PDF/releases",maint:"2026-12-18",paid:1,selfhost:1,
+ d:["功能強大嘅 PDF 工具箱：合併、分割、轉格式、OCR 等，喺自己伺服器行。","功能强大的 PDF 工具箱：合并、分割、转格式、OCR 等，在自己服务器运行。","Powerful PDF toolbox — merge, split, convert, OCR — running on your own server."],
+ who:["識架設伺服器／Docker 嘅進階用戶","懂架设服务器／Docker 的进阶用户","advanced users who can self-host with Docker"],
+ pro:["PDF 唔使上傳去陌生網站、私隱好","PDF 不必上传到陌生网站、隐私好","PDFs never leave your server, great for privacy"],
+ con:["只有源碼／要自行架設，唔係㩒兩下裝到；部分進階模組要付費","只有源代码／要自行架设，不是点两下装到；部分进阶模块要付费","source/self-host only, not click-and-install; some advanced modules are paid"]});
+APPS.push({n:"Firefox",c:"browser",p:"wmial",s:"web store fdroid",t:"open",lic:"MPL-2.0",url:"https://www.mozilla.org/firefox/",maint:"2026-12",pick:1,
+ d:["非牟利組織 Mozilla 嘅瀏覽器，重視私隱，唔靠賣廣告同追蹤賺錢。","非牟利组织 Mozilla 的浏览器，重视隐私，不靠卖广告和追踪赚钱。","Mozilla's browser: privacy-first, not funded by ads or tracking."],
+ who:["所有人，尤其唔想被追蹤嘅人","所有人，尤其不想被追踪的人","everyone, especially anyone tired of being tracked"],
+ pro:["內置追蹤防護、外掛豐富、跨裝置同步","内置追踪防护、插件丰富、跨装置同步","built-in tracking protection, rich add-ons, cross-device sync"],
+ con:["部分網站對 Firefox 支援較差；iOS 版受 Apple 限制，引擎同 Safari 相同","部分网站对 Firefox 支持较差；iOS 版受 Apple 限制，引擎与 Safari 相同","some sites support Firefox poorly; on iOS it must use Safari's engine"]});
+APPS.push({n:"Tor Browser",c:"browser",p:"wmal",s:"web store fdroid",t:"open",lic:"BSD / MPL (Tor Project)",url:"https://www.torproject.org/download/",maint:"2026-12",
+ d:["透過 Tor 網絡上網，隱藏你嘅 IP 同瀏覽行蹤，抗審查。","通过 Tor 网络上网，隐藏你的 IP 和浏览行踪，抗审查。","Browse via the Tor network to hide your IP and resist censorship."],
+ who:["記者、關注私隱同言論自由嘅人","记者、关注隐私和言论自由的人","journalists and privacy-conscious users"],
+ pro:["匿名程度高、免費開源","匿名程度高、免费开源","strong anonymity, free and open source"],
+ con:["速度明顯較慢；部分網站會封鎖 Tor；唔好亂加外掛；冇官方 iOS 版；Android 只經 Google Play／F-Droid／官網，Linux 經官網下載","速度明显较慢；部分网站会封锁 Tor；不要乱加插件；没有官方 iOS 版；Android 只经 Google Play／F-Droid／官网，Linux 经官网下载","noticeably slower; some sites block Tor; don't add random extensions; no official iOS app; on Android use Google Play/F-Droid/official site only, on Linux the official download"]});
+APPS.push({n:"VLC",c:"media",p:"wmial",s:"web store fdroid",t:"open",lic:"GPL-2.0-or-later",url:"https://www.videolan.org/vlc/",maint:"2026-12",pick:1,
+ d:["乜格式都播到嘅媒體播放器，影片、音樂、串流一手包辦。","什么格式都能播的媒体播放器，影片、音乐、串流一手包办。","The plays-anything media player for video, music and streams."],
+ who:["所有人","所有人","everyone"],
+ pro:["唔使裝 codec、冇廣告、支援字幕同倍速","不必装 codec、没有广告、支持字幕和倍速","no codec packs needed, no ads, subtitles and speed control"],
+ con:["介面比較舊派；下載要認準 videolan.org，冒牌站好多","界面比较旧派；下载要认准 videolan.org，冒牌站很多","dated interface; only download from videolan.org — fakes are common"]});
+APPS.push({n:"GIMP",c:"media",p:"wml",s:"web flatpak",t:"open",lic:"GPL-3.0-or-later",url:"https://www.gimp.org/downloads/",maint:"2026-11-02",
+ d:["免費修圖軟件，圖層、遮罩、濾鏡齊全，係 Photoshop 嘅開源替代品。","免费修图软件，图层、遮罩、滤镜齐全，是 Photoshop 的开源替代品。","Free image editor with layers, masks and filters — the open-source Photoshop alternative."],
+ who:["想修圖但唔想俾月費嘅人","想修图但不想付月费的人","anyone who edits photos without a subscription"],
+ pro:["功能深入、完全免費","功能深入、完全免费","deep feature set, completely free"],
+ con:["學習曲線陡；官方冇出 App Store 版，商店同名軟件係第三方","学习曲线陡；官方没有出 App Store 版，商店同名软件是第三方","steep learning curve; no official App Store build — same-name store copies are third-party"]});
+APPS.push({n:"Krita",c:"media",p:"wmal",s:"web",t:"open",lic:"GPL-3.0",url:"https://krita.org/en/download/",maint:"2026-11-25",paid:1,
+ d:["專業數碼繪畫軟件，筆刷引擎出色，支援繪圖板同動畫。","专业数码绘画软件，笔刷引擎出色，支持绘图板和动画。","Professional digital painting with an excellent brush engine, tablet and animation support."],
+ who:["畫師、漫畫同插畫愛好者","画师、漫画和插画爱好者","illustrators and comic artists"],
+ pro:["官網版完全免費、筆刷質素高","官网版完全免费、笔刷质素高","website build is fully free with high-quality brushes"],
+ con:["商店／Steam 版收費（自動更新＋支持開發）；冇 iPhone／iPad 版；Android 版仍係 beta，主要供平板／Chromebook，唔係手機版；Linux 可用發行版軟件庫或官方 AppImage","商店／Steam 版收费（自动更新＋支持开发）；没有 iPhone／iPad 版；Android 版仍是 beta，主要供平板／Chromebook，不是手机版；Linux 可用发行版软件库或官方 AppImage","store/Steam builds charge (auto-updates + supporting development); no iPhone/iPad version; Android is still beta, mainly for tablets/Chromebooks, not phones; on Linux use your distro repository or the official AppImage"]});
+APPS.push({n:"OBS Studio",c:"media",p:"wml",s:"web gh flatpak",t:"open",lic:"GPL-2.0",url:"https://obsproject.com/download",repo:"https://github.com/obsproject/obs-studio",rel:"https://github.com/obsproject/obs-studio/releases",maint:"2026-12-10",
+ d:["錄影同直播嘅業界標準：螢幕錄影、場景切換、多來源合成。","录影和直播的业界标准：屏幕录影、场景切换、多来源合成。","The standard for recording and streaming: screen capture, scenes and multi-source mixing."],
+ who:["做教學片、直播、錄影嘅人","做教学片、直播、录影的人","teachers, streamers and anyone recording their screen"],
+ pro:["完全免費、無浮水印、外掛豐富","完全免费、无水印、插件丰富","completely free, no watermark, rich plugins"],
+ con:["設定較複雜、食資源；舊機錄影可能窒","设置较复杂、吃资源；旧机录影可能卡","complex setup and resource-heavy; older machines may stutter"]});
+APPS.push({n:"Audacity",c:"media",p:"wml",s:"web flatpak",t:"open",lic:"GPL-3.0",url:"https://www.audacityteam.org/download/",maint:"2026-11-02",
+ d:["錄音同剪輯音訊嘅經典免費軟件，剪接、降噪、加效果都得。","录音和剪辑音频的经典免费软件，剪接、降噪、加效果都可以。","The classic free audio recorder/editor: cut, denoise and add effects."],
+ who:["做 Podcast、錄音、剪歌嘅人","做 Podcast、录音、剪歌的人","podcasters and anyone editing audio"],
+ pro:["簡單易學、效果齊全","简单易学、效果齐全","easy to learn, full effects"],
+ con:["下載頁會推 MuseHub，記得揀唔經 MuseHub 嘅官方下載；新版要 macOS 13+","下载页会推 MuseHub，记得选不经 MuseHub 的官方下载；新版要 macOS 13+","the download page pushes MuseHub — pick the direct official download; new versions need macOS 13+"]});
+APPS.push({n:"HandBrake",c:"media",p:"wml",s:"web gh flatpak",t:"open",lic:"GPL-2.0",url:"https://handbrake.fr/downloads.php",repo:"https://github.com/HandBrake/HandBrake",rel:"https://github.com/HandBrake/HandBrake/releases",maint:"2026-12",
+ d:["影片轉格式同壓縮工具，將大檔壓細、轉做手機播到嘅格式。","影片转格式和压缩工具，把大档压小、转成手机能播的格式。","Video converter/compressor: shrink big files and convert for phones."],
+ who:["要處理影片檔嘅人","要处理影片档的人","anyone handling video files"],
+ pro:["預設範本齊、壓縮質素好、提供校驗碼","预设模板齐、压缩质素好、提供校验码","great presets, quality compression, published checksums"],
+ con:["只可去 handbrake.fr 下載，第三方副本曾經夾帶惡意軟件","只可去 handbrake.fr 下载，第三方副本曾经夹带恶意软件","only download from handbrake.fr — third-party copies have carried malware"]});
+APPS.push({n:"IINA",c:"media",p:"m",s:"web gh",t:"open",lic:"GPL-3.0",url:"https://iina.io/",repo:"https://github.com/iina/iina",rel:"https://github.com/iina/iina/releases",maint:"2026-11-29",
+ d:["為 Mac 而設嘅現代播放器，介面靚、支援畫中畫同觸控板手勢。","为 Mac 而设的现代播放器，界面漂亮、支持画中画和触控板手势。","A modern Mac video player with a clean UI, picture-in-picture and trackpad gestures."],
+ who:["Mac 用戶","Mac 用户","Mac users"],
+ pro:["原生 macOS 體驗、播到幾乎所有格式","原生 macOS 体验、能播几乎所有格式","native macOS feel, plays almost anything"],
+ con:["只有 macOS 版，要 macOS 12 或以上","只有 macOS 版，要 macOS 12 或以上","macOS only, requires macOS 12+"]});
+APPS.push({n:"LosslessCut",c:"media",p:"wml",s:"gh store flatpak",t:"open",lic:"GPL-2.0",url:"https://github.com/mifi/lossless-cut",repo:"https://github.com/mifi/lossless-cut",maint:"2026-10-28",paid:1,
+ d:["唔重新編碼就剪到片嘅工具，剪走多餘片段快到飛起、畫質零損失。","不重新编码就能剪片的工具，剪走多余片段快得飞起、画质零损失。","Cuts video without re-encoding — lightning fast, zero quality loss."],
+ who:["要快速剪走片段嘅人","要快速剪走片段的人","anyone trimming clips quickly"],
+ pro:["極速、無損、GitHub 版免費","极速、无损、GitHub 版免费","extremely fast, lossless, free from GitHub"],
+ con:["剪切點受關鍵幀限制，未必逐格精準；GitHub 版未簽署會彈警告，商店版收費但有簽名自動更新","剪切点受关键帧限制，未必逐格精准；GitHub 版未签名会弹警告，商店版收费但有签名自动更新","cut points are limited by keyframes; GitHub builds are unsigned (warnings), store builds charge but are signed with auto-updates"]});
+APPS.push({n:"Blender",c:"media",p:"wml",s:"web flatpak",t:"open",lic:"GPL-3.0-or-later",url:"https://www.blender.org/download/",maint:"2026-12",
+ d:["3D 建模、動畫、剪片、特效全能軟件，電影級質素，完全免費。","3D 建模、动画、剪片、特效全能软件，电影级质素，完全免费。","All-in-one 3D modelling, animation, editing and VFX at film quality, completely free."],
+ who:["想學 3D 同動畫嘅人","想学 3D 和动画的人","anyone learning 3D or animation"],
+ pro:["功能媲美收費軟件、社群教材海量","功能媲美收费软件、社群教材海量","rivals paid suites, huge tutorial community"],
+ con:["學習曲線好陡、檔案大、食硬件","学习曲线很陡、档案大、吃硬件","very steep learning curve, large download, hardware-hungry"]});
+APPS.push({n:"Anki",c:"learn",p:"wmal",s:"web store fdroid",t:"open",lic:"AGPL-3.0",url:"https://apps.ankiweb.net/",maint:"2026-12",paid:1,
+ d:["間隔重溫記憶卡軟件，背生字、考試、醫學知識都係神器。","间隔复习记忆卡软件，背生字、考试、医学知识都是神器。","Spaced-repetition flashcards — superb for vocabulary, exams and medical study."],
+ who:["學生、考生、自學者","学生、考生、自学者","students and self-learners"],
+ pro:["電腦同 Android 版免費開源、牌組資源豐富","电脑和 Android 版免费开源、牌组资源丰富","desktop and Android are free and open source, huge deck library"],
+ con:["注意：iPhone／iPad 版 AnkiMobile 要付費買斷，唔係免費；Android 版 AnkiDroid 免費（由貢獻者開發，經 Google Play／F-Droid）；免費亦可用 AnkiWeb 網頁版","注意：iPhone／iPad 版 AnkiMobile 要付费买断，不是免费；Android 版 AnkiDroid 免费（由贡献者开发，经 Google Play／F-Droid）；免费亦可用 AnkiWeb 网页版","note: AnkiMobile for iPhone/iPad is a paid app, not free; AnkiDroid on Android is free (contributor-built, via Google Play/F-Droid); AnkiWeb in a browser is also free"]});
+APPS.push({n:"Zotero",c:"learn",p:"wmial",s:"web store",t:"open",lic:"AGPL-3.0",url:"https://www.zotero.org/download/",maint:"2026-12",paid:1,
+ d:["學術文獻管理：收集論文、自動生成引用同參考書目。","学术文献管理：收集论文、自动生成引用和参考文献。","Reference manager: collect papers and auto-generate citations and bibliographies."],
+ who:["大學生、研究生、研究人員","大学生、研究生、研究人员","university students and researchers"],
+ pro:["免費開源、瀏覽器一㩒就存論文","免费开源、浏览器一点就存论文","free and open source, one-click paper saving from the browser"],
+ con:["免費雲端空間 300MB，超出要付費買儲存","免费云端空间 300MB，超出要付费买储存","free cloud storage is 300MB; extra storage is paid"]});
+APPS.push({n:"Kiwix",c:"learn",p:"wmial",s:"web store fdroid",t:"open",lic:"GPL-3.0",url:"https://get.kiwix.org/en/faq/",maint:"2026-12",
+ d:["離線閱讀器：成個維基百科下載落嚟，冇網絡都查到。","离线阅读器：整个维基百科下载下来，没有网络都查到。","Offline reader: download all of Wikipedia and read without a network."],
+ who:["旅行、教學、網絡唔穩定地區","旅行、教学、网络不稳定地区","travellers, teachers, low-connectivity areas"],
+ pro:["免費開源、內容包選擇多","免费开源、内容包选择多","free and open source, many content packs"],
+ con:["內容包可以好大（幾十 GB）、內容會隨時間過時要更新","内容包可以很大（几十 GB）、内容会随时间过时要更新","content packs can be huge (tens of GB) and go stale between updates"]});
+APPS.push({n:"a-Shell",c:"learn",p:"i",s:"store gh",t:"open",lic:"BSD-3-Clause",url:"https://apps.apple.com/sg/app/a-shell/id1473805438",repo:"https://github.com/holzschu/a-shell",maint:"2026-12-22",
+ d:["iPhone／iPad 上面嘅本地 Unix 終端機，可行 Python、Git 等工具。","iPhone／iPad 上的本地 Unix 终端机，可运行 Python、Git 等工具。","A local Unix terminal on iPhone/iPad with Python, Git and more."],
+ who:["程式員、進階用戶","程序员、进阶用户","programmers and advanced users"],
+ pro:["App Store 免費、完全本地運行","App Store 免费、完全本地运行","free on the App Store, runs fully on-device"],
+ con:["檔案約 2.3GB、要 iOS 15+；新手唔需要裝","档案约 2.3GB、要 iOS 15+；新手不需要装","about 2.3GB, needs iOS 15+; beginners don't need it"]});
+APPS.push({n:"PowerToys",c:"tools",p:"w",s:"gh store",t:"open",lic:"MIT",url:"https://github.com/microsoft/PowerToys",repo:"https://github.com/microsoft/PowerToys",maint:"2026-12-22",
+ d:["微軟官方出嘅 Windows 增強工具箱：視窗排版、快速啟動、改鍵、取色等幾十樣。","微软官方出的 Windows 增强工具箱：视窗排版、快速启动、改键、取色等几十样。","Microsoft's own Windows power-up toolbox: window layouts, quick launcher, key remapping, colour picker and dozens more."],
+ who:["Windows 進階用戶、辦公室","Windows 进阶用户、办公室","Windows power users and offices"],
+ pro:["微軟官方、開源、持續更新","微软官方、开源、持续更新","official Microsoft, open source, actively updated"],
+ con:["功能太多，新手只開用得著嗰幾樣就夠","功能太多，新手只开用得着的那几样就够","so many utilities — beginners should enable only a few"]});
+APPS.push({n:"ShareX",c:"tools",p:"w",s:"gh",t:"open",lic:"GPL-3.0",url:"https://github.com/ShareX/ShareX",repo:"https://github.com/ShareX/ShareX",maint:"2026-11-26",
+ d:["Windows 截圖同錄影神器：截圖、標註、OCR、自動上傳一條龍。","Windows 截图和录影神器：截图、标注、OCR、自动上传一条龙。","Windows screenshot and capture powerhouse: annotate, OCR and auto-upload."],
+ who:["經常截圖分享嘅人","经常截图分享的人","anyone who screenshots and shares often"],
+ pro:["功能極齊、完全免費開源","功能极齐、完全免费开源","extremely complete, fully free and open source"],
+ con:["設定複雜；上傳前睇清楚目的地，唔好將私密截圖傳去公開空間","设置复杂；上传前看清楚目的地，不要把私密截图传到公开空间","complex settings; check upload destinations so private captures don't go public"]});
+APPS.push({n:"LocalSend",c:"tools",p:"wmial",s:"gh store fdroid",t:"open",lic:"Apache-2.0",url:"https://github.com/localsend/localsend",repo:"https://github.com/localsend/localsend",maint:"2026-12-12",pick:1,
+ d:["跨平台傳檔工具：Windows、Mac、iPhone、Android、Linux 之間經本地網絡互傳，唔使雲端。","跨平台传档工具：Windows、Mac、iPhone、Android、Linux 之间经本地网络互传，不必云端。","Cross-platform file sharing between Windows, Mac, iPhone, Android and Linux over your local network — no cloud."],
+ who:["成日要喺裝置之間傳相傳檔嘅人","经常要在装置之间传相传档的人","anyone moving photos/files between devices"],
+ pro:["免費開源、唔使開帳戶、速度快","免费开源、不必开帐户、速度快","free and open source, no account, fast"],
+ con:["裝置要喺同一個網絡；訪客 Wi-Fi 或防火牆可能擋住搵唔到對方","装置要在同一个网络；访客 Wi-Fi 或防火墙可能挡住找不到对方","devices must share a network; guest Wi-Fi or firewalls can block discovery"]});
+APPS.push({n:"7-Zip",c:"tools",p:"wl",s:"web gh",t:"open",lic:"LGPL / BSD-3-Clause",url:"https://www.7-zip.org/download.html",repo:"https://github.com/ip7z/7zip",maint:"2026-11-06",pick:1,
+ d:["壓縮同解壓工具，支援 ZIP、7z、RAR 解壓等幾乎所有格式。","压缩和解压工具，支持 ZIP、7z、RAR 解压等几乎所有格式。","Archiver supporting ZIP, 7z, RAR extraction and almost every format."],
+ who:["所有 Windows 用戶","所有 Windows 用户","every Windows user"],
+ pro:["細小、快速、完全免費","小巧、快速、完全免费","tiny, fast, completely free"],
+ con:["安裝檔未簽署，要認準 7-zip.org（7zip.com 唔係官方）；Linux 版係指令工具，經官方下載或發行版軟件庫安裝；Mac 只有指令版","安装档未签名，要认准 7-zip.org（7zip.com 不是官方）；Linux 版是指令工具，经官方下载或发行版软件库安装；Mac 只有指令版","installer is unsigned — use 7-zip.org only (7zip.com is not official); the Linux build is a command-line tool from the official download or your distro repository; Mac is command-line only"]});
+APPS.push({n:"Rectangle",c:"tools",p:"m",s:"web gh",t:"open",lic:"MIT",url:"https://rectangleapp.com/",repo:"https://github.com/rxhanson/Rectangle",maint:"2026-12-22",paid:1,
+ d:["Mac 視窗排版工具：快捷鍵或拖去邊緣，即刻將視窗排成半屏、四分一等。","Mac 视窗排版工具：快捷键或拖到边缘，即刻把视窗排成半屏、四分一等。","Mac window manager: snap windows to halves and quarters with shortcuts or drag-to-edge."],
+ who:["Mac 用戶，尤其用大螢幕嘅人","Mac 用户，尤其用大屏幕的人","Mac users, especially on large displays"],
+ pro:["免費開源、輕量、易上手","免费开源、轻量、易上手","free and open source, lightweight, easy"],
+ con:["要俾輔助使用權限；新版要 macOS 14+，舊 Mac 用舊版；Rectangle Pro 係另一個付費版","要给辅助使用权限；新版要 macOS 14+，旧 Mac 用旧版；Rectangle Pro 是另一个付费版","needs Accessibility permission; current builds need macOS 14+ (older Macs use legacy builds); Rectangle Pro is a separate paid app"]});
+APPS.push({n:"Maccy",c:"tools",p:"m",s:"gh store",t:"open",lic:"MIT",url:"https://maccy.app/",repo:"https://github.com/p0deje/Maccy",maint:"2026-10-26",paid:1,
+ d:["Mac 剪貼簿歷史：複製過嘅文字隨時撳返出嚟貼上。","Mac 剪贴簿历史：复制过的文字随时调出来贴上。","Mac clipboard history: recall anything you copied and paste it again."],
+ who:["成日複製貼上嘅 Mac 用戶","经常复制贴上的 Mac 用户","Mac users who copy and paste all day"],
+ pro:["GitHub／Homebrew 版免費、輕量快速","GitHub／Homebrew 版免费、轻量快速","free from GitHub/Homebrew, lightweight and fast"],
+ con:["Mac App Store 版收費（支持開發）；剪貼簿可能存住密碼等敏感內容，要小心；提防假 Maccy 網站散播惡意軟件，只去 maccy.app","Mac App Store 版收费（支持开发）；剪贴簿可能存着密码等敏感内容，要小心；提防假 Maccy 网站散播恶意软件，只去 maccy.app","Mac App Store build charges (supporting development); clipboard history may hold passwords — be careful; fake Maccy sites spread malware, use maccy.app only"]});
+APPS.push({n:"Flameshot",c:"tools",p:"wml",s:"gh flatpak",t:"open",lic:"GPL-3.0",url:"https://github.com/flameshot-org/flameshot",repo:"https://github.com/flameshot-org/flameshot",maint:"2026-11-07",
+ d:["截圖即刻標註：畫箭咀、加字、打格仔遮私隱，唔使開修圖軟件。","截图即刻标注：画箭头、加字、打马赛克遮隐私，不必开修图软件。","Screenshot and annotate instantly: arrows, text and blur without opening an editor."],
+ who:["要截圖講解嘅人","要截图讲解的人","anyone explaining things with screenshots"],
+ pro:["免費開源、標註工具齊","免费开源、标注工具齐","free and open source, complete annotation tools"],
+ con:["Mac 版可能過唔到 Gatekeeper 要手動批准——批准前確認真係嚟自官方 GitHub Releases","Mac 版可能过不了 Gatekeeper 要手动批准——批准前确认真的来自官方 GitHub Releases","the Mac build may need manual Gatekeeper approval — confirm it came from the official GitHub Releases first"]});
+APPS.push({n:"Everything",c:"tools",p:"w",s:"web",t:"free",lic:"Freeware",url:"https://www.voidtools.com/downloads/",maint:"2026-12",
+ d:["Windows 檔案名搜尋神器：打幾個字，即刻搵到成部機所有符合嘅檔案。","Windows 档案名搜索神器：打几个字，即刻找到整部机所有符合的档案。","Instant filename search for Windows: type a few letters, find any file immediately."],
+ who:["檔案多到搵唔到嘅 Windows 用戶","档案多到找不到的 Windows 用户","Windows users drowning in files"],
+ pro:["極快、極細、免費","极快、极小、免费","blazing fast, tiny, free"],
+ con:["非開源；只搜檔案名（內容搜尋慢）；只去 voidtools.com 下載","非开源；只搜档案名（内容搜索慢）；只去 voidtools.com 下载","closed source; filename search only (content search is slow); download only from voidtools.com"]});
+APPS.push({n:"AltTab",c:"tools",p:"m",s:"gh",t:"open",lic:"GPL-3.0 (core)",url:"https://github.com/lwouis/alt-tab-macos",repo:"https://github.com/lwouis/alt-tab-macos",maint:"2026-12-15",paid:1,
+ d:["將 Windows 式 Alt+Tab 視窗預覽帶到 Mac，切換視窗一目了然。","把 Windows 式 Alt+Tab 视窗预览带到 Mac，切换视窗一目了然。","Windows-style Alt+Tab window previews on Mac."],
+ who:["由 Windows 轉 Mac 嘅人","由 Windows 转 Mac 的人","switchers from Windows"],
+ pro:["核心免費開源、預覽清晰","核心免费开源、预览清晰","free open-source core, clear previews"],
+ con:["部分進階功能要付費 Pro；要俾螢幕錄影／輔助權限","部分进阶功能要付费 Pro；要给屏幕录影／辅助权限","some advanced features need paid Pro; requires Screen Recording/Accessibility permissions"]});
+APPS.push({n:"Rufus",c:"tools",p:"w",s:"web gh",t:"open",lic:"GPL-3.0-or-later",url:"https://rufus.ie/",repo:"https://github.com/pbatard/rufus",maint:"2026-11-17",
+ d:["製作可開機 USB 手指，裝 Windows／Linux 或者救機都靠佢。","制作可开机 USB 手指，装 Windows／Linux 或者救机都靠它。","Create bootable USB drives for installing Windows/Linux or rescue work."],
+ who:["要重裝系統嘅人","要重装系统的人","anyone reinstalling an OS"],
+ pro:["細小、快速、免安裝、免費開源","小巧、快速、免安装、免费开源","tiny, fast, portable, free and open source"],
+ con:["製作過程會清空成隻 USB，揀錯裝置會唔見資料；核對簽署者係 Akeo Consulting","制作过程会清空整只 USB，选错装置会不见资料；核对签署者是 Akeo Consulting","creating media erases the whole USB — pick the right device; check the signer is Akeo Consulting"]});
+APPS.push({n:"Bitwarden",c:"security",p:"wmial",s:"web store gh fdroid",t:"open",lic:"GPL-3.0 / AGPL-3.0 components",url:"https://bitwarden.com/download/",repo:"https://github.com/bitwarden",maint:"2026-12",pick:1,paid:1,
+ d:["密碼管理器：所有密碼加密存好，一條主密碼開晒，自動填登入。","密码管理器：所有密码加密存好，一条主密码开晒，自动填登入。","Password manager: every password encrypted behind one master password, with autofill."],
+ who:["所有人，尤其密碼重用嘅人","所有人，尤其密码重用的人","everyone, especially password reusers"],
+ pro:["免費版已包括無限密碼同裝置、跨平台同步","免费版已包括无限密码和装置、跨平台同步","free plan includes unlimited passwords and devices with sync"],
+ con:["進階功能（附件、緊急存取等）要付費 Premium；主密碼唔見咗冇人幫到你","进阶功能（附件、紧急存取等）要付费 Premium；主密码不见了没人帮到你","advanced features (attachments, emergency access) need Premium; a lost master password cannot be recovered"]});
+APPS.push({n:"KeePassXC",c:"security",p:"wml",s:"web gh flatpak",t:"open",lic:"GPL-3.0-or-later",url:"https://keepassxc.org/download/",repo:"https://github.com/keepassxreboot/keepassxc",maint:"2026-10-21",
+ d:["離線密碼庫：密碼存喺自己嘅加密檔案，唔經任何雲端。","离线密码库：密码存在自己的加密档案，不经任何云端。","Offline password vault: your passwords live in your own encrypted file, no cloud."],
+ who:["唔信任雲端、想完全自己掌控嘅人","不信任云端、想完全自己掌控的人","anyone who wants full control without a cloud"],
+ pro:["完全免費開源、離線運作","完全免费开源、离线运作","completely free and open source, fully offline"],
+ con:["冇官方 Android／iOS 版（Android 可用 KeePassDX 開同一密碼庫）；備份同同步要自己搞掂，檔案唔見就冇得救；Linux 可用發行版軟件庫或官方 Flatpak","没有官方 Android／iOS 版（Android 可用 KeePassDX 开同一密码库）；备份和同步要自己搞定，档案不见就没得救；Linux 可用发行版软件库或官方 Flatpak","no official Android/iOS app (KeePassDX on Android opens the same vault); backup/sync is on you — lose the file, lose everything; on Linux use your distro repository or the official Flatpak"]});
+APPS.push({n:"Duplicati",c:"security",p:"wml",s:"web gh",t:"opencore",lic:"MIT core + proprietary components",url:"https://duplicati.com/download",repo:"https://github.com/duplicati/duplicati",maint:"2026-11-30",paid:1,
+ d:["加密備份工具：將檔案加密後備份去雲端或外置硬碟，排程自動行。","加密备份工具：把档案加密后备份到云端或外置硬盘，排程自动运行。","Encrypted backup to cloud or external drives, on a schedule."],
+ who:["驚唔見相片同文件嘅人","怕不见相片和文件的人","anyone afraid of losing photos and documents"],
+ pro:["免費、加密先上傳、支援多種儲存","免费、加密先上传、支持多种储存","free, encrypts before upload, many storage backends"],
+ con:["設定要花啲心機；備份完要試還原；雲端儲存本身可能要錢","设置要花点心机；备份完要试还原；云端储存本身可能要钱","setup takes care; test your restores; cloud storage itself may cost money"]});
+APPS.push({n:"Syncthing",c:"security",p:"wml",s:"gh",t:"open",lic:"MPL-2.0",url:"https://github.com/syncthing/syncthing",repo:"https://github.com/syncthing/syncthing",maint:"2026-12-08",
+ d:["裝置之間直接同步資料夾，唔經第三方雲端，檔案只喺你嘅裝置之間行。","装置之间直接同步资料夹，不经第三方云端，档案只在你的装置之间走。","Sync folders directly between your devices — no third-party cloud in between."],
+ who:["想多部電腦檔案一致、重視私隱嘅人","想多部电脑档案一致、重视隐私的人","anyone syncing across computers privately"],
+ pro:["免費開源、無容量上限（睇自己硬碟）","免费开源、无容量上限（看自己硬盘）","free and open source, no storage cap beyond your disks"],
+ con:["同步唔等於備份：刪錯會同步刪除，要另做備份；冇現行官方 Android／iOS App，唔好亂裝不明第三方版；Linux 經發行版軟件庫或官方下載安裝","同步不等于备份：删错会同步删除，要另做备份；没有现行官方 Android／iOS App，不要乱装不明第三方版；Linux 经发行版软件库或官方下载安装","sync is not backup — deletions propagate, keep a separate backup; no current official Android/iOS app, avoid unknown third-party builds; on Linux install from your distro repository or the official download"]});
+APPS.push({n:"Signal",c:"comm",p:"wmial",s:"web store",t:"open",lic:"AGPL-3.0 (clients)",url:"https://signal.org/download",maint:"2026-12",pick:1,
+ d:["端對端加密訊息同通話，非牟利營運，冇廣告、唔收集你嘅資料。","端对端加密讯息和通话，非牟利营运，没有广告、不收集你的资料。","End-to-end encrypted messaging and calls, run by a nonprofit with no ads or data collection."],
+ who:["重視私隱通訊嘅人","重视隐私通讯的人","anyone who values private communication"],
+ pro:["加密預設開啟、免費、開源","加密预设开启、免费、开源","encryption on by default, free, open source"],
+ con:["要用電話號碼登記；電腦版（包括 Linux 官方 Debian 系 apt 倉庫／AppImage）要先連接手機版先用到；身邊人未必有裝","要用电话号码登记；电脑版（包括 Linux 官方 Debian 系 apt 仓库／AppImage）要先连接手机版才用到；身边人未必有装","needs a phone number; desktop (including the official Linux Debian-family apt repo/AppImage) must link to the phone app; contacts may not have it"]});
+APPS.push({n:"Thunderbird",c:"comm",p:"wmal",s:"web store fdroid",t:"open",lic:"MPL-2.0",url:"https://www.thunderbird.net/download/",maint:"2026-12-08",
+ d:["免費電郵軟件，整合日曆同聯絡人，一個介面管晒幾個郵箱。","免费电邮软件，整合日历和联络人，一个界面管晒几个邮箱。","Free email client with calendar and contacts — several mailboxes in one place."],
+ who:["有多個電郵帳戶嘅人","有多个电邮帐户的人","anyone juggling several email accounts"],
+ pro:["免費開源、唔綁任何電郵供應商","免费开源、不绑任何电邮供应商","free and open source, no provider lock-in"],
+ con:["冇 iOS 版；Android 官方版經 Google Play／F-Droid 下載；Linux 可用發行版軟件庫、官方 Flatpak、Snap 或官網包；設定公司電郵可能要 IT 幫手","没有 iOS 版；Android 官方版经 Google Play／F-Droid 下载；Linux 可用发行版软件库、官方 Flatpak、Snap 或官网包；设置公司电邮可能要 IT 帮忙","no iOS version; the official Android app is on Google Play/F-Droid; on Linux use your distro repository, official Flatpak, Snap or the website package; work email setup may need IT help"]});
+APPS.push({n:"Jitsi Meet",c:"comm",p:"wmial",s:"web store gh fdroid",t:"open",lic:"Apache-2.0",url:"https://jitsi.org/",repo:"https://github.com/jitsi/jitsi-meet-electron",maint:"2026-12-13",
+ d:["免費視像會議，開個連結就入到會，唔使開帳戶；亦可自行架設。","免费视像会议，开个链接就入到会，不必开帐户；亦可自行架设。","Free video meetings — join from a link, no account needed; self-hosting possible."],
+ who:["開小組會議、教學、家庭聚會嘅人","开小组会议、教学、家庭聚会的人","small meetings, classes and family calls"],
+ pro:["免費開源、瀏覽器即開即用","免费开源、浏览器即开即用","free and open source, works in the browser"],
+ con:["有連結嘅人就入到，重要會議記得開大堂／密碼；Windows 桌面版未簽署會彈警告","有链接的人就入到，重要会议记得开大堂／密码；Windows 桌面版未签名会弹警告","anyone with the link can try to join — use lobby/password for sensitive meetings; the Windows desktop build is unsigned"]});
+APPS.push({"n": "NewPipe", "c": "media", "p": "a", "s": "gh fdroid", "t": "open", "lic": "GPL-3.0", "url": "https://github.com/TeamNewPipe/NewPipe", "repo": "https://github.com/TeamNewPipe/NewPipe", "maint": "2026-12",
+ d:["輕量私隱友善嘅 Android 影音前端，可背景播放、下載同訂閱，唔使登入帳戶。", "轻量隐私友善的 Android 影音前端，可背景播放、下载和订阅，不必登入帐户。", "Lightweight, privacy-friendly Android video front-end with background play, downloads and subscriptions — no account needed."],
+ who:["Android 用戶、唔想被追蹤嘅人", "Android 用户、不想被追踪的人", "Android users who dislike tracking"],
+ pro:["免費開源、冇廣告、支援背景播放", "免费开源、没有广告、支持背景播放", "free and open source, no ads, background playback"],
+ con:["唔喺 Google Play，要經 F-Droid、官方網站或官方 GitHub Releases 安裝；F-Droid 版同 GitHub 版簽名唔同，唔可以互相覆蓋更新；唔好裝不明 APK", "不在 Google Play，要经 F-Droid、官方网站或官方 GitHub Releases 安装；F-Droid 版和 GitHub 版签名不同，不可以互相覆盖更新；不要装不明 APK", "not on Google Play — install via F-Droid, the official site or official GitHub Releases; F-Droid and GitHub builds are signed differently and cannot update over each other; never install unknown APKs"]});
+APPS.push({"n": "AntennaPod", "c": "media", "p": "a", "s": "web store fdroid gh", "t": "open", "lic": "GPL-3.0", "url": "https://antennapod.org/download/", "repo": "https://github.com/AntennaPod/AntennaPod", "maint": "2026-11", "pick": 1,
+ d:["Android 播客播放器：訂閱、下載、離線收聽、倍速同睡眠計時齊全。", "Android 播客播放器：订阅、下载、离线收听、倍速和睡眠计时齐全。", "Android podcast player: subscribe, download, listen offline, variable speed and sleep timer."],
+ who:["鍾意聽 Podcast 嘅 Android 用戶", "喜欢听 Podcast 的 Android 用户", "Android podcast listeners"],
+ pro:["免費無廣告、開源、唔使開帳戶", "免费无广告、开源、不必开帐户", "free, ad-free, open source, no account"],
+ con:["官方只發佈 Google Play 同 F-Droid，其他商店副本未經許可，唔好亂裝", "官方只发布 Google Play 和 F-Droid，其他商店副本未经许可，不要乱装", "officially published only on Google Play and F-Droid — other store copies are unauthorised"]});
+APPS.push({"n": "Termux", "c": "learn", "p": "a", "s": "gh fdroid", "t": "open", "lic": "GPL-3.0", "url": "https://github.com/termux/termux-app", "repo": "https://github.com/termux/termux-app", "maint": "2026-12",
+ d:["Android 上面嘅終端機同 Linux 環境，可裝 Python、Git、SSH 等工具，唔使 root。", "Android 上的终端机和 Linux 环境，可装 Python、Git、SSH 等工具，不必 root。", "Terminal and Linux environment on Android — install Python, Git, SSH and more, no root needed."],
+ who:["程式員、進階 Android 用戶", "程序员、进阶 Android 用户", "programmers and advanced Android users"],
+ pro:["免費開源、套件豐富、完全本地運行", "免费开源、套件丰富、完全本地运行", "free and open source, rich packages, fully on-device"],
+ con:["要經 F-Droid 或官方 GitHub 安裝，App 同插件必須嚟自同一來源否則簽名不符；舊 Google Play 版曾停止更新，唔好亂裝舊版或不明 APK", "要经 F-Droid 或官方 GitHub 安装，App 和插件必须来自同一来源否则签名不符；旧 Google Play 版曾停止更新，不要乱装旧版或不明 APK", "install via F-Droid or official GitHub, and keep app and plugins from the same source or signatures clash; the old Google Play build stopped updating — avoid old/unknown APKs"]});
+APPS.push({"n": "Aegis Authenticator", "c": "security", "p": "a", "s": "gh store fdroid", "t": "open", "lic": "GPL-3.0", "url": "https://github.com/beemdevelopment/Aegis", "repo": "https://github.com/beemdevelopment/Aegis", "maint": "2026-09",
+ d:["Android 兩步驗證（2FA）App，驗證碼加密儲存，支援生物認證解鎖同備份。", "Android 两步验证（2FA）App，验证码加密储存，支持生物认证解锁和备份。", "Android two-factor authentication app with encrypted vault, biometric unlock and backups."],
+ who:["有開 2FA 嘅 Android 用戶", "有开 2FA 的 Android 用户", "Android users with 2FA enabled"],
+ pro:["免費開源、離線運作、可加密備份", "免费开源、离线运作、可加密备份", "free and open source, offline, encrypted backups"],
+ con:["換機前記得匯出加密備份，唔見咗驗證碼可能入唔返帳戶；只經 Google Play／F-Droid／官方 GitHub 安裝", "换机前记得汇出加密备份，不见了验证码可能进不回帐户；只经 Google Play／F-Droid／官方 GitHub 安装", "export an encrypted backup before switching phones or you may lock yourself out; install only from Google Play/F-Droid/official GitHub"]});
+APPS.push({"n": "OsmAnd", "c": "tools", "p": "ia", "s": "web store fdroid", "t": "open", "lic": "GPL-3.0 (core)", "url": "https://osmand.net", "maint": "2026-12", "paid": 1,
+ d:["離線地圖同導航，OpenStreetMap 資料，行山、單車、駕駛都得，冇網絡都用到。", "离线地图和导航，OpenStreetMap 资料，行山、单车、驾驶都可以，没有网络都用到。", "Offline maps and navigation from OpenStreetMap data for hiking, cycling and driving — works without a network."],
+ who:["行山、旅行、揸車嘅人", "行山、旅行、开车的人", "hikers, travellers and drivers"],
+ pro:["地圖可下載離線用、路線規劃詳細", "地图可下载离线用、路线规划详细", "downloadable offline maps, detailed routing"],
+ con:["免費版離線地圖下載有數量限制，OsmAnd+／進階功能係可選付費；F-Droid 嘅 OsmAnd~ 版限制較少；地圖資料由社群維護，出發前核對路線", "免费版离线地图下载有数量限制，OsmAnd+／进阶功能是可选付费；F-Droid 的 OsmAnd~ 版限制较少；地图资料由社群维护，出发前核对路线", "the free version limits offline map downloads; OsmAnd+/advanced features are optional paid extras; the F-Droid OsmAnd~ build has fewer limits; map data is community-maintained — check routes before setting out"]});
+APPS.push({"n": "F-Droid", "c": "tools", "p": "a", "s": "web", "t": "open", "lic": "GPL-3.0-or-later", "url": "https://f-droid.org", "maint": "2026-11", "pick": 1,
+ d:["Android 自由開源軟件商店，主倉庫只收自由開源 App，並標示廣告、追蹤等 anti-features。", "Android 自由开源软件商店，主仓库只收自由开源 App，并标示广告、追踪等 anti-features。", "The free and open-source Android app store; its main repository lists only FOSS apps and flags ads/tracking as anti-features."],
+ who:["想裝開源 Android App 嘅人", "想装开源 Android App 的人", "anyone installing open-source Android apps"],
+ pro:["免費開源、每個 App 標明授權同 anti-features", "免费开源、每个 App 标明授权和 anti-features", "free and open source, licences and anti-features labelled per app"],
+ con:["本身唔喺 Google Play，必須由 f-droid.org 官方網站下載 APK，唔好喺其他網站下載；安裝時要容許「安裝不明 App」，裝完可收回權限", "本身不在 Google Play，必须由 f-droid.org 官方网站下载 APK，不要在其他网站下载；安装时要容许「安装不明 App」，装完可收回权限", "not on Google Play — download the APK only from f-droid.org; you must allow “install unknown apps” for it, which you can revoke afterwards"]});
+APPS.push({"n": "Obtainium", "c": "tools", "p": "a", "s": "gh fdroid", "t": "open", "lic": "GPL-3.0", "url": "https://github.com/ImranR98/Obtainium", "repo": "https://github.com/ImranR98/Obtainium", "maint": "2026-11",
+ d:["直接追蹤 GitHub、GitLab、F-Droid 等官方發佈頁，幫你更新唔經商店安裝嘅 Android App。", "直接追踪 GitHub、GitLab、F-Droid 等官方发布页，帮你更新不经商店安装的 Android App。", "Tracks official release pages (GitHub, GitLab, F-Droid…) to update Android apps installed outside stores."],
+ who:["用 GitHub／F-Droid 裝 App 嘅進階用戶", "用 GitHub／F-Droid 装 App 的进阶用户", "advanced users installing from GitHub/F-Droid"],
+ pro:["免費開源、更新唔使逐個網站睇", "免费开源、更新不必逐个网站看", "free and open source, no manual update checking"],
+ con:["佢唔會審核來源，只可加入可信嘅官方發佈頁；唔好加入不明 APK 來源", "它不会审核来源，只可加入可信的官方发布页；不要加入不明 APK 来源", "it does not vet sources — only add trusted official release pages, never unknown APK sources"]});
+APPS.push({"n": "KDE Connect", "c": "comm", "p": "wmial", "s": "web store fdroid flatpak", "t": "open", "lic": "GPL-2.0-or-later", "url": "https://kdeconnect.kde.org/download.html", "maint": "2026-12", "pick": 1,
+ d:["手機同電腦互通：傳檔、共享剪貼簿、睇通知、遙控媒體播放，五平台都支援。", "手机和电脑互通：传档、共享剪贴簿、看通知、遥控媒体播放，五平台都支持。", "Phone–computer integration: file transfer, shared clipboard, notifications and media remote across all five platforms."],
+ who:["成日喺手機同電腦之間傳嘢嘅人", "经常在手机和电脑之间传东西的人", "anyone moving things between phone and computer"],
+ pro:["免費開源、本地網絡直連、唔經雲端", "免费开源、本地网络直连、不经云端", "free and open source, direct local-network link, no cloud"],
+ con:["裝置要喺同一本地網絡，防火牆可能要開 TCP／UDP 1716–1764；Linux 優先用發行版軟件庫（套件名因發行版而異，如 kdeconnect）；只俾需要嘅權限（通知、短訊等）", "装置要在同一本地网络，防火墙可能要开 TCP／UDP 1716–1764；Linux 优先用发行版软件库（套件名因发行版而异，如 kdeconnect）；只给需要的权限（通知、短信等）", "devices must share a local network and firewalls may need TCP/UDP 1716–1764 open; on Linux prefer your distro repository (package name varies, e.g. kdeconnect); grant only the permissions you need"]});
+APPS.push({"n": "Kdenlive", "c": "media", "p": "wml", "s": "web flatpak", "t": "open", "lic": "GPL-3.0", "url": "https://kdenlive.org/download/", "maint": "2026-12",
+ d:["專業影片剪輯：多軌時間線、特效、字幕、色彩調整，KDE 團隊出品。", "专业影片剪辑：多轨时间线、特效、字幕、色彩调整，KDE 团队出品。", "Professional video editing: multi-track timeline, effects, subtitles and colour tools, from the KDE team."],
+ who:["剪片、做教學同 YouTube 影片嘅人", "剪片、做教学和 YouTube 影片的人", "anyone editing videos or tutorials"],
+ pro:["免費開源、功能深入、唔使月費", "免费开源、功能深入、不必月费", "free and open source, deep features, no subscription"],
+ con:["Linux 官方支援 Flatpak／Flathub 同 AppImage，舊 PPA 已停止支援；發行版倉庫版本可能較舊；剪 4K 食硬件", "Linux 官方支持 Flatpak／Flathub 和 AppImage，旧 PPA 已停止支持；发行版仓库版本可能较旧；剪 4K 吃硬件", "on Linux the official routes are Flatpak/Flathub and AppImage (the old PPA is discontinued); distro versions may lag; 4K editing is hardware-hungry"]});
+APPS.push({"n": "Inkscape", "c": "media", "p": "wml", "s": "web flatpak", "t": "open", "lic": "GPL-2.0-or-later", "url": "https://inkscape.org/release/", "maint": "2026-12",
+ d:["向量繪圖軟件，畫 logo、海報、圖示同插圖，SVG 原生支援。", "向量绘图软件，画 logo、海报、图标和插图，SVG 原生支持。", "Vector graphics editor for logos, posters, icons and illustrations with native SVG."],
+ who:["設計、海報同圖示製作者", "设计、海报和图标制作者", "designers and poster/icon makers"],
+ pro:["免費開源、向量功能齊全", "免费开源、向量功能齐全", "free and open source, complete vector toolset"],
+ con:["Linux 可用發行版軟件庫、Flatpak、Snap、AppImage 或 Ubuntu PPA，商店／倉庫版本可能較舊；大型檔案會慢", "Linux 可用发行版软件库、Flatpak、Snap、AppImage 或 Ubuntu PPA，商店／仓库版本可能较旧；大型档案会慢", "on Linux: distro repository, Flatpak, Snap, AppImage or Ubuntu PPA — store/repo versions may lag; large files can be slow"]});
+APPS.push({"n": "darktable", "c": "media", "p": "wml", "s": "web gh flatpak", "t": "open", "lic": "GPL-3.0", "url": "https://www.darktable.org/install/", "repo": "https://github.com/darktable-org/darktable", "maint": "2026-12",
+ d:["RAW 相片沖曬同管理，非破壞性編輯，攝影師嘅開源 Lightroom 替代品。", "RAW 相片冲晒和管理，非破坏性编辑，摄影师的开源 Lightroom 替代品。", "RAW photo development and management with non-destructive editing — the open-source Lightroom alternative."],
+ who:["影 RAW 嘅攝影愛好者", "拍 RAW 的摄影爱好者", "photographers shooting RAW"],
+ pro:["免費開源、色彩同遮罩工具深入", "免费开源、色彩和遮罩工具深入", "free and open source, deep colour and masking tools"],
+ con:["Linux 官方提供 AppImage，亦可經發行版套件管理器安裝；Flathub 版曾標示社群維護／未驗證，優先官方 AppImage 或發行版倉庫；學習曲線陡", "Linux 官方提供 AppImage，亦可经发行版套件管理器安装；Flathub 版曾标示社群维护／未验证，优先官方 AppImage 或发行版仓库；学习曲线陡", "on Linux the official build is an AppImage, or use your distro package manager; the Flathub build has been marked community/unverified — prefer the official AppImage or distro repo; steep learning curve"]});
+APPS.push({"n": "Timeshift", "c": "security", "p": "l", "s": "gh", "t": "open", "lic": "GPL-2.0-or-later", "url": "https://github.com/linuxmint/timeshift", "repo": "https://github.com/linuxmint/timeshift", "maint": "2026-12",
+ d:["Linux 系統快照還原：更新出事可以還原返系統檔案同設定，Linux Mint 維護。", "Linux 系统快照还原：更新出事可以还原系统档案和设置，Linux Mint 维护。", "Linux system snapshots: roll back system files and settings after a bad update; maintained by Linux Mint."],
+ who:["Linux 用戶、驚更新整壞系統嘅人", "Linux 用户、怕更新弄坏系统的人", "Linux users wary of bad updates"],
+ pro:["免費開源、還原快速", "免费开源、还原快速", "free and open source, fast restores"],
+ con:["優先用發行版軟件庫安裝；佢保護系統唔係個人檔案備份，個人檔案要另做備份；BTRFS 模式對子卷佈局有要求，唔啱佈局唔好夾硬用", "优先用发行版软件库安装；它保护系统不是个人档案备份，个人档案要另做备份；BTRFS 模式对子卷布局有要求，不合布局不要硬用", "install from your distro repository; it protects the system, not personal files — back those up separately; BTRFS mode needs a specific subvolume layout"]});
+APPS.push({"n": "Bottles", "c": "tools", "p": "l", "s": "web flatpak", "t": "open", "lic": "GPL-3.0", "url": "https://usebottles.com/", "maint": "2026-12",
+ d:["喺 Linux 用 Wine 容器運行 Windows 軟件，每個程式獨立環境，管理方便。", "在 Linux 用 Wine 容器运行 Windows 软件，每个程序独立环境，管理方便。", "Run Windows software on Linux in managed Wine containers, one isolated environment per app."],
+ who:["轉用 Linux 但仲要用某啲 Windows 程式嘅人", "转用 Linux 但还要用某些 Windows 程序的人", "Linux switchers who still need some Windows apps"],
+ pro:["免費開源、官方推薦 Flathub Flatpak 安裝", "免费开源、官方推荐 Flathub Flatpak 安装", "free and open source; official install is the Flathub Flatpak"],
+ con:["唔係所有 Windows 程式都行到，驅動、反作弊同系統服務類尤其受限；唔好用嚟行來歷不明嘅 .exe", "不是所有 Windows 程序都行到，驱动、反作弊和系统服务类尤其受限；不要用来运行来历不明的 .exe", "not every Windows program works — drivers, anti-cheat and system services are especially limited; never run unknown .exe files"]});
+APPS.push({"n": "VSCodium", "c": "learn", "p": "wml", "s": "gh flatpak", "t": "open", "lic": "MIT", "url": "https://github.com/VSCodium/vscodium", "repo": "https://github.com/VSCodium/vscodium", "maint": "2026-10",
+ d:["VS Code 嘅社群建置版：冇 Microsoft 品牌、遙測同專有授權，寫程式一樣咁順。", "VS Code 的社群建置版：没有 Microsoft 品牌、遥测和专有授权，写程序一样顺。", "Community build of VS Code without Microsoft branding, telemetry or proprietary licence."],
+ who:["程式員、學寫程式嘅人", "程序员、学写程序的人", "programmers and coding learners"],
+ pro:["免費開源、介面同 VS Code 一致", "免费开源、界面和 VS Code 一致", "free and open source, same interface as VS Code"],
+ con:["外掛市集係 Open VSX，部分 Microsoft 專有外掛冇得用；Linux 可用官方 GitHub 嘅 .deb／.rpm／tar、Snap 或 Flatpak，部分套件倉庫／AUR 由社群維護，要核實來源", "插件市集是 Open VSX，部分 Microsoft 专有插件没得用；Linux 可用官方 GitHub 的 .deb／.rpm／tar、Snap 或 Flatpak，部分套件仓库／AUR 由社群维护，要核实来源", "extensions come from Open VSX — some Microsoft-proprietary ones are unavailable; on Linux use official GitHub .deb/.rpm/tar, Snap or Flatpak; some repos/AUR are community-maintained, verify sources"]});
+APPS.push({"n": "Ventoy", "c": "tools", "p": "wl", "s": "web gh", "t": "opencore", "lic": "GPL-3.0 (parts)", "url": "https://www.ventoy.net/en/index.html", "repo": "https://github.com/ventoy/Ventoy", "maint": "2026-12",
+ d:["多重開機 USB 工具：一隻手指放多個 ISO，開機時揀邊個系統裝。", "多重开机 USB 工具：一只手指放多个 ISO，开机时选哪个系统装。", "Multi-boot USB tool: put many ISOs on one drive and pick at boot time."],
+ who:["成日裝系統、救機嘅人", "经常装系统、救机的人", "anyone installing systems or doing rescue work"],
+ pro:["免費、唔使逐次格式化重寫手指", "免费、不必逐次格式化重写手指", "free, no reformatting for each ISO"],
+ con:["安裝會格式化成隻 USB，必須揀啱裝置；只去官方網站／GitHub 下載並核對校驗碼；部分電腦要處理 Secure Boot 設定", "安装会格式化整只 USB，必须选对装置；只去官方网站／GitHub 下载并核对校验码；部分电脑要处理 Secure Boot 设置", "installing formats the whole USB — pick the right device; download only from the official site/GitHub and verify checksums; some PCs need Secure Boot adjustments"]});
+APPS.push({"n": "ONLYOFFICE Desktop Editors", "c": "office", "p": "wml", "s": "web gh flatpak", "t": "open", "lic": "AGPL-3.0", "url": "https://www.onlyoffice.com/download-desktop", "repo": "https://github.com/onlyoffice/desktopeditors/", "maint": "2026-10", "paid": 1,
+ d:["辦公套裝，介面接近 Microsoft Office，開 DOCX／XLSX／PPTX 相容度高。", "办公套装，界面接近 Microsoft Office，开 DOCX／XLSX／PPTX 相容度高。", "Office suite with a Microsoft Office-like interface and strong DOCX/XLSX/PPTX compatibility."],
+ who:["慣用 Microsoft Office 介面嘅人", "惯用 Microsoft Office 界面的人", "anyone used to the Microsoft Office interface"],
+ pro:["桌面編輯器免費開源、離線可用", "桌面编辑器免费开源、离线可用", "desktop editors are free, open source and work offline"],
+ con:["雲端協作等服務另有付費計劃，桌面版唔使俾錢；Linux 有官方 .deb／.rpm、Snap、Flatpak、AppImage，要揀啱發行版", "云端协作等服务另有付费计划，桌面版不必付钱；Linux 有官方 .deb／.rpm、Snap、Flatpak、AppImage，要选对发行版", "cloud collaboration services have paid plans, but the desktop app is free; on Linux choose the official .deb/.rpm, Snap, Flatpak or AppImage matching your distro"]});
+APPS.push({"n": "draw.io", "c": "office", "p": "wml", "s": "gh flatpak", "t": "open", "lic": "GPL-3.0 (desktop)", "url": "https://github.com/jgraph/drawio-desktop", "repo": "https://github.com/jgraph/drawio-desktop", "maint": "2026-12",
+ d:["離線流程圖同架構圖工具，拖放式繪圖，檔案存自己電腦。", "离线流程图和架构图工具，拖放式绘图，档案存自己电脑。", "Offline flowchart and diagram editor with drag-and-drop drawing; files stay on your computer."],
+ who:["畫流程圖、架構圖、組織圖嘅人", "画流程图、架构图、组织图的人", "anyone drawing flowcharts or diagrams"],
+ pro:["免費開源、離線運作、圖形庫豐富", "免费开源、离线运作、图形库丰富", "free and open source, offline, rich shape libraries"],
+ con:["Linux 有 .deb、.rpm、AppImage、Snap、Flatpak，要揀啱發行版同架構；桌面版體積較大", "Linux 有 .deb、.rpm、AppImage、Snap、Flatpak，要选对发行版和架构；桌面版体积较大", "on Linux: .deb, .rpm, AppImage, Snap or Flatpak — match your distro and architecture; the desktop build is sizeable"]});
+APPS.push({"n": "Mullvad Browser", "c": "browser", "p": "wml", "s": "web gh flatpak", "t": "open", "lic": "MPL-2.0", "url": "https://mullvad.net/en/browser", "repo": "https://github.com/mullvad/mullvad-browser", "maint": "2026-12",
+ d:["Mullvad 同 Tor Project 合作嘅私隱瀏覽器，抗指紋追蹤，唔使 VPN 訂閱都用到。", "Mullvad 和 Tor Project 合作的隐私浏览器，抗指纹追踪，不必 VPN 订阅都用到。", "Privacy browser by Mullvad with the Tor Project: anti-fingerprinting, no VPN subscription required."],
+ who:["重視私隱、唔想被指紋追蹤嘅人", "重视隐私、不想被指纹追踪的人", "privacy-conscious users avoiding fingerprinting"],
+ pro:["免費開源、預設私隱設定嚴格", "免费开源、预设隐私设置严格", "free and open source, strict privacy defaults"],
+ con:["冇 Android／iOS 版；VPN 係另一項付費服務，唔買都用到瀏覽器；Linux 官方套件主要支援 Debian／Ubuntu／Fedora 系，Flatpak 版曾顯示未驗證，優先官方套件", "没有 Android／iOS 版；VPN 是另一项付费服务，不买都用到浏览器；Linux 官方套件主要支持 Debian／Ubuntu／Fedora 系，Flatpak 版曾显示未验证，优先官方套件", "no Android/iOS version; the VPN is a separate paid service not needed for the browser; official Linux packages target Debian/Ubuntu/Fedora families and the Flatpak has shown as unverified — prefer official packages"]});
+APPS.push({"n": "Element", "c": "comm", "p": "wmial", "s": "web store fdroid", "t": "open", "lic": "AGPL-3.0", "url": "https://element.io/en/download", "maint": "2026-11",
+ d:["Matrix 協議訊息客戶端，端對端加密，可自己揀伺服器，唔被單一公司綁死。", "Matrix 协议讯息客户端，端对端加密，可自己选服务器，不被单一公司绑死。", "Matrix messaging client with end-to-end encryption and your choice of server — no single-company lock-in."],
+ who:["重視私隱同自主嘅團隊、社群", "重视隐私和自主的团队、社群", "privacy-minded teams and communities"],
+ pro:["免費開源、跨平台、手機版係 Element X", "免费开源、跨平台、手机版是 Element X", "free and open source, cross-platform; mobile app is Element X"],
+ con:["要開 Matrix 帳戶同揀 homeserver；加密金鑰備份要保管好，唔見咗舊訊息可能睇唔返；Linux 桌面官方 apt 倉庫供 Debian／Ubuntu 系，其他發行版要分辨官方同社群打包", "要开 Matrix 帐户和选 homeserver；加密金钥备份要保管好，不见了旧讯息可能看不回；Linux 桌面官方 apt 仓库供 Debian／Ubuntu 系，其他发行版要分辨官方和社群打包", "needs a Matrix account and homeserver choice; guard your encryption key backup or old messages may be unreadable; the official Linux apt repo targets Debian/Ubuntu — elsewhere distinguish official from community packages"]});
+APPS.push({"n": "SimpleX Chat", "c": "comm", "p": "wmial", "s": "gh store fdroid flatpak", "t": "open", "lic": "AGPL-3.0", "url": "https://github.com/simplex-chat/simplex-chat", "repo": "https://github.com/simplex-chat/simplex-chat", "maint": "2026-12",
+ d:["冇電話號碼、冇用戶 ID 嘅加密訊息 App，私隱程度極高。", "没有电话号码、没有用户 ID 的加密讯息 App，隐私程度极高。", "Encrypted messaging with no phone number and no user IDs — extremely private by design."],
+ who:["極重視私隱通訊嘅人", "极重视隐私通讯的人", "anyone needing very private messaging"],
+ pro:["免費開源、唔使電話號碼登記", "免费开源、不必电话号码登记", "free and open source, no phone number needed"],
+ con:["加聯絡人要交換邀請連結／二維碼；冇帳戶 ID 就冇得靠平台找回，裝置同備份要自己保管；Linux 有 AppImage、Flatpak 同 Debian 系 .deb，Android 經 Google Play、官方 F-Droid 倉庫或 GitHub APK", "加联络人要交换邀请链接／二维码；没有帐户 ID 就没得靠平台找回，装置和备份要自己保管；Linux 有 AppImage、Flatpak 和 Debian 系 .deb，Android 经 Google Play、官方 F-Droid 仓库或 GitHub APK", "contacts connect via invite links/QR codes; with no account ID there is no platform recovery — guard your device and backups; Linux offers AppImage, Flatpak and Debian-family .deb; Android via Google Play, the official F-Droid repo or GitHub APK"]});
+APPS.push({"n": "KeePassDX", "c": "security", "p": "a", "s": "gh store fdroid", "t": "open", "lic": "GPL-3.0-or-later", "url": "https://github.com/Kunzisoft/KeePassDX", "repo": "https://github.com/Kunzisoft/KeePassDX", "maint": "2026-12", "paid": 1,
+ d:["Android KeePass 密碼庫，同電腦 KeePassXC 用同一加密檔案，離線運作。", "Android KeePass 密码库，和电脑 KeePassXC 用同一加密档案，离线运作。", "Android KeePass vault sharing the same encrypted file as KeePassXC on desktop, fully offline."],
+ who:["用 KeePassXC、想手機都開到密碼庫嘅人", "用 KeePassXC、想手机都开到密码库的人", "KeePassXC users who want the vault on their phone"],
+ pro:["免費開源無廣告、F-Droid 係官方推薦來源", "免费开源无广告、F-Droid 是官方推荐来源", "free, open source, ad-free; F-Droid is the recommended source"],
+ con:["同步同備份要自己搞掂；Google Play 版另有可選 Pro，F-Droid 版功能完整免費", "同步和备份要自己搞定；Google Play 版另有可选 Pro，F-Droid 版功能完整免费", "sync and backup are on you; Google Play offers an optional Pro, while the F-Droid build is fully featured and free"]});
+APPS.push({"n": "VeraCrypt", "c": "security", "p": "wml", "s": "web gh", "t": "open", "lic": "Apache-2.0 / TrueCrypt licence", "url": "https://veracrypt.io/en/Downloads.html", "repo": "https://github.com/veracrypt/VeraCrypt", "maint": "2026-11",
+ d:["磁碟同加密容器工具，將敏感檔案鎖入加密卷，冇密碼開唔到。", "磁盘和加密容器工具，把敏感档案锁入加密卷，没有密码开不到。", "Disk and container encryption: lock sensitive files in encrypted volumes."],
+ who:["要保護敏感檔案嘅人", "要保护敏感档案的人", "anyone protecting sensitive files"],
+ pro:["免費開源、加密強度高", "免费开源、加密强度高", "free and open source, strong encryption"],
+ con:["密碼唔見咗資料救唔返；Linux 有官方 AppImage、Debian／Ubuntu .deb、Fedora／openSUSE 等 .rpm 同通用安裝包，冇官方 Flatpak，要揀啱發行版並核對簽名", "密码不见了资料救不回；Linux 有官方 AppImage、Debian／Ubuntu .deb、Fedora／openSUSE 等 .rpm 和通用安装包，没有官方 Flatpak，要选对发行版并核对签名", "a lost password means lost data; on Linux there are official AppImage, Debian/Ubuntu .deb, Fedora/openSUSE .rpm and generic installers, but no official Flatpak — match your distro and verify signatures"]});
+APPS.push({"n": "Cryptomator", "c": "security", "p": "wmial", "s": "web store fdroid flatpak", "t": "open", "lic": "GPL-3.0 (desktop)", "url": "https://cryptomator.org/downloads/", "maint": "2026-12", "paid": 1,
+ d:["雲端檔案加密：上傳去雲端之前先加密，雲端公司都睇唔到內容。", "云端档案加密：上传到云端之前先加密，云端公司都看不到内容。", "Encrypts files before they reach your cloud storage, so the provider cannot read them."],
+ who:["用雲端存檔案又重視私隱嘅人", "用云端存档案又重视隐私的人", "cloud storage users who value privacy"],
+ pro:["桌面版免費開源、跨平台", "桌面版免费开源、跨平台", "desktop version is free and open source, cross-platform"],
+ con:["注意：Android／iOS 免費版只可讀取，寫入要按平台一次性付費解鎖；Linux 有 AppImage、Flatpak、PPA、AUR 等方式，PPA／AUR 要核實來源；密碼唔見咗救唔返", "注意：Android／iOS 免费版只可读取，写入要按平台一次性付费解锁；Linux 有 AppImage、Flatpak、PPA、AUR 等方式，PPA／AUR 要核实来源；密码不见了救不回", "note: Android/iOS free versions are read-only — writing needs a one-time paid unlock per platform; Linux offers AppImage, Flatpak, PPA and AUR (verify PPA/AUR sources); a lost password cannot be recovered"]});
+APPS.push({"n": "FreeCAD", "c": "learn", "p": "wml", "s": "web gh flatpak", "t": "open", "lic": "LGPL-2.1-or-later", "url": "https://www.freecad.org/downloads.php", "repo": "https://github.com/FreeCAD/FreeCAD", "maint": "2026-12",
+ d:["參數化 3D CAD，機械設計、3D 打印建模都得，完全免費。", "参数化 3D CAD，机械设计、3D 打印建模都可以，完全免费。", "Parametric 3D CAD for mechanical design and 3D-print modelling, completely free."],
+ who:["工程、3D 打印、設計愛好者", "工程、3D 打印、设计爱好者", "engineers, makers and 3D-printing hobbyists"],
+ pro:["免費開源、參數化設計專業", "免费开源、参数化设计专业", "free and open source, professional parametric design"],
+ con:["學習曲線陡；Linux 官方提供 AppImage，亦可經發行版軟件中心或 Flatpak，版本可能唔同，優先官方 AppImage 或已驗證來源", "学习曲线陡；Linux 官方提供 AppImage，亦可经发行版软件中心或 Flatpak，版本可能不同，优先官方 AppImage 或已验证来源", "steep learning curve; on Linux the official build is an AppImage, with distro/Flatpak versions possibly differing — prefer the official AppImage or a verified source"]});
+APPS.push({"n": "Godot Engine", "c": "learn", "p": "wmal", "s": "web flatpak", "t": "open", "lic": "MIT", "url": "https://godotengine.org/download/archive/4.8-stable/", "maint": "2026-12",
+ d:["免費開源遊戲引擎，2D／3D 遊戲都做到，編輯器支援 Windows、Mac、Linux 同 Android。", "免费开源游戏引擎，2D／3D 游戏都做到，编辑器支持 Windows、Mac、Linux 和 Android。", "Free open-source game engine for 2D/3D games; the editor runs on Windows, Mac, Linux and Android."],
+ who:["想學整遊戲嘅人、獨立開發者", "想学做游戏的人、独立开发者", "aspiring and indie game developers"],
+ pro:["完全免費、冇版稅、輕量快速", "完全免费、没有版税、轻量快速", "completely free, no royalties, lightweight"],
+ con:["iOS 唔係編輯器平台（匯出 iOS 遊戲要 Mac）；Android 編輯器 APK 只可由官方下載，唔好裝不明 APK；Linux 係官方 ZIP 可執行檔，亦可經 Flathub", "iOS 不是编辑器平台（汇出 iOS 游戏要 Mac）；Android 编辑器 APK 只可由官方下载，不要装不明 APK；Linux 是官方 ZIP 可执行档，亦可经 Flathub", "iOS is not an editor platform (exporting to iOS needs a Mac); get the Android editor APK only from the official site; on Linux it is an official ZIP executable, also on Flathub"]});
+APPS.push({"n": "Pika Backup", "c": "security", "p": "l", "s": "flatpak", "t": "open", "lic": "GPL-3.0-or-later", "url": "https://flathub.org/apps/details/org.gnome.World.PikaBackup", "maint": "2026-08",
+ d:["Linux 個人檔案備份，基於 BorgBackup，去重、壓縮、加密一次過，介面簡單。", "Linux 个人档案备份，基于 BorgBackup，去重、压缩、加密一次过，界面简单。", "Linux personal-file backup based on BorgBackup with deduplication, compression and encryption, in a simple UI."],
+ who:["Linux 用戶、想備份個人檔案嘅人", "Linux 用户、想备份个人档案的人", "Linux users backing up personal files"],
+ pro:["免費開源、官方推薦 Flathub Flatpak 安裝", "免费开源、官方推荐 Flathub Flatpak 安装", "free and open source; official install is the Flathub Flatpak"],
+ con:["佢備份個人檔案，唔係完整系統還原；備份庫密碼要保管好，唔見咗還原唔到；備份完要試還原", "它备份个人档案，不是完整系统还原；备份库密码要保管好，不见了还原不到；备份完要试还原", "it backs up personal files, not a full system restore; guard the repository password and test your restores"]});
+APPS.push({"n": "Flatseal", "c": "tools", "p": "l", "s": "flatpak gh", "t": "open", "lic": "GPL-3.0", "url": "https://flathub.org/si/apps/com.github.tchx84.Flatseal", "repo": "https://github.com/tchx84/flatseal", "maint": "2026-12",
+ d:["管理 Flatpak App 權限：邊個 App 可以讀邊啲檔案、開唔開網絡，一目了然。", "管理 Flatpak App 权限：哪个 App 可以读哪些档案、开不开网络，一目了然。", "Manage Flatpak app permissions: which apps can read which files or use the network."],
+ who:["用 Flatpak、重視私隱嘅 Linux 用戶", "用 Flatpak、重视隐私的 Linux 用户", "Linux Flatpak users who care about privacy"],
+ pro:["免費開源、經 Flathub 安裝、介面清晰", "免费开源、经 Flathub 安装、界面清晰", "free and open source via Flathub, clear interface"],
+ con:["改完權限通常要重啟目標 App；收得太緊 App 可能讀唔到檔案，改之前記低原設定；只管理 Flatpak App", "改完权限通常要重启目标 App；收得太紧 App 可能读不到档案，改之前记下原设置；只管理 Flatpak App", "permission changes usually need an app restart; tightening too far can break file access — note original settings first; Flatpak apps only"]});
+APPS.push({"n": "Markor", "c": "office", "p": "a", "s": "gh fdroid store", "t": "open", "lic": "Apache-2.0", "url": "https://github.com/gsantner/markor", "repo": "https://github.com/gsantner/markor", "maint": "2026-10",
+ d:["Android Markdown 同 todo.txt 筆記，完全離線，檔案就係普通文字檔。", "Android Markdown 和 todo.txt 笔记，完全离线，档案就是普通文字档。", "Android Markdown and todo.txt notes, fully offline, stored as plain text files."],
+ who:["鍾意純文字筆記嘅 Android 用戶", "喜欢纯文字笔记的 Android 用户", "Android users who like plain-text notes"],
+ pro:["免費開源、離線運作、唔綁平台", "免费开源、离线运作、不绑平台", "free and open source, offline, no lock-in"],
+ con:["冇內置同步，要自己用同步工具或雲端資料夾；經 F-Droid 或官方 GitHub 安裝，俾檔案權限前諗清楚範圍", "没有内置同步，要自己用同步工具或云端资料夹；经 F-Droid 或官方 GitHub 安装，给档案权限前想清楚范围", "no built-in sync — use your own sync tool or cloud folder; install via F-Droid or official GitHub and scope file permissions carefully"]});
+APPS.push({"n": "Cromite", "c": "browser", "p": "wal", "s": "gh fdroid", "t": "open", "lic": "GPL-3.0", "url": "https://github.com/uazo/cromite", "repo": "https://github.com/uazo/cromite", "maint": "2026-12",
+ d:["Chromium 分支瀏覽器，內置廣告攔截同私隱改進，支援 Android、Windows、Linux。", "Chromium 分支浏览器，内置广告拦截和隐私改进，支持 Android、Windows、Linux。", "Chromium-based browser with built-in ad blocking and privacy improvements for Android, Windows and Linux."],
+ who:["想用 Chromium 介面又要私隱嘅人", "想用 Chromium 界面又要隐私的人", "anyone wanting Chromium with better privacy"],
+ pro:["免費開源、內置廣告攔截", "免费开源、内置广告拦截", "free and open source, built-in ad blocking"],
+ con:["Android APK 只可由官方 GitHub Releases 或官方 F-Droid 倉庫安裝，唔好裝不明 APK；Linux 版要自己留意更新；項目明言抗指紋功能唔應視作高風險人士嘅完整保護", "Android APK 只可由官方 GitHub Releases 或官方 F-Droid 仓库安装，不要装不明 APK；Linux 版要自己留意更新；项目明言抗指纹功能不应视作高风险人士的完整保护", "install the Android APK only from official GitHub Releases or the official F-Droid repo; Linux builds need manual update attention; the project states its anti-fingerprinting is not complete protection for high-risk users"]});
+APPS.push({"n": "DuckDuckGo Browser", "c": "browser", "p": "wmia", "s": "web store fdroid", "t": "free", "lic": "Free (proprietary)", "url": "https://duckduckgo.com/duckduckgo-help-pages/get-duckduckgo/does-duckduckgo-make-a-browser", "maint": "2026-12", "paid": 1,
+ d:["私隱瀏覽器，內置追蹤攔截同私隱搜尋，Windows、Mac、iOS、Android 都有。", "隐私浏览器，内置追踪拦截和隐私搜索，Windows、Mac、iOS、Android 都有。", "Privacy browser with tracker blocking and private search for Windows, Mac, iOS and Android."],
+ who:["想要簡單私隱防護嘅新手", "想要简单隐私防护的新手", "beginners wanting simple privacy protection"],
+ pro:["免費、設定簡單、追蹤攔截預設開啟", "免费、设置简单、追踪拦截预设开启", "free, simple setup, tracker blocking on by default"],
+ con:["免費但非完全開源；冇 Linux 版；VPN 等訂閱服務係可選付費，瀏覽器本身唔使俾錢；Android 經 Google Play／F-Droid 安裝", "免费但非完全开源；没有 Linux 版；VPN 等订阅服务是可选付费，浏览器本身不必付钱；Android 经 Google Play／F-Droid 安装", "free but not fully open source; no Linux version; the VPN subscription is optional paid extras — the browser itself is free; on Android use Google Play/F-Droid"]});
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function t(){return UI[LANG];}
+function L(a){return a[LI[LANG]];}
+function mono(n){var w=n.replace(/[^A-Za-z0-9 ]/g,"").split(" ").filter(Boolean);return ((w[0]||"?")[0]+(w[1]?w[1][0]:"")).toUpperCase();}
+function typeLabel(a){return a.t==="open"?t().freeOpen:(a.t==="opencore"?t().openCore:t().freeOnly);}
+function relUrl(a){return a.rel||(a.repo?a.repo+"/releases":null);}
+function platBadges(a){return a.p.split("").map(function(p){return '<span class="badge">'+esc(t().plats[p])+"</span>";}).join("");}
+
+function chipRow(elId,items,key){
+  var row=document.getElementById(elId);
+  row.querySelectorAll("button").forEach(function(b){b.remove();});
+  items.forEach(function(it){
+    var b=document.createElement("button");b.type="button";b.className="chip"+(it.gh?" gh":"");
+    b.textContent=it.label;b.setAttribute("aria-pressed",state[key]===it.value?"true":"false");
+    b.addEventListener("click",function(){state[key]=it.value;render();});
+    row.appendChild(b);
+  });
+}
+function renderFilters(){
+  chipRow("platRow",[{value:"all",label:t().all},{value:"w",label:"Windows"},{value:"m",label:"macOS"},{value:"i",label:"iOS"},{value:"a",label:"Android"},{value:"l",label:"Linux"}],"plat");
+  var cats=[{value:"all",label:t().all}];
+  Object.keys(t().cats).forEach(function(k){cats.push({value:k,label:t().cats[k]});});
+  chipRow("catRow",cats,"cat");
+  chipRow("srcRow",[{value:"all",label:t().all},{value:"web",label:t().srcWeb},{value:"store",label:t().srcStore},{value:"fdroid",label:t().srcFd},{value:"flatpak",label:t().srcFlat},{value:"gh",label:t().srcGh,gh:true}],"src");
+  chipRow("typeRow",[{value:"all",label:t().all},{value:"open",label:t().typeOpen},{value:"free",label:t().typeFree},{value:"opencore",label:t().typeOpenCore}],"type");
+  var sel=document.getElementById("sortSel");
+  sel.options[0].textContent=t().sortPick;sel.options[1].textContent=t().sortName;sel.options[2].textContent=t().sortRecent;
+  sel.value=state.sort;
+}
+function filtered(){
+  var q=state.q.trim().toLowerCase();
+  var list=APPS.filter(function(a){
+    if(state.plat!=="all"&&a.p.indexOf(state.plat)<0)return false;
+    if(state.cat!=="all"&&a.c!==state.cat)return false;
+    if(state.src!=="all"&&a.s.split(" ").indexOf(state.src)<0)return false;
+    if(state.type!=="all"&&a.t!==state.type)return false;
+    if(q){
+      var hay=(a.n+" "+a.d.join(" ")+" "+a.who.join(" ")+" "+t().cats[a.c]).toLowerCase();
+      if(hay.indexOf(q)<0)return false;
+    }
+    return true;
+  });
+  if(state.sort==="name")list.sort(function(x,y){return x.n.localeCompare(y.n);});
+  else if(state.sort==="recent")list.sort(function(x,y){return String(y.maint).localeCompare(String(x.maint));});
+  else list.sort(function(x,y){return (y.pick?1:0)-(x.pick?1:0);});
+  return list;
+}
+function cardHtml(a){
+  var adv=MODE==="advanced";
+  var badges=platBadges(a)+'<span class="badge free">'+esc(typeLabel(a))+"</span>";
+  if(a.paid)badges+='<span class="badge paid">'+esc(t().paidOpt)+"</span>";
+  if(a.selfhost)badges+='<span class="badge selfhost">'+esc(t().selfHost)+"</span>";
+  var h='<article class="card" id="card-'+esc(a.n.replace(/[^A-Za-z0-9]/g,""))+'">';
+  h+='<div class="card-head"><div class="mono" style="background:'+CATCOLOR[a.c]+'" aria-hidden="true">'+esc(mono(a.n))+'</div><div><h3>'+esc(a.n)+'</h3><div class="cat">'+esc(t().cats[a.c])+"</div></div></div>";
+  h+='<div class="badges">'+badges+"</div>";
+  h+="<p>"+esc(L(a.d))+"</p>";
+  h+='<p class="who"><b>'+esc(t().who)+"</b>"+esc(L(a.who))+"</p>";
+  h+='<p class="pro"><b>'+esc(t().pro)+"</b>"+esc(L(a.pro))+"</p>";
+  if(adv){
+    h+='<p class="con"><b>'+esc(t().con)+"</b>"+esc(L(a.con))+"</p>";
+    h+='<div class="meta"><span>'+esc(t().licence)+"："+esc(a.lic)+"</span>";
+    h+="<span>"+esc(t().maint)+"："+esc(a.maint)+"　·　"+esc(t().verified)+"："+VERIFIED+"</span>";
+    if(a.repo)h+='<span><a href="'+esc(a.repo)+'" target="_blank" rel="noopener">'+esc(t().viewRepo)+'</a> · <a href="'+esc(relUrl(a))+'" target="_blank" rel="noopener">'+esc(t().viewRel)+"</a></span>";
+    h+="</div>";
+  }
+  var dlLabel=a.selfhost?t().viewSelfHost:((a.s.split(" ").indexOf("gh")>=0&&a.url.indexOf("github.com")>=0)?t().downloadGh:t().download);
+  h+='<div class="card-actions"><a class="dl" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(dlLabel)+" ↗</a>";
+  if(adv){
+    var on=compare.indexOf(a.n)>=0;
+    h+='<button type="button" class="cmpbtn" data-cmp="'+esc(a.n)+'" aria-pressed="'+(on?"true":"false")+'">'+esc(on?t().compareOn:t().compare)+"</button>";
+  }
+  h+="</div></article>";
+  return h;
+}
+function renderGrid(){
+  var list=filtered();
+  document.getElementById("count").textContent=t().countTpl.replace("{n}",list.length).replace("{total}",APPS.length);
+  document.getElementById("grid").innerHTML=list.map(cardHtml).join("");
+  var empty=document.getElementById("empty");
+  empty.hidden=list.length>0;empty.textContent=t().empty;
+  document.querySelectorAll("[data-cmp]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var n=b.getAttribute("data-cmp"),i=compare.indexOf(n);
+      if(i>=0)compare.splice(i,1);
+      else{if(compare.length>=3)compare.shift();compare.push(n);}
+      render();
+    });
+  });
+}
+function renderPicks(){
+  var picks=APPS.filter(function(a){return a.pick;});
+  document.getElementById("picks").innerHTML=picks.map(function(a){
+    return '<button type="button" class="pick" data-pick="'+esc(a.n)+'"><span class="mono" style="background:'+CATCOLOR[a.c]+'" aria-hidden="true">'+esc(mono(a.n))+'</span><span><span class="pn">'+esc(a.n)+'</span><br><span class="pc">'+esc(t().cats[a.c])+" · "+a.p.split("").map(function(p){return t().plats[p];}).join("/")+"</span></span></button>";
+  }).join("");
+  document.querySelectorAll("[data-pick]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};
+      document.getElementById("q").value="";
+      render();
+      var id="card-"+b.getAttribute("data-pick").replace(/[^A-Za-z0-9]/g,"");
+      var el=document.getElementById(id);
+      if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash");},1800);}
+    });
+  });
+}
+function renderCompare(){
+  var sec=document.getElementById("cmpSec");
+  var apps=compare.map(function(n){return APPS.filter(function(a){return a.n===n;})[0];}).filter(Boolean);
+  if(MODE!=="advanced"||apps.length<2){sec.hidden=true;return;}
+  sec.hidden=false;
+  function row(label,fn){return "<tr><th>"+esc(label)+"</th>"+apps.map(function(a){return "<td>"+fn(a)+"</td>";}).join("")+"</tr>";}
+  var h='<table class="cmp"><tr><th></th>'+apps.map(function(a){return "<th>"+esc(a.n)+"</th>";}).join("")+"</tr>";
+  h+=row(t().cmpPlatform,function(a){return esc(a.p.split("").map(function(p){return t().plats[p];}).join(" / "));});
+  h+=row(t().cmpType,function(a){return esc(typeLabel(a))+(a.paid?" · "+esc(t().paidOpt):"");});
+  h+=row(t().cmpWho,function(a){return esc(L(a.who));});
+  h+=row(t().pro.replace(/[:：] ?$/,""),function(a){return esc(L(a.pro));});
+  h+=row(t().cmpCon,function(a){return esc(L(a.con));});
+  h+=row(t().licence,function(a){return esc(a.lic);});
+  h+=row(t().maint,function(a){return esc(a.maint);});
+  h+=row(t().cmpLink,function(a){return '<a href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(t().download)+" ↗</a>";});
+  h+="</table>";
+  document.getElementById("cmpPanel").innerHTML=h;
+}
+function fillList(id,items){
+  document.getElementById(id).innerHTML=items.map(function(s){return "<li>"+esc(s)+"</li>";}).join("");
+}
+function renderStatic(){
+  document.documentElement.lang=LANG==="tc"?"zh-Hant":(LANG==="sc"?"zh-Hans":"en");
+  document.getElementById("modeGeneral").textContent=t().modeGeneral;
+  document.getElementById("modeAdvanced").textContent=t().modeAdvanced;
+  document.getElementById("heroTitle").textContent=t().heroTitle;
+  document.getElementById("heroSub").textContent=t().heroSub;
+  document.getElementById("stats").innerHTML=
+    '<span class="stat"><b>'+APPS.length+"</b> "+esc(t().statApps)+"</span>"+
+    '<span class="stat"><b>5</b> '+esc(t().statPlat)+"</span>"+
+    '<span class="stat">'+esc(t().statFree)+"</span>"+
+    '<span class="stat">'+esc(t().statScan)+" <b>"+VERIFIED+"</b></span>";
+  document.getElementById("searchLabel").textContent=t().searchLabel;
+  document.getElementById("q").placeholder=t().searchPh;
+  document.getElementById("clearBtn").textContent=t().clear;
+  document.querySelectorAll("[data-ui]").forEach(function(el){
+    var k=el.getAttribute("data-ui");if(t()[k])el.textContent=t()[k];
+  });
+  fillList("ghList",t().ghList);
+  fillList("criteriaList",t().criteriaList);
+  fillList("diffList",t().diffList);
+  fillList("safeList",t().safeList);
+  document.getElementById("logSub").textContent=t().logSubTpl.replace("{d}",VERIFIED);
+  document.getElementById("logList").innerHTML=t().log.map(function(e){
+    return "<li><time>"+esc(e[0])+"</time><span>"+esc(e[1])+"</span></li>";
+  }).join("");
+  document.getElementById("foot").textContent=t().foot;
+  document.querySelectorAll("[data-lang]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-lang")===LANG?"true":"false");
+  });
+  document.querySelectorAll("[data-mode]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-mode")===MODE?"true":"false");
+  });
+  document.body.className=MODE;
+}
+function render(){renderStatic();renderFilters();renderPicks();renderGrid();renderCompare();}
+
+document.querySelectorAll("[data-lang]").forEach(function(b){
+  b.addEventListener("click",function(){LANG=b.getAttribute("data-lang");render();});
+});
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click",function(){MODE=b.getAttribute("data-mode");render();});
+});
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;renderGrid();});
+document.getElementById("clearBtn").addEventListener("click",function(){
+  state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};
+  document.getElementById("q").value="";render();
+});
+document.getElementById("sortSel").addEventListener("change",function(e){state.sort=e.target.value;renderGrid();});
+render();
+</script>
+</body>
+</html>
