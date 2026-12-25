@@ -6,7 +6,7 @@
 
 ## 繁體中文（香港）
 
-- 收錄 86 款真正免費或開源嘅好用軟件，覆蓋 Windows（58）、macOS（58）、iOS（32）、Android（45）、Linux（57）五大平台，包括 GitHub 開源精選；每款逐個平台核實適用性，原生版／網頁版／自架版／商店收費版分清楚標明。
+- 收錄 91 款真正免費或開源嘅好用軟件，覆蓋 Windows（59）、macOS（61）、iOS（36）、Android（49）、Linux（58）五大平台，包括 GitHub 開源精選；每款逐個平台核實適用性，原生版／網頁版／自架版／商店收費版分清楚標明。
 - 只收真免費：試用版唔當免費；有可選付費功能會清楚標示，陷阱位（例如某平台版本要付費、商店版收費但官網免費）會寫明。
 - 只連官方連結：官方網站、App Store、Microsoft Store、Google Play、F-Droid 或官方 GitHub 倉庫／Releases，唔連不明下載站。
 - 每款寫清用途、適合邊類人、主要優點、限制同私隱注意。
@@ -25,7 +25,7 @@
 
 ## 简体中文
 
-- 收录 86 款真正免费或开源的好用软件，覆盖 Windows（58）、macOS（58）、iOS（32）、Android（45）、Linux（57）五大平台，包括 GitHub 开源精选；每款逐平台核实适用性，原生版／网页版／自架版／商店收费版分清标明。
+- 收录 91 款真正免费或开源的好用软件，覆盖 Windows（59）、macOS（61）、iOS（36）、Android（49）、Linux（58）五大平台，包括 GitHub 开源精选；每款逐平台核实适用性，原生版／网页版／自架版／商店收费版分清标明。
 - 只收真免费：试用版不当免费；有可选付费功能会清楚标示。
 - 只连官方链接：官方网站、App Store、Microsoft Store、Google Play、F-Droid 或官方 GitHub 仓库／Releases。
 - 繁体中文（香港用字）／简体中文／英文三语即时切换；一般模式大字大按钮，适合新手与长者；进阶模式有来源筛选、排序与比较；筛选使用下拉菜单。
@@ -40,7 +40,7 @@
 
 ## English
 
-- 86 genuinely free or open-source apps for Windows (58), macOS (58), iOS (32), Android (45) and Linux (57), including GitHub open-source picks; platform applicability is verified per app (native / web / self-hosted / paid-store versions clearly distinguished).
+- 91 genuinely free or open-source apps for Windows (59), macOS (61), iOS (36), Android (49) and Linux (58), including GitHub open-source picks; platform applicability is verified per app (native / web / self-hosted / paid-store versions clearly distinguished).
 - Truly free only: trials don't count as free; optional paid features are clearly labelled.
 - Official links only: official websites, App Store, Microsoft Store, Google Play, F-Droid, or official GitHub repositories/Releases.
 - Traditional Chinese (Hong Kong) / Simplified Chinese / English, instant switching; a simple mode with large text and buttons for beginners and seniors, plus an advanced mode with source filters, sorting and comparison; filters use dropdown menus.
