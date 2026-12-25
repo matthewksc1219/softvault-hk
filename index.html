@@ -3,29 +3,29 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#06231f" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="軟件寶庫" />
+<meta name="application-name" content="軟件寶庫 SoftVault HK" />
+<meta name="description" content="Windows、macOS、iOS、Android、Linux 五平台真免費／開源軟件目錄，連限時免費情報。" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icon.svg" />
 <title>軟件寶庫 SoftVault HK｜Windows、macOS、iOS、Android、Linux 免費軟件</title>
 <style>
+/* A 專業情報站風：深海青綠＋金色點綴（限免／排名／重點數字） */
 :root{
-  color-scheme:light dark;
-  --bg:#edf1f4; --surface:#ffffff; --surface2:#e7edf1; --ink:#14202b; --muted:#4e5f6d;
-  --line:#cfd9e1; --accent:#0a6b5e; --accent-ink:#ffffff; --accent2:#2c4f92;
-  --brand:#0d2b3e; --brand2:#0a6b5e; --gold:#c98a1b;
-  --warn-bg:#fdf0d7; --warn-ink:#75500c; --good-bg:#dff0e9; --good-ink:#0a5a4e;
-  --chip-bg:#ffffff; --shadow:0 1px 2px rgba(16,38,54,.07),0 10px 28px rgba(16,38,54,.07);
-  --shadow-hover:0 2px 4px rgba(16,38,54,.08),0 16px 36px rgba(16,38,54,.13);
+  color-scheme:dark;
+  --bg:#06201d; --surface:#0b2c29; --surface2:#103a36; --ink:#eef7f3; --muted:#b9d2ca;
+  --line:#1e4d47; --accent:#22bfa6; --accent-ink:#03241e; --accent2:#f0c35c;
+  --brand:#041713; --brand2:#0a3d35; --gold:#f0c35c; --gold-ink:#2a1e04;
+  --warn-bg:#3d2f0e; --warn-ink:#ffd98a; --good-bg:#0d3d33; --good-ink:#7fe3cb;
+  --chip-bg:#0b2c29; --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px rgba(0,0,0,.32);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.5),0 18px 38px rgba(0,0,0,.42);
   --radius:16px; --radius-s:11px; --fs:16px;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#0c131a; --surface:#16212c; --surface2:#1d2b39; --ink:#e9eff5; --muted:#a9bac8;
-    --line:#2a3a49; --accent:#2cb39e; --accent-ink:#05231d; --accent2:#93b4ea;
-    --brand:#0a1c29; --brand2:#0f4a40; --gold:#e0aa45;
-    --warn-bg:#3a2f16; --warn-ink:#f2cd7e; --good-bg:#11332c; --good-ink:#7fd8c3;
-    --chip-bg:#16212c; --shadow:0 1px 2px rgba(0,0,0,.45),0 10px 28px rgba(0,0,0,.35);
-    --shadow-hover:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.45);
-  }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -36,14 +36,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font-size:var(--fs);line-hei
 body.general{--fs:18px}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--accent2);outline-offset:2px;border-radius:6px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
 .topbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{max-width:1180px;margin:0 auto;padding:6px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .seg button{border:0;background:transparent;padding:6px 13px;min-height:38px;font-size:15px;line-height:1.25;border-radius:999px;font-weight:650;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.hero{margin-top:12px;background:linear-gradient(135deg,var(--brand) 0%,var(--brand2) 100%);color:#f2f7f5;
+.hero{margin-top:12px;background:linear-gradient(140deg,var(--brand) 0%,var(--brand2) 72%,#0e5244 100%);color:#f2f7f5;
+  border:1px solid var(--line);border-top:3px solid var(--gold);
   border-radius:20px;padding:18px 22px 16px;box-shadow:var(--shadow)}
 .brand{display:flex;gap:12px;align-items:center}
 .brand-mark{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
@@ -51,10 +52,11 @@ button{cursor:pointer}
   background:linear-gradient(150deg,#f4c95d,#e0aa45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.25)}
 .hero h1{margin:0;font-size:clamp(23px,3.4vw,31px);line-height:1.15;font-weight:850;letter-spacing:.01em}
 .hero p{margin:8px 0 0;color:#cfe0da;max-width:58em;font-size:15px;line-height:1.55}
-.stats{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);color:#eef5f2;
-  border-radius:999px;padding:4px 11px;font-size:13.5px;line-height:1.45;font-weight:650;white-space:nowrap}
-.stat b{color:#f4c95d;font-size:14px;margin-right:2px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0}
+.stat{background:rgba(3,24,20,.55);border:1px solid rgba(34,191,166,.4);color:#cfe6de;
+  border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.4;font-weight:650;min-width:0}
+.stat b{display:block;color:var(--gold);font-size:23px;line-height:1.15;font-weight:860;letter-spacing:.01em}
+.stat.hot{border-color:var(--gold);background:rgba(61,47,14,.55)}
 .toolbar{position:sticky;top:51px;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);
   backdrop-filter:blur(10px);padding:10px 0 8px;margin-top:4px;border-bottom:1px solid var(--line)}
 .searchrow{display:flex;gap:8px}
@@ -81,7 +83,8 @@ body.general select.fsel{min-height:48px;font-size:16px;border-radius:13px;paddi
 .filter-count{margin:7px 0 0;font-weight:750;color:var(--accent);font-size:14px;line-height:1.3}
 body.general .adv-only{display:none!important}
 section{margin-top:30px;scroll-margin-top:232px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-bottom:14px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:14px;position:relative}
+.sec-head::after{content:"";position:absolute;left:0;bottom:-1px;width:64px;height:3px;border-radius:3px;background:var(--gold)}
 h2.sec{font-size:1.5em;margin:0;flex:0 1 auto;min-width:0;overflow-wrap:break-word;font-weight:820;letter-spacing:.01em}
 .sec-sub{color:var(--muted);margin:0}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr));gap:11px}
@@ -120,14 +123,14 @@ h2.sec{font-size:1.5em;margin:0;flex:0 1 auto;min-width:0;overflow-wrap:break-wo
 .card .pro{color:var(--good-ink)}
 .card .con{color:var(--warn-ink)}
 .meta{font-size:.9em;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;display:flex;flex-direction:column;gap:3px}
-.meta a{color:var(--accent2);font-weight:650}
+.meta a{color:var(--good-ink);font-weight:650;text-decoration-color:var(--gold)}
 .card-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;padding-top:7px}
 .dl{flex:1;text-align:center;background:var(--accent);color:var(--accent-ink);text-decoration:none;font-weight:760;
   border-radius:12px;padding:13px 14px;min-height:52px;display:flex;align-items:center;justify-content:center}
 .dl:hover{filter:brightness(1.09)}
 .dl.video{background:var(--surface2);color:var(--ink);border:1.5px solid var(--gold);line-height:1.35}
 .cmpbtn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:0 16px;min-height:52px;font-weight:650}
-.cmpbtn[aria-pressed="true"]{background:var(--accent2);color:#fff;border-color:var(--accent2)}
+.cmpbtn[aria-pressed="true"]{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
 .count{font-weight:750;margin:0;color:var(--accent)}
 .empty{background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);padding:34px 20px;text-align:center;color:var(--muted);margin-top:16px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
@@ -141,9 +144,10 @@ table.cmp th,table.cmp td{border:1px solid var(--line);padding:10px 12px;text-al
 @media (max-width:640px){table.cmp th,table.cmp td{padding:8px 7px;font-size:.92em}}
 table.cmp th{background:var(--surface2)}
 .limited-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:16px}
-.limited-card{background:var(--surface);border:2px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px;display:flex;flex-direction:column;gap:9px}
+.limited-card{background:linear-gradient(180deg,#123a33,var(--surface) 130px);border:2px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:19px;display:flex;flex-direction:column;gap:9px}
 .limited-card h3{margin:0;font-size:1.24em;font-weight:800}
-.deadline{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn-ink);font-weight:850;border-radius:10px;padding:7px 12px;line-height:1.35}
+.deadline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:linear-gradient(120deg,#4a380d,#3d2f0e);color:#ffe1a1;border:1.5px solid var(--gold);font-weight:800;border-radius:12px;padding:10px 13px;line-height:1.45;margin:0}
+.countdown{flex:0 0 auto;background:var(--gold);color:var(--gold-ink);font-weight:880;border-radius:999px;padding:3px 11px;font-size:.92em;white-space:nowrap}
 .limited-card dl{margin:0;display:flex;flex-direction:column;gap:5px}
 .limited-card dl div{display:flex;gap:8px}
 .limited-card dt{flex:0 0 5.2em;font-weight:780;color:var(--muted)}
@@ -159,7 +163,7 @@ table.cmp th{background:var(--surface2)}
 .log li:last-child{border-bottom:0}
 .log time{font-weight:780;color:var(--accent);white-space:nowrap}
 footer{margin-top:44px;color:var(--muted);font-size:.92em;border-top:1px solid var(--line);padding-top:16px}
-a{color:var(--accent2)}
+a{color:var(--good-ink)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (min-width:761px){h2.sec{white-space:nowrap}}
 @media (max-width:760px){
@@ -231,11 +235,11 @@ a{color:var(--accent2)}
 .morebtn:hover{background:var(--good-bg)}
 .cmp-tray{position:fixed;left:12px;right:12px;z-index:58;max-width:760px;margin:0 auto;
   bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--accent2);
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1.5px solid var(--gold);
   border-radius:16px;box-shadow:var(--shadow-hover);padding:10px 12px}
 .cmp-tray[hidden]{display:none}
 .cmp-tray-names{flex:1 1 170px;min-width:0;margin:0;font-size:14px;line-height:1.4;overflow-wrap:break-word}
-.cmp-tray-names b{color:var(--accent2)}
+.cmp-tray-names b{color:var(--gold)}
 .cmp-tray button{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:12px;font-weight:750;font-size:15px}
 .cmp-view{border:0;background:var(--accent);color:var(--accent-ink)}
 .cmp-view:disabled{opacity:.45;cursor:not-allowed}
@@ -291,10 +295,65 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
   section{scroll-margin-top:100px}
 }
 
+
+/* ===== WebApp 分頁（手機底部固定）＋頂部精簡 ===== */
+.brand-mini{display:flex;align-items:center;gap:8px;min-width:0}
+.brand-mini-mark{flex:0 0 auto;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-weight:850;font-size:13px;color:#0d2b3e;background:linear-gradient(150deg,#f4c95d,#e0aa45)}
+.brand-mini-name{font-weight:820;font-size:16px;white-space:nowrap}
+.install-panel p{margin:0;line-height:1.65}
+.tabbar{display:none}
+@media (max-width:760px){
+  .brand-mini-name{display:none}
+  .topbar-in{flex-wrap:nowrap}
+  .seg button{padding:5px 8px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat b{font-size:20px}
+  .quicknav{display:none}
+  .mini-nav{display:none}
+  .wrap{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-tray{padding-bottom:calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cmp-tray{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .to-top{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-tray .to-top{bottom:calc(212px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;
+    background:color-mix(in srgb,var(--brand) 94%,transparent);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .tabbar button{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    min-height:56px;padding:6px 2px;border:0;border-radius:13px;background:transparent;color:var(--muted);
+    font-size:12.5px;font-weight:720;line-height:1.2}
+  .tabbar button svg{width:23px;height:23px;flex:0 0 auto}
+  .tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar button[aria-pressed="true"]{background:var(--surface2);color:var(--gold)}
+  .tab-badge{position:absolute;top:3px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:999px;
+    background:var(--gold);color:var(--gold-ink);font-size:11.5px;font-weight:880;display:flex;align-items:center;justify-content:center}
+  .tab-badge[hidden]{display:none}
+  /* 分頁切換：一次只顯示一個專區，唔一頁太長 */
+  body[data-view="home"] #listSec,body[data-view="home"] #cmpSec,body[data-view="home"] #techSec,
+  body[data-view="home"] #ghSec,body[data-view="home"] #criteriaSec,body[data-view="home"] #safeSec,body[data-view="home"] #logSec{display:none}
+  body[data-view="limited"] .hero,body[data-view="limited"] .toolbar,body[data-view="limited"] #picksSec,
+  body[data-view="limited"] #listSec,body[data-view="limited"] #cmpSec,body[data-view="limited"] #techSec,
+  body[data-view="limited"] #ghSec,body[data-view="limited"] #criteriaSec,body[data-view="limited"] #safeSec,
+  body[data-view="limited"] #logSec,body[data-view="limited"] #installSec{display:none}
+  body[data-view="picks"] .hero,body[data-view="picks"] .toolbar,body[data-view="picks"] #limitedSec,
+  body[data-view="picks"] #listSec,body[data-view="picks"] #cmpSec,body[data-view="picks"] #techSec,
+  body[data-view="picks"] #ghSec,body[data-view="picks"] #criteriaSec,body[data-view="picks"] #safeSec,
+  body[data-view="picks"] #logSec,body[data-view="picks"] #installSec{display:none}
+  body[data-view="all"] .hero,body[data-view="all"] #limitedSec,body[data-view="all"] #picksSec,
+  body[data-view="all"] #techSec,body[data-view="all"] #installSec{display:none}
+  body[data-view="tech"] .hero,body[data-view="tech"] .toolbar,body[data-view="tech"] #limitedSec,
+  body[data-view="tech"] #picksSec,body[data-view="tech"] #listSec,body[data-view="tech"] #cmpSec,
+  body[data-view="tech"] #ghSec,body[data-view="tech"] #criteriaSec,body[data-view="tech"] #safeSec,
+  body[data-view="tech"] #logSec,body[data-view="tech"] #installSec{display:none}
+  body:not([data-view="home"]) section:first-of-type{margin-top:16px}
+}
+@media (max-width:380px){.tabbar button{font-size:11.5px}.seg button{padding:5px 6px;font-size:13px}}
 </style>
 </head>
-<body class="general">
+<body class="general" data-view="home">
 <div class="topbar"><div class="topbar-in">
+  <div class="brand-mini" aria-hidden="true"><span class="brand-mini-mark">SV</span><span class="brand-mini-name">軟件寶庫</span></div>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" data-lang="tc" aria-pressed="true">繁體</button>
     <button type="button" data-lang="sc" aria-pressed="false">简体</button>
@@ -417,6 +476,11 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
     <div class="panel"><ul class="log" id="logList"></ul></div>
   </section>
 
+  <section id="installSec">
+    <div class="sec-head"><h2 class="sec" data-ui="installTitle"></h2></div>
+    <div class="panel install-panel"><p data-ui="installBody"></p></div>
+  </section>
+
   <footer id="foot"></footer>
 </div>
 <div class="cmp-tray" id="cmpTray" hidden>
@@ -425,6 +489,13 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
   <button type="button" class="cmp-clear" id="cmpClear"></button>
 </div>
 <button type="button" class="to-top" id="toTop" hidden aria-hidden="false">&#8593;</button>
+<nav class="tabbar" id="tabBar" aria-label="專區分頁">
+  <button type="button" data-tab="home" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span data-tablabel="navHome"></span></button>
+  <button type="button" data-tab="limited" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2.5h6"/></svg><span data-tablabel="navLimited"></span><span class="tab-badge" id="tabLimitedBadge" hidden></span></button>
+  <button type="button" data-tab="picks" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span data-tablabel="navPicks"></span></button>
+  <button type="button" data-tab="all" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span data-tablabel="navAll"></span></button>
+  <button type="button" data-tab="tech" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M10.5 9.8v5.4L15 12.5z"/></svg><span data-tablabel="navTech"></span></button>
+</nav>
 <script>
 "use strict";
 var VERIFIED="2026-12-25";
@@ -506,7 +577,7 @@ tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
  techList:["每日掃描搵到嘅新軟件同限時免費，會交科技台做開源實測／快訊題材。",
   "科技台實測片會回連返嚟軟件卡嘅官方下載，睇完片即刻裝到啱用嘅。",
   "頻道主打廣東話 AI 教學、科技新聞同公開考試溫習精讀。"],
- techChannel:"去 YouTube 頻道睇片 ↗",techSite:"電視台網站（節目重溫／學習資源）↗",navLabel:"專區快速跳轉",navLimited:"限時免費",navPicks:"新手必裝",navAll:"全部軟件",navTech:"科技台",showMoreTpl:"顯示更多（仲有 {n} 款）",toTop:"返去頁頂",resultTpl:"{n} 款",cmpTrayTpl:"已揀 {n}/3：{names}",cmpNeed:"再揀多一款先比較到",cmpView:"睇比較",cmpClear:"清除比較",dlStore:"去官方商店下載",dlFlat:"去 Flathub 下載",dlFdroid:"去 F-Droid 下載",extHint:"（新分頁開啟）",
+ techChannel:"去 YouTube 頻道睇片 ↗",techSite:"電視台網站（節目重溫／學習資源）↗",navLabel:"專區快速跳轉",navHome:"首頁",installTitle:"加到主畫面，全屏開",installBody:"iPhone／iPad：用 Safari 開呢頁，撳「分享」→「加入主畫面」，之後撳圖示就全屏開，似 App 咁用底部五個分頁。Android：用 Chrome 開，撳右上角「⋮」→「安裝應用程式」或「加入主畫面」。誠實標示：首次開啟需要網絡；基本版面快取視乎你嘅瀏覽器同平台而定，唔保證 100% 離線，限時免費期限同下載連結請連網核實。",countdownTpl:"約剩 {d} 日 {h} 小時",countdownHoursTpl:"約剩 {h} 小時",navLimited:"限時免費",navPicks:"新手必裝",navAll:"全部軟件",navTech:"科技台",showMoreTpl:"顯示更多（仲有 {n} 款）",toTop:"返去頁頂",resultTpl:"{n} 款",cmpTrayTpl:"已揀 {n}/3：{names}",cmpNeed:"再揀多一款先比較到",cmpView:"睇比較",cmpClear:"清除比較",dlStore:"去官方商店下載",dlFlat:"去 Flathub 下載",dlFdroid:"去 F-Droid 下載",extHint:"（新分頁開啟）",
  cats:{office:"辦公文件",browser:"瀏覽私隱",media:"影音圖片",learn:"學習研究",tools:"實用工具",security:"安全備份",comm:"溝通協作"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 ,
@@ -582,7 +653,7 @@ sc:{modeGeneral:"一般模式",modeAdvanced:"进阶模式",
  techList:["每日扫描找到的新软件和限时免费，会交科技台做开源实测／快讯题材。",
   "科技台实测片会回连回来软件卡的官方下载，看完片即刻装到合用的。",
   "频道主打广东话 AI 教学、科技新闻和公开考试温习精读。"],
- techChannel:"去 YouTube 频道看片 ↗",techSite:"电视台网站（节目重温／学习资源）↗",navLabel:"专区快速跳转",navLimited:"限时免费",navPicks:"新手必装",navAll:"全部软件",navTech:"科技台",showMoreTpl:"显示更多（还有 {n} 款）",toTop:"回到页顶",resultTpl:"{n} 款",cmpTrayTpl:"已选 {n}/3：{names}",cmpNeed:"再选一款才能比较",cmpView:"看比较",cmpClear:"清除比较",dlStore:"去官方商店下载",dlFlat:"去 Flathub 下载",dlFdroid:"去 F-Droid 下载",extHint:"（新分页开启）",
+ techChannel:"去 YouTube 频道看片 ↗",techSite:"电视台网站（节目重温／学习资源）↗",navLabel:"专区快速跳转",navHome:"首页",installTitle:"加到主画面，全屏开",installBody:"iPhone／iPad：用 Safari 打开本页，点「分享」→「添加到主屏幕」，之后点图示就全屏开，像 App 一样用底部五个分页。Android：用 Chrome 打开，点右上角「⋮」→「安装应用」或「添加到主屏幕」。诚实标示：首次开启需要网络；基本版面缓存视乎你的浏览器和平台而定，不保证 100% 离线，限时免费期限和下载链接请联网核实。",countdownTpl:"约剩 {d} 天 {h} 小时",countdownHoursTpl:"约剩 {h} 小时",navLimited:"限时免费",navPicks:"新手必装",navAll:"全部软件",navTech:"科技台",showMoreTpl:"显示更多（还有 {n} 款）",toTop:"回到页顶",resultTpl:"{n} 款",cmpTrayTpl:"已选 {n}/3：{names}",cmpNeed:"再选一款才能比较",cmpView:"看比较",cmpClear:"清除比较",dlStore:"去官方商店下载",dlFlat:"去 Flathub 下载",dlFdroid:"去 F-Droid 下载",extHint:"（新分页开启）",
  cats:{office:"办公文件",browser:"浏览隐私",media:"影音图片",learn:"学习研究",tools:"实用工具",security:"安全备份",comm:"沟通协作"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 ,
@@ -658,7 +729,7 @@ en:{modeGeneral:"Simple",modeAdvanced:"Advanced",
  techList:["New apps and limited-time-free offers found by the daily scan become open-source hands-on tests and quick news items on the tech channel.",
   "Hands-on videos link back to the official download on each app card, so you can install right after watching.",
   "The channel focuses on Cantonese AI tutorials, tech news and public-exam revision deep-dives."],
- techChannel:"Watch on YouTube ↗",techSite:"TV network website (replays / study resources) ↗",navLabel:"Jump to section",navLimited:"Limited-time",navPicks:"Essentials",navAll:"All apps",navTech:"Tech channel",showMoreTpl:"Show more ({n} remaining)",toTop:"Back to top",resultTpl:"{n} apps",cmpTrayTpl:"{n}/3 selected: {names}",cmpNeed:"Pick one more to compare",cmpView:"View comparison",cmpClear:"Clear comparison",dlStore:"Get it from the official store",dlFlat:"Download from Flathub",dlFdroid:"Download from F-Droid",extHint:" (opens in a new tab)",
+ techChannel:"Watch on YouTube ↗",techSite:"TV network website (replays / study resources) ↗",navLabel:"Jump to section",navHome:"Home",installTitle:"Add to Home Screen, open full-screen",installBody:"iPhone/iPad: open this page in Safari, tap Share, then Add to Home Screen — the icon then opens full-screen with the five bottom tabs, like an app. Android: open in Chrome, tap the top-right menu, then Install app or Add to Home screen. Honest note: the first open needs a network connection; basic layout caching depends on your browser and platform and is not guaranteed 100% offline — check limited-time deadlines and download links while online.",countdownTpl:"About {d}d {h}h left",countdownHoursTpl:"About {h}h left",navLimited:"Limited-time",navPicks:"Essentials",navAll:"All apps",navTech:"Tech channel",showMoreTpl:"Show more ({n} remaining)",toTop:"Back to top",resultTpl:"{n} apps",cmpTrayTpl:"{n}/3 selected: {names}",cmpNeed:"Pick one more to compare",cmpView:"View comparison",cmpClear:"Clear comparison",dlStore:"Get it from the official store",dlFlat:"Download from Flathub",dlFdroid:"Download from F-Droid",extHint:" (opens in a new tab)",
  cats:{office:"Office & documents",browser:"Browser & privacy",media:"Media & images",learn:"Learning & research",tools:"Utilities",security:"Security & backup",comm:"Communication"},
  plats:{w:"Windows",m:"macOS",i:"iOS",a:"Android",l:"Linux"}}
 };
@@ -1048,7 +1119,10 @@ function renderLimited(){
   grid.innerHTML=list.map(function(o){
     function row(label,val){return "<div><dt>"+esc(label)+"</dt><dd>"+esc(val)+"</dd></div>";}
     var h='<article class="limited-card"><h3>'+esc(o.n)+'</h3>';
-    h+='<p class="deadline">⏰ '+esc(t().deadlineLabel)+"："+esc(L(o.deadline))+"</p>";
+    var remain=new Date(o.expires).getTime()-Date.now();
+    var rd=Math.floor(remain/86400000),rh=Math.floor(remain%86400000/3600000);
+    var cd=rd>0?t().countdownTpl.replace("{d}",rd).replace("{h}",rh):t().countdownHoursTpl.replace("{h}",Math.max(1,rh));
+    h+='<p class="deadline"><span>⏰ '+esc(t().deadlineLabel)+"："+esc(L(o.deadline))+'</span><span class="countdown">'+esc(cd)+"</span></p>";
     h+="<p>"+esc(L(o.d))+"</p><dl>";
     h+=row(t().origPriceLabel,L(o.orig));
     h+=row(t().platform,o.plat);
@@ -1194,6 +1268,7 @@ function renderPicks(){
       state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};visibleCount=BATCH;
       document.getElementById("q").value="";
       render();
+      if(window.innerWidth<=760)setView("all",false);
       var id="card-"+b.getAttribute("data-pick").replace(/[^A-Za-z0-9]/g,"");
       var el=document.getElementById(id);
       if(el){el.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"center"});el.classList.add("flash");setTimeout(function(){el.classList.remove("flash");},1800);}
@@ -1241,12 +1316,16 @@ function renderStatic(){
   document.getElementById("stats").innerHTML=
     '<span class="stat"><b>'+APPS.length+"</b> "+esc(t().statApps)+"</span>"+
     '<span class="stat"><b>5</b> '+esc(t().statPlat)+"</span>"+
-    '<span class="stat"><b>'+activeLimited().length+"</b> "+esc(t().statLimited)+"</span>"+
-    '<span class="stat">'+esc(t().statScan)+" <b>"+VERIFIED+"</b></span>";
+    '<span class="stat hot"><b>'+activeLimited().length+"</b> "+esc(t().statLimited)+"</span>"+
+    '<span class="stat"><b>'+VERIFIED.slice(5)+"</b> "+esc(t().statScan)+" "+VERIFIED.slice(0,4)+"</span>";
   document.getElementById("searchLabel").textContent=t().searchLabel;
   document.getElementById("q").placeholder=t().searchPh;
   document.getElementById("clearBtn").textContent=t().clear;
   document.querySelectorAll("[data-nav]").forEach(function(el){el.textContent=t()[el.getAttribute("data-nav")];});
+  document.querySelectorAll("[data-tablabel]").forEach(function(el){el.textContent=t()[el.getAttribute("data-tablabel")];});
+  document.getElementById("tabBar").setAttribute("aria-label",t().navLabel);
+  var tb=document.getElementById("tabLimitedBadge"),lc=activeLimited().length;
+  tb.hidden=lc===0;tb.textContent=lc;
   document.getElementById("quickNav").setAttribute("aria-label",t().navLabel);
   document.getElementById("miniNav").setAttribute("aria-label",t().navLabel);
   document.getElementById("miniClear").textContent=t().clear;
@@ -1287,10 +1366,11 @@ function resetFilters(){
   state={q:"",plat:"all",cat:"all",src:"all",type:"all",sort:"pick"};visibleCount=BATCH;
   document.getElementById("q").value="";render();
 }
-document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;visibleCount=BATCH;renderGrid();});
+document.getElementById("q").addEventListener("input",function(e){state.q=e.target.value;visibleCount=BATCH;renderGrid();if(window.innerWidth<=760&&document.body.getAttribute("data-view")==="home"&&e.target.value.trim()){setView("all",false);document.getElementById("q").focus({preventScroll:true});}});
 document.getElementById("clearBtn").addEventListener("click",resetFilters);
 document.getElementById("miniClear").addEventListener("click",resetFilters);
 document.getElementById("miniSearch").addEventListener("click",function(){
+  if(window.innerWidth<=760&&["limited","picks","tech"].indexOf(document.body.getAttribute("data-view"))>=0)setView("all",false);
   var tb=document.getElementById("toolbar");
   window.scrollTo({top:Math.max(0,tb.getBoundingClientRect().top+window.scrollY-8),behavior:reducedMotion()?"auto":"smooth"});
   setTimeout(function(){document.getElementById("q").focus({preventScroll:true});},reducedMotion()?0:350);
@@ -1301,6 +1381,7 @@ document.getElementById("moreBtn").addEventListener("click",function(){
   if(more.hidden)document.getElementById("count").setAttribute("tabindex","-1"),document.getElementById("count").focus({preventScroll:true});
 });
 document.getElementById("cmpView").addEventListener("click",function(){
+  if(window.innerWidth<=760)setView("all",false);
   var sec=document.getElementById("cmpSec");
   sec.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
   sec.focus({preventScroll:true});
@@ -1333,10 +1414,37 @@ document.querySelectorAll("select.fsel").forEach(function(sel){
   sel.addEventListener("change",function(){
     state[sel.getAttribute("data-key")]=sel.value;visibleCount=BATCH;
     markActive(sel);renderGrid();
+    if(window.innerWidth<=760&&document.body.getAttribute("data-view")==="home")setView("all");
+  });
+});
+function setView(v,scroll){
+  document.body.setAttribute("data-view",v);
+  document.querySelectorAll("[data-tab]").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-tab")===v?"true":"false");
+  });
+  if(scroll!==false)window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"});
+  onScroll();
+}
+document.querySelectorAll("[data-tab]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var v=b.getAttribute("data-tab");
+    if(window.innerWidth>760){
+      var map={home:".hero",limited:"#limitedSec",picks:"#picksSec",all:"#listSec",tech:"#techSec"};
+      var el=document.querySelector(map[v]);
+      setView(v,false);
+      if(el)el.scrollIntoView({behavior:reducedMotion()?"auto":"smooth",block:"start"});
+    }else setView(v);
   });
 });
 render();
 onScroll();
+</script>
+<script>
+if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
 </script>
 </body>
 </html>
