@@ -1,7 +1,7 @@
 /* 軟件寶庫 SoftVault HK service worker
    只快取本站基本版面（index、icon、manifest），唔快取任何私人資料。
    網絡優先：有網攞最新版，冇網先用快取基本版面；首次開啟需要網絡。 */
-var CACHE = "softvault-hk-v2";
+var CACHE = "softvault-hk-v3";
 var SHELL = ["./", "./index.html", "./icon.svg", "./manifest.webmanifest"];
 
 self.addEventListener("install", function (event) {
