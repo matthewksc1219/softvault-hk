@@ -96,10 +96,10 @@ h2.sec{font-size:1.5em;margin:0;flex:0 1 auto;min-width:0;overflow-wrap:break-wo
 .pn-row{display:flex;align-items:center;gap:8px;min-width:0}
 .pick .pn{font-weight:780;line-height:1.3;overflow-wrap:break-word}
 .rank{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:25px;height:25px;padding:0 7px;
-  border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);font-weight:850;font-size:.82em;line-height:1}
+  border-radius:999px;background:var(--warn-bg);color:var(--warn-ink);font-weight:850;font-size:max(13px,.82em);line-height:1}
 .pick .pc{display:block;font-size:.86em;color:var(--muted)}
 .pbadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.pbadges .badge{font-size:.76em;padding:2px 8px}
+.pbadges .badge{font-size:max(13px,.76em);padding:2px 8px}
 .mono{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
   font-weight:850;color:#fff;font-size:17px;letter-spacing:.02em;box-shadow:inset 0 -8px 14px rgba(0,0,0,.18)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(325px,100%),1fr));gap:16px;margin-top:16px}
@@ -113,7 +113,7 @@ h2.sec{font-size:1.5em;margin:0;flex:0 1 auto;min-width:0;overflow-wrap:break-wo
 .card-head h3{margin:0;font-size:1.24em;line-height:1.25;font-weight:800;overflow-wrap:break-word}
 .card-head .cat{color:var(--muted);font-size:.89em;font-weight:600}
 .badges{display:flex;flex-wrap:wrap;gap:6px}
-.badge{font-size:.81em;font-weight:720;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;word-break:keep-all;max-width:100%}
+.badge{font-size:max(13px,.81em);font-weight:720;border-radius:999px;padding:3px 10px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);white-space:nowrap;word-break:keep-all;max-width:100%}
 .badge.free{background:var(--good-bg);color:var(--good-ink);border-color:transparent}
 .badge.paid{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent}
 .badge.selfhost{background:var(--warn-bg);color:var(--warn-ink);border-color:transparent;white-space:normal;overflow-wrap:break-word;border-radius:12px}
@@ -260,7 +260,7 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
 @media (max-width:760px){
   .topbar-in{padding:5px 12px;gap:6px;flex-wrap:wrap;justify-content:space-between}
   .seg{padding:2px}
-  .seg button{padding:5px 9px;min-height:36px;font-size:14px;white-space:nowrap}
+  .seg button{padding:5px 9px;min-height:40px;font-size:14px;white-space:nowrap}
   .hero{margin-top:10px;padding:14px 16px 13px;border-radius:17px}
   .brand{gap:10px}
   .brand-mark{width:40px;height:40px;font-size:16px;border-radius:11px}
@@ -274,7 +274,7 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
   .filters{margin-top:8px;gap:8px}
   .flabel,body.general .flabel{font-size:13px}
   select.fsel,body.general select.fsel{min-height:48px;font-size:16px;padding:10px 32px 10px 11px}
-  body.advanced select.fsel{min-height:46px;font-size:15px}
+  body.advanced select.fsel{min-height:46px;font-size:16px}
   .filter-count{font-size:13.5px;margin-top:6px}
   .quicknav{margin-top:9px}
   .quicknav a{font-size:13.5px;padding:6px 2px}
@@ -286,7 +286,15 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
 @media (max-height:500px) and (orientation:landscape){
   .topbar{position:static}
   .toolbar{position:static}
-  .hero{padding:12px 16px}
+  .hero{margin-top:8px;padding:10px 16px 10px}
+  .brand-mark{width:34px;height:34px;font-size:14px;border-radius:10px}
+  .hero h1{font-size:20px}
+  .hero p{margin-top:5px;font-size:13.5px;line-height:1.45}
+  .stats{margin-top:8px;gap:5px}
+  .stat{padding:4px 10px;font-size:13px}
+  .stat b{display:inline;font-size:17px;margin-right:5px}
+  section{margin-top:18px}
+  .sec-sub{font-size:14px;line-height:1.5}
   .minibar{padding:4px 12px 6px}
   .mini-row{min-height:42px}
   .mini-search{flex-basis:42px;width:42px;height:42px}
@@ -305,30 +313,45 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
 .tabbar{display:none}
 @media (max-width:760px){
   .brand-mini-name{display:none}
+  /* 首屏精簡：品牌卡縮細、統計單行四格，搜尋同限免重點入首屏 */
+  .hero{margin-top:8px;padding:10px 14px}
+  .brand-mark{width:36px;height:36px;font-size:15px;border-radius:10px}
+  .hero h1{font-size:21px}
+  .hero p{margin-top:6px;font-size:14px;line-height:1.5}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+  .stat{padding:5px 3px;font-size:13px;line-height:1.3;text-align:center}
+  .stat b{font-size:19px}
+  section{margin-top:14px}
+  .sec-head{margin-bottom:9px}
+  .sec-sub{font-size:14px;line-height:1.5}
+  .limited-card{padding:15px}
+  .deadline{padding:8px 10px;font-size:14.5px;line-height:1.42}
+}
+@media (max-width:760px),(max-height:500px) and (orientation:landscape){
   .topbar-in{flex-wrap:nowrap}
   .seg button{padding:5px 8px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stat b{font-size:20px}
   .quicknav{display:none}
   .mini-nav{display:none}
-  .wrap{padding-bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body.has-tray{padding-bottom:calc(210px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .cmp-tray{bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  .to-top{bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body.has-tray .to-top{bottom:calc(212px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wrap{padding-bottom:calc(108px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-tray{padding-bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .cmp-tray{bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .to-top{bottom:calc(98px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.has-tray .to-top{bottom:calc(224px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:65;
     background:color-mix(in srgb,var(--brand) 94%,transparent);backdrop-filter:blur(14px);
     border-top:1px solid var(--line);
     padding:6px 6px calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .tabbar button{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-    min-height:56px;padding:6px 2px;border:0;border-radius:13px;background:transparent;color:var(--muted);
-    font-size:12.5px;font-weight:720;line-height:1.2}
+    min-height:58px;padding:6px 2px;border:0;border-radius:13px;background:transparent;color:var(--muted);
+    font-size:13px;font-weight:720;line-height:1.18}
   .tabbar button svg{width:23px;height:23px;flex:0 0 auto}
-  .tabbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tabbar button span{max-width:100%;white-space:normal;overflow-wrap:break-word;text-align:center}
   .tabbar button[aria-pressed="true"]{background:var(--surface2);color:var(--gold)}
-  .tab-badge{position:absolute;top:3px;right:calc(50% - 24px);min-width:19px;height:19px;padding:0 5px;border-radius:999px;
-    background:var(--gold);color:var(--gold-ink);font-size:11.5px;font-weight:880;display:flex;align-items:center;justify-content:center}
+  .tab-badge{position:absolute;top:3px;right:calc(50% - 24px);min-width:21px;height:21px;padding:0 5px;border-radius:999px;
+    background:var(--gold);color:var(--gold-ink);font-size:13px;font-weight:880;display:flex;align-items:center;justify-content:center}
   .tab-badge[hidden]{display:none}
+}
+@media (max-width:760px){
   /* 分頁切換：一次只顯示一個專區，唔一頁太長 */
   body[data-view="home"] #listSec,body[data-view="home"] #cmpSec,body[data-view="home"] #techSec,
   body[data-view="home"] #ghSec,body[data-view="home"] #criteriaSec,body[data-view="home"] #safeSec,body[data-view="home"] #logSec{display:none}
@@ -348,7 +371,7 @@ body.has-tray .to-top{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),va
   body[data-view="tech"] #logSec,body[data-view="tech"] #installSec{display:none}
   body:not([data-view="home"]) section:first-of-type{margin-top:16px}
 }
-@media (max-width:380px){.tabbar button{font-size:11.5px}.seg button{padding:5px 6px;font-size:13px}}
+@media (max-width:380px){.seg button{padding:5px 6px;font-size:13px}.hero p{font-size:13.5px}}
 </style>
 </head>
 <body class="general" data-view="home">
@@ -507,7 +530,7 @@ var BATCH=24, visibleCount=BATCH;
 var UI={
 tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
  heroTitle:"軟件寶庫 SoftVault HK",
- heroSub:"五平台（Windows／macOS／iOS／Android／Linux）真免費／開源軟件一頁揀齊。只去官方渠道下載，唔收試用版冒充免費。",
+ heroSub:"Windows／macOS／iOS／Android／Linux 真免費／開源軟件一頁揀齊，只去官方渠道下載。",
  statApps:"收錄軟件",statPlat:"個平台",statFree:"全部真免費／開源",statScan:"掃描",
  searchLabel:"搜尋軟件",searchPh:"搜尋：密碼、截圖、PDF…",clear:"清除",
  platform:"平台",category:"用途",source:"來源",licenceType:"免費類型",sort:"排序",
@@ -583,7 +606,7 @@ tc:{modeGeneral:"一般模式",modeAdvanced:"進階模式",
 ,
 sc:{modeGeneral:"一般模式",modeAdvanced:"进阶模式",
  heroTitle:"软件宝库 SoftVault HK",
- heroSub:"五平台（Windows／macOS／iOS／Android／Linux）真免费／开源软件一页选齐。只去官方渠道下载，不收试用版冒充免费。",
+ heroSub:"Windows／macOS／iOS／Android／Linux 真免费／开源软件一页选齐，只去官方渠道下载。",
  statApps:"收录软件",statPlat:"个平台",statFree:"全部真免费／开源",statScan:"扫描",
  searchLabel:"搜索软件",searchPh:"搜索：密码、截图、PDF…",clear:"清除",
  platform:"平台",category:"用途",source:"来源",licenceType:"免费类型",sort:"排序",
